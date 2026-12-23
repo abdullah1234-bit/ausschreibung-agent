@@ -20,16 +20,20 @@ _AMOUNT = re.compile(
 )
 
 
-def moment(text: str | None) -> str | None:
-    """'15. Januar 2027, 12:00 Uhr' -> '2027-01-15T12:00:00+01:00'. No time -> '2027-01-15'."""
-    match = _DATE.search(text or "")
-    if not match:
-        return None
+def moments(text: str) -> list[str]:
+    """Every date in a text: '15. Januar 2027, 12:00 Uhr' -> ['2027-01-15T12:00:00+01:00'].
+    Without a time: ['2027-01-15']."""
+    matches = list(_DATE.finditer(text))
+    ends = [m.start() for m in matches[1:]] + [len(text)]  # a time belongs to the date before it
+    return [found for m, end in zip(matches, ends) if (found := _moment(m, text[m.end() : end]))]
+
+
+def _moment(match: re.Match, rest: str) -> str | None:
     month = int(match[2]) if match[2] else _MONTHS.get(match[3].lower())
     year = int(match[4]) + (2000 if len(match[4]) == 2 else 0)
     if not month:
         return None
-    clock = _CLOCK.search(text, match.end())
+    clock = _CLOCK.search(rest)
     try:
         day = date(year, month, int(match[1]))
         if not clock:
@@ -42,11 +46,12 @@ def moment(text: str | None) -> str | None:
         return None
 
 
-def euros(text: str | None) -> float | None:
-    """'1,5 Mio. €' -> 1500000.0"""
-    match = _AMOUNT.search(text or "")
-    if not match:
-        return None
+def amounts(text: str) -> list[float]:
+    """Every amount in euros: 'mindestens 1,5 Mio. €' -> [1500000.0]"""
+    return [_euros(match) for match in _AMOUNT.finditer(text)]
+
+
+def _euros(match: re.Match) -> float:
     number = float(re.sub(r"[. ]", "", match[1]) + "." + (match[2] or "0").replace("-", "0"))
     unit = (match[3] or "").lower()
     if unit.startswith("mi"):

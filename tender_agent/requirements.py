@@ -40,7 +40,10 @@ Leave out:
 - things that are said to be NOT required
 - duties of the buyer (Auftraggeber, Vergabestelle)
 - normal contract terms for after the award, such as payment terms, response times and penalties
-- normal functions of the software, unless the text says that missing them excludes the bid
+- other dates after the award, such as milestones and go-live
+- normal functions of the software. In a specification, list a single function only if its own line or sentence is marked as
+  a knock-out (for example Ausschlusskriterium, A-Kriterium, [A], Mindestanforderung) or says that missing it excludes the bid.
+  Never list the unmarked functions around it
 
 How to fill in the fields:
 - One finding for each separate demand. If one sentence holds a demand and also asks for a proof on paper, make two findings.
@@ -124,16 +127,16 @@ def check(raw: dict, pages: list[Page]) -> Finding:
         else:
             finding.problem = "the quote is on several pages, but not on the one named"
 
-    for label, value, read in (("date", raw["date_text"], german.moment), ("amount", raw["amount_text"], german.euros)):
+    for label, value, read in (("date", raw["date_text"], german.moments), ("amount", raw["amount_text"], german.amounts)):
         if not value:
             continue
-        setattr(finding, label, read(value))
-        if finding.problem:
-            continue
-        if plain(value) not in quote:
-            finding.problem = f"the {label} is not in the quote"
-        elif getattr(finding, label) is None:
-            finding.problem = f"could not read the {label} '{value}'"
+        claimed, real = read(value), read(finding.quote)
+        # The AI may write it a little differently, so we compare the meaning, not the letters.
+        # A date without its time still counts, and we keep the full one from the quote.
+        same = [r for r in real if claimed and (r == claimed[0] or str(r)[:10] == claimed[0])]
+        setattr(finding, label, (same or claimed or [None])[0])
+        if not same and not finding.problem:
+            finding.problem = f"the {label} '{value}' is not in the quote"
     if finding.kind == "deadline" and not finding.date and not finding.problem:
         finding.problem = "a deadline without a date"
     return finding

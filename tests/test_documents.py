@@ -46,7 +46,7 @@ class FakeModel:
     ("bald", None),
 ])
 def test_german_dates(text, expected):
-    assert german.moment(text) == expected
+    assert german.moments(text) == ([expected] if expected else [])
 
 
 @pytest.mark.parametrize("text, expected", [
@@ -59,7 +59,7 @@ def test_german_dates(text, expected):
     ("drei Referenzen", None),
 ])
 def test_german_amounts(text, expected):
-    assert german.euros(text) == expected
+    assert german.amounts(text) == ([expected] if expected else [])
 
 
 def test_good_finding_is_proven_even_across_line_breaks():
@@ -71,11 +71,23 @@ def test_good_finding_is_proven_even_across_line_breaks():
 @pytest.mark.parametrize("changes, problem", [
     ({"quote": "Der Bieter braucht ISO 27001."}, "not in the document"),
     ({"quote": "Dem"}, "not in the document"),
-    ({"amount_text": "2 Mio. €"}, "amount is not in the quote"),
+    ({"amount_text": "2 Mio. €"}, "amount '2 Mio. €' is not in the quote"),
+    ({"kind": "deadline", "date_text": "16.01.2027", "page": 1, "quote": "Angebotsfrist: 15.01.2027, 12:00 Uhr."}, "not in the quote"),
     ({"kind": "deadline"}, "without a date"),
 ])
 def test_invented_things_are_not_proven(changes, problem):
     assert problem in requirements.check(raw(**changes), PAGES).problem
+
+
+@pytest.mark.parametrize("date_text", ["15. Januar 2027 um 12 Uhr", "15.01.2027"])
+def test_date_written_differently_is_still_proven(date_text):
+    found = requirements.check(raw(kind="deadline", page=1, quote="Angebotsfrist: 15.01.2027, 12:00 Uhr.",
+                                   date_text=date_text), PAGES)
+    assert found.proven and found.date == "2027-01-15T12:00:00+01:00"
+
+
+def test_each_date_keeps_its_own_time():
+    assert german.moments("vom 01.02.2027 bis 05.02.2027, 9:00 Uhr") == ["2027-02-01", "2027-02-05T09:00:00+01:00"]
 
 
 def test_wrong_page_number_is_corrected():
