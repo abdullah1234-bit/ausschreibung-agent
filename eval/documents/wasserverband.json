@@ -1,0 +1,212 @@
+[
+ {
+  "id": "bid-1",
+  "kind": "deadline",
+  "topic": "bid_deadline",
+  "must": true,
+  "date": "2027-02-08T09:00:00+01:00",
+  "amount": null,
+  "places": [
+   {
+    "file": "A_Anschreiben.pdf",
+    "page": 1,
+    "text": "Ihr Angebot erwarten wir bis Montag, den 08.02.2027, 09:00 Uhr."
+   }
+  ]
+ },
+ {
+  "id": "q",
+  "kind": "deadline",
+  "topic": "question_deadline",
+  "must": true,
+  "date": "2027-01-28",
+  "amount": null,
+  "places": [
+   {
+    "file": "A_Anschreiben.pdf",
+    "page": 1,
+    "text": "Letzter Tag für Bieterfragen ist der 28.01.2027."
+   }
+  ]
+ },
+ {
+  "id": "offer-form",
+  "kind": "document",
+  "topic": "other",
+  "must": true,
+  "date": null,
+  "amount": null,
+  "places": [
+   {
+    "file": "A_Anschreiben.pdf",
+    "page": 1,
+    "text": "Bitte reichen Sie das unterschriebene Angebotsschreiben (Vordruck 633) ein."
+   }
+  ]
+ },
+ {
+  "id": "bid-2",
+  "kind": "deadline",
+  "topic": "bid_deadline",
+  "must": true,
+  "date": "2027-02-05T09:00:00+01:00",
+  "amount": null,
+  "places": [
+   {
+    "file": "B_Teilnahmebedingungen.pdf",
+    "page": 1,
+    "text": "Schlusstermin für den Eingang der Angebote: 05.02.2027, 09:00 Uhr."
+   }
+  ]
+ },
+ {
+  "id": "bind",
+  "kind": "deadline",
+  "topic": "binding_until",
+  "must": true,
+  "date": "2027-04-30",
+  "amount": null,
+  "places": [
+   {
+    "file": "B_Teilnahmebedingungen.pdf",
+    "page": 1,
+    "text": "Die Bindefrist läuft bis zum 30.04.2027."
+   }
+  ]
+ },
+ {
+  "id": "turnover",
+  "kind": "requirement",
+  "topic": "turnover",
+  "must": true,
+  "date": null,
+  "amount": 800000,
+  "places": [
+   {
+    "file": "B_Teilnahmebedingungen.pdf",
+    "page": 1,
+    "text": "mind. 800.000 EUR pro Jahr mit Softwareentwicklung"
+   }
+  ]
+ },
+ {
+  "id": "insurance",
+  "kind": "requirement",
+  "topic": "insurance",
+  "must": true,
+  "date": null,
+  "amount": 2500000,
+  "places": [
+   {
+    "file": "B_Teilnahmebedingungen.pdf",
+    "page": 1,
+    "text": "Deckung mind. 2,5 Mio. EUR für Sachschäden"
+   }
+  ]
+ },
+ {
+  "id": "staff",
+  "kind": "requirement",
+  "topic": "staff",
+  "must": true,
+  "date": null,
+  "amount": null,
+  "places": [
+   {
+    "file": "B_Teilnahmebedingungen.pdf",
+    "page": 1,
+    "text": "mind. 15 Beschäftigte im Jahresdurchschnitt"
+   }
+  ]
+ },
+ {
+  "id": "bsi",
+  "kind": "requirement",
+  "topic": "certificate",
+  "must": false,
+  "date": null,
+  "amount": null,
+  "places": [
+   {
+    "file": "B_Teilnahmebedingungen.pdf",
+    "page": 1,
+    "text": "Zertifikat ISO 27001 auf Basis IT-Grundschutz"
+   }
+  ]
+ },
+ {
+  "id": "turnover-proof",
+  "kind": "document",
+  "topic": "other",
+  "must": true,
+  "date": null,
+  "amount": null,
+  "places": [
+   {
+    "file": "B_Teilnahmebedingungen.pdf",
+    "page": 1,
+    "text": "Der Umsatz ist durch Eigenerklärung zu belegen."
+   }
+  ]
+ },
+ {
+  "id": "security-check",
+  "kind": "requirement",
+  "topic": "legal",
+  "must": true,
+  "date": null,
+  "amount": null,
+  "places": [
+   {
+    "file": "B_Teilnahmebedingungen.pdf",
+    "page": 1,
+    "text": "Weil Anlagen der kritischen Infrastruktur betroffen sind, müssen alle eingesetzten Personen einer Sicherheitsüberprüfung nach dem Sicherheitsüberprüfungsgesetz zustimmen."
+   }
+  ]
+ },
+ {
+  "id": "security-concept",
+  "kind": "document",
+  "topic": "other",
+  "must": true,
+  "date": null,
+  "amount": null,
+  "places": [
+   {
+    "file": "B_Teilnahmebedingungen.pdf",
+    "page": 1,
+    "text": "Dem Angebot ist ein IT-Sicherheitskonzept für den Betrieb des Portals beizufügen."
+   }
+  ]
+ },
+ {
+  "id": "tax",
+  "kind": "document",
+  "topic": "other",
+  "must": true,
+  "date": null,
+  "amount": null,
+  "places": [
+   {
+    "file": "B_Teilnahmebedingungen.pdf",
+    "page": 1,
+    "text": "Eine gültige Unbedenklichkeitsbescheinigung des Finanzamts, nicht älter als sechs Monate, muss vorliegen."
+   }
+  ]
+ },
+ {
+  "id": "interface",
+  "kind": "requirement",
+  "topic": "technical",
+  "must": true,
+  "date": null,
+  "amount": null,
+  "places": [
+   {
+    "file": "C_Lastenheft.pdf",
+    "page": 1,
+    "text": "K-019 [A]: Die Lösung stellt eine dokumentierte REST-Schnittstelle bereit. Fehlt diese, wird das Angebot nicht gewertet."
+   }
+  ]
+ }
+]

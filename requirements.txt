@@ -1,3 +1,6 @@
 requests>=2.32,<3
 tzdata            # time zone data, needed on Windows
 pytest>=8,<10
+pymupdf>=2,<3     # reads PDFs
+google-genai>=3,<4 # Gemini, the AI model
+reportlab>=4.2,<6 # makes the invented test PDFs

@@ -1,0 +1,272 @@
+[
+ {
+  "id": "q",
+  "kind": "deadline",
+  "topic": "question_deadline",
+  "must": true,
+  "date": "2027-01-15T10:00:00+01:00",
+  "amount": null,
+  "places": [
+   {
+    "file": "01_Aufforderung_zur_Angebotsabgabe.pdf",
+    "page": 1,
+    "text": "bis 15.01.2027, 10:00 Uhr"
+   }
+  ]
+ },
+ {
+  "id": "bid",
+  "kind": "deadline",
+  "topic": "bid_deadline",
+  "must": true,
+  "date": "2027-01-29T12:00:00+01:00",
+  "amount": null,
+  "places": [
+   {
+    "file": "01_Aufforderung_zur_Angebotsabgabe.pdf",
+    "page": 1,
+    "text": "29.01.2027, 12:00 Uhr"
+   }
+  ]
+ },
+ {
+  "id": "bind",
+  "kind": "deadline",
+  "topic": "binding_until",
+  "must": true,
+  "date": "2027-03-31",
+  "amount": null,
+  "places": [
+   {
+    "file": "01_Aufforderung_zur_Angebotsabgabe.pdf",
+    "page": 1,
+    "text": "31.03.2027"
+   }
+  ]
+ },
+ {
+  "id": "start",
+  "kind": "deadline",
+  "topic": "start_date",
+  "must": true,
+  "date": "2027-05-01",
+  "amount": null,
+  "places": [
+   {
+    "file": "01_Aufforderung_zur_Angebotsabgabe.pdf",
+    "page": 1,
+    "text": "01.05.2027"
+   }
+  ]
+ },
+ {
+  "id": "electronic",
+  "kind": "requirement",
+  "topic": "other",
+  "must": true,
+  "date": null,
+  "amount": null,
+  "places": [
+   {
+    "file": "01_Aufforderung_zur_Angebotsabgabe.pdf",
+    "page": 1,
+    "text": "Angebote sind ausschließlich elektronisch in Textform über die Vergabeplattform einzureichen."
+   }
+  ]
+ },
+ {
+  "id": "german",
+  "kind": "requirement",
+  "topic": "other",
+  "must": true,
+  "date": null,
+  "amount": null,
+  "places": [
+   {
+    "file": "01_Aufforderung_zur_Angebotsabgabe.pdf",
+    "page": 1,
+    "text": "Das Angebot und alle Anlagen müssen in deutscher Sprache abgefasst sein."
+   }
+  ]
+ },
+ {
+  "id": "no-exclusion",
+  "kind": "requirement",
+  "topic": "legal",
+  "must": true,
+  "date": null,
+  "amount": null,
+  "places": [
+   {
+    "file": "02_Eignungskriterien.pdf",
+    "page": 1,
+    "text": "Es dürfen keine Ausschlussgründe nach den §§ 123 und 124 GWB vorliegen."
+   }
+  ]
+ },
+ {
+  "id": "self-declaration",
+  "kind": "document",
+  "topic": "other",
+  "must": true,
+  "date": null,
+  "amount": null,
+  "places": [
+   {
+    "file": "02_Eignungskriterien.pdf",
+    "page": 1,
+    "text": "Hierzu ist die ausgefüllte Eigenerklärung zu Ausschlussgründen (Formblatt 521) mit dem Angebot vorzulegen."
+   }
+  ]
+ },
+ {
+  "id": "turnover",
+  "kind": "requirement",
+  "topic": "turnover",
+  "must": true,
+  "date": null,
+  "amount": 1500000,
+  "places": [
+   {
+    "file": "02_Eignungskriterien.pdf",
+    "page": 1,
+    "text": "Der Bieter muss in den letzten drei abgeschlossenen Geschäftsjahren einen durchschnittlichen Jahresumsatz von mindestens 1.500.000 Euro netto erzielt haben (Ausschlusskriterium)."
+   }
+  ]
+ },
+ {
+  "id": "insurance",
+  "kind": "requirement",
+  "topic": "insurance",
+  "must": true,
+  "date": null,
+  "amount": 3000000,
+  "places": [
+   {
+    "file": "02_Eignungskriterien.pdf",
+    "page": 1,
+    "text": "Gefordert wird eine Betriebshaftpflichtversicherung mit einer Deckungssumme von mindestens 3 Mio. € für Personen- und Sachschäden je Schadensfall."
+   }
+  ]
+ },
+ {
+  "id": "insurance-proof",
+  "kind": "document",
+  "topic": "other",
+  "must": true,
+  "date": null,
+  "amount": null,
+  "places": [
+   {
+    "file": "02_Eignungskriterien.pdf",
+    "page": 1,
+    "text": "Der Versicherungsschein oder eine Bestätigung des Versicherers ist dem Angebot in Kopie beizufügen."
+   }
+  ]
+ },
+ {
+  "id": "references",
+  "kind": "requirement",
+  "topic": "references",
+  "must": true,
+  "date": null,
+  "amount": null,
+  "places": [
+   {
+    "file": "02_Eignungskriterien.pdf",
+    "page": 1,
+    "text": "Nachzuweisen sind mindestens drei vergleichbare Referenzprojekte aus den letzten drei Jahren, davon mindestens eines für einen öffentlichen Auftraggeber."
+   }
+  ]
+ },
+ {
+  "id": "reference-list",
+  "kind": "document",
+  "topic": "other",
+  "must": true,
+  "date": null,
+  "amount": null,
+  "places": [
+   {
+    "file": "02_Eignungskriterien.pdf",
+    "page": 1,
+    "text": "Für die Angaben ist die Referenzliste (Anlage 4) zu verwenden und mit dem Angebot einzureichen."
+   }
+  ]
+ },
+ {
+  "id": "staff",
+  "kind": "requirement",
+  "topic": "staff",
+  "must": true,
+  "date": null,
+  "amount": null,
+  "places": [
+   {
+    "file": "02_Eignungskriterien.pdf",
+    "page": 1,
+    "text": "Das Unternehmen muss über mindestens acht fest angestellte Softwareentwicklerinnen und Softwareentwickler verfügen."
+   }
+  ]
+ },
+ {
+  "id": "iso-bonus",
+  "kind": "requirement",
+  "topic": "certificate",
+  "must": false,
+  "date": null,
+  "amount": null,
+  "places": [
+   {
+    "file": "02_Eignungskriterien.pdf",
+    "page": 1,
+    "text": "Bieter mit einem gültigen Zertifikat nach ISO 9001 erhalten fünf Zusatzpunkte in der Wertung."
+   }
+  ]
+ },
+ {
+  "id": "eu-hosting",
+  "kind": "requirement",
+  "topic": "technical",
+  "must": true,
+  "date": null,
+  "amount": null,
+  "places": [
+   {
+    "file": "03_Leistungsbeschreibung.pdf",
+    "page": 2,
+    "text": "A-Kriterium: Die Daten werden ausschließlich in Rechenzentren innerhalb der Europäischen Union gespeichert und verarbeitet; ein Verstoß führt zum Ausschluss des Angebots."
+   }
+  ]
+ },
+ {
+  "id": "bitv",
+  "kind": "requirement",
+  "topic": "technical",
+  "must": true,
+  "date": null,
+  "amount": null,
+  "places": [
+   {
+    "file": "03_Leistungsbeschreibung.pdf",
+    "page": 2,
+    "text": "Angebote, deren Lösung die Anforderungen der BITV 2.0 nicht vollständig erfüllt, werden von der Wertung ausgeschlossen."
+   }
+  ]
+ },
+ {
+  "id": "concept",
+  "kind": "document",
+  "topic": "other",
+  "must": true,
+  "date": null,
+  "amount": null,
+  "places": [
+   {
+    "file": "03_Leistungsbeschreibung.pdf",
+    "page": 2,
+    "text": "Der Bieter legt mit dem Angebot ein Umsetzungskonzept von höchstens 15 Seiten vor."
+   }
+  ]
+ }
+]
