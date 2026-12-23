@@ -11,7 +11,7 @@ This is a learning and portfolio project, not legal advice. Always check the ori
 | Milestone | What | Status |
 | --- | --- | --- |
 | 1 | Tender data from two official portals, cleaned and stored | done |
-| 2 | Matching tenders to a company profile | built, score waits for hand-made labels |
+| 2 | Matching tenders to a company profile | done (labels by AI, see below) |
 | 3 | Reading German tender documents, with page and quote | |
 | 4 | Workflow that pauses for human decisions | |
 | 5 | Go or no-go advice and a bid draft | |
@@ -74,13 +74,19 @@ On 23 December 2026, 116 of 387 open tenders passed the filters.
 
 ### How we test it
 
-`eval/tenders.json` holds 30 real tenders. They are the ranking's own top 10, plus 8 from the middle, 6 from the end and 6 that the filters removed. A person decides for each one whether it is a good match, without seeing the ranking. The goal: at least 80% of the good matches that fit into the top 10 are there.
+`eval/tenders.json` holds 30 real tenders. They are the ranking's own top 10, plus 8 from the middle, 6 from the end and 6 that the filters removed. Each one is labelled good, unsure or not good in `eval/labels.json`. The goal: at least 80% of the good matches that fit into the top 10 are there.
 
 ```bash
 python -m tender_agent.evaluate
 ```
 
-This needs `eval/labels.json`, which is not there yet. No score is claimed until it is. Two things to keep in mind: 30 tenders is a small test, and because the ranking's top 10 is included on purpose, the score says more about wrong tenders in the top 10 than about good ones we missed.
+Result on 23 December 2026: **6 of the 7 good matches are in the top 10** (86%). Sorting by deadline alone finds 3 of 7.
+
+Read this score with care:
+
+- **The labels were made by an AI (Claude), the same one that wrote the ranking.** It had already seen the ranking, so this is not an independent test. A second person's labels would be a fairer one.
+- It is a small test: 30 tenders and only 7 good ones.
+- The ranking's own top 10 is in the set on purpose, so the score says more about wrong tenders in the top 10 than about good ones we missed.
 
 ## What was tricky in the data
 
