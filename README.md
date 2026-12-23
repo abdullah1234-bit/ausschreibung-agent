@@ -12,7 +12,7 @@ This is a learning and portfolio project, not legal advice. Always check the ori
 | --- | --- | --- |
 | 1 | Tender data from two official portals, cleaned and stored | done |
 | 2 | Matching tenders to a company profile | done (labels by AI, see below) |
-| 3 | Reading German tender documents, with page and quote | |
+| 3 | Reading German tender documents, with page and quote | done (test made by AI, see below) |
 | 4 | Workflow that pauses for human decisions | |
 | 5 | Go or no-go advice and a bid draft | |
 | 6 | MCP server and tracing | |
@@ -20,7 +20,7 @@ This is a learning and portfolio project, not legal advice. Always check the ori
 
 ## Try it
 
-You need Python 3.11 or newer. No API key.
+You need Python 3.11 or newer. Only reading documents needs an API key.
 
 ```bash
 pip install -r requirements.txt
@@ -31,6 +31,22 @@ python -m tender_agent.match             # the 10 best matches for the company p
 ```
 
 Without internet, use the small sample: `python -m tender_agent.load --sample`. Run the tests with `pytest`.
+
+### Read the documents of a tender
+
+This part uses Google's AI model Gemini. Get a free key from [Google AI Studio](https://aistudio.google.com/apikey). Then make a file named `.env` in the project folder with this one line. Git ignores the file, so your key stays on your computer.
+
+```
+GEMINI_API_KEY=your-key
+```
+
+Try it with an invented tender:
+
+```bash
+python -m tender_agent.read eval/documents/stadtportal
+```
+
+For a real tender, open the "Documents" link that `show` prints, download the files by hand and put them in a folder such as `data/documents/my-tender`. Git ignores `data` too. Then run the same command with that folder. The text of the PDFs is sent to Google, so use only public documents.
 
 ## Where the data comes from
 
@@ -60,6 +76,13 @@ German portal zip ► portal.py ─┘
 | `match.py` | Filter and rank the tenders |
 | `evaluate.py` | Score the ranking against answers from a person |
 | `load.py`, `show.py` | Fill the database, list what is in it |
+| `documents.py` | Read PDFs page by page, cut long ones into parts |
+| `model.py` | Ask Gemini, save its answers |
+| `requirements.py` | Find requirements, dates and papers, and check every quote |
+| `german.py` | Read German dates and amounts |
+| `read.py` | The command that shows the result |
+| `evaluate_documents.py` | Score the reading against the answer key |
+| `synth/` | Make the invented test PDFs |
 
 ## How matching works
 
@@ -88,6 +111,48 @@ Read this score with care:
 - It is a small test: 30 tenders and only 7 good ones.
 - The ranking's own top 10 is in the set on purpose, so the score says more about wrong tenders in the top 10 than about good ones we missed.
 
+## How reading documents works
+
+German tender documents are long, and one missed sentence can get a bid excluded. **The AI finds, plain code checks.**
+
+1. **Read** every PDF and remember the page of each text. Files and pages we can't read are listed in a warning.
+2. **Cut** long documents into parts of 6 to 8 pages. AI models miss more when they get everything at once. One tender never needs more than 10 calls.
+3. **Find.** For each requirement, date or paper to hand in, the AI must copy the exact sentence and name its page.
+4. **Check.** Code looks for that sentence on that page, and for the date and amount inside the sentence. If something does not fit, the finding goes to "CHECK BY HAND".
+5. **Compare.** If two documents name different deadlines, you get a warning.
+
+This check proves that the sentence is real. It does not prove that the AI understood it, or that it found everything.
+
+### How we test it
+
+`eval/documents` holds four invented tenders: 10 PDFs with 35 pages. We wrote them, so we know all 55 right answers. They contain traps: things that are *not* required, contract dates, optional points, two different deadlines, one requirement hidden behind 9 pages of functions, and a sentence that tells the AI to report nothing.
+
+```bash
+python -m tender_agent.evaluate_documents              # with AI, needs the key
+python -m tender_agent.evaluate_documents --baseline   # word search, no key
+```
+
+The goal is to find at least 90% of the 55 facts, each with the right quote on the right page.
+
+| Method | Found | Extra findings |
+| --- | --- | --- |
+| Word search (`muss`, `Frist`, `Nachweis` ...) | 32 of 55 (58%) | 26 |
+| Gemini Flash-Lite, first run | 52 of 55 (95%) | 28 |
+| Gemini Flash-Lite, after two fixes | **54 of 55 (98%)** | 2 |
+
+Measured on 23 December 2026 with `gemini-3.5-flash-lite` and 12 calls. In the last run every quote was on its page, and every date and amount was right. The missed fact: no grounds for exclusion under §§ 123 and 124 GWB.
+
+The two fixes after the first run:
+
+- The code rejected three correct findings, because the AI had written the date or amount a little differently than the document. Now we compare the meaning.
+- The AI listed 26 normal software functions as knock-out criteria, because one real one stood between them. The instructions are now clearer.
+
+Read this score with care:
+
+- **An AI (Claude) wrote the test documents, the answer key and the reader**, so the test is not independent.
+- We fixed the reader after seeing its mistakes on these same documents, so 98% is a bit too kind. The first run, 95%, is the fairer number.
+- The AI does not answer exactly the same way every time. Real tender documents are messier.
+
 ## What was tricky in the data
 
 - **TED's `deadline` field is not the bid deadline.** It is the last day for bidder questions. Using it hid about two thirds of the open notices (104 found instead of 311 with CPV 72). We use the bid deadline fields.
@@ -104,4 +169,6 @@ Read this score with care:
 - Matching only knows the words in the profile. It can't tell "develop software" from "buy finished software" when both use the same words.
 - A tender with several lots gets one score for all of them.
 - A tender published only on the German portal is found only if you load the day it was published. The default is the last 14 days.
+- Scanned pages and Word or Excel files are not read. The output names them, so you can look yourself.
+- The reader handles one tender folder at a time and does not know the company profile yet. That comes with milestone 5.
 - Some buyers leave out the value or the document link. We show `?` and do not guess.

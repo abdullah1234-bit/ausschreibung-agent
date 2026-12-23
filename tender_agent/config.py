@@ -1,5 +1,6 @@
 """Settings in one place."""
 
+import os
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -20,3 +21,18 @@ CPV_PREFIXES = ("72", "48")
 
 BERLIN = ZoneInfo("Europe/Berlin")
 TIMEOUT_SECONDS = 120
+
+# --- Reading tender documents ---
+# Your API key lives in a file named .env, which git ignores. Never put it in the code.
+_env = ROOT / ".env"
+if _env.exists():
+    for _line in _env.read_text(encoding="utf-8-sig").splitlines():
+        if "=" in _line and not _line.lstrip().startswith("#"):
+            _name, _value = _line.split("=", 1)
+            os.environ.setdefault(_name.strip(), _value.strip().strip("\"'"))
+
+MODEL = os.getenv("TENDER_MODEL", "gemini-3.5-flash-lite")
+CACHE_DIR = ROOT / "data" / "cache"
+PART_CHARS = 16_000  # about 6 to 8 pages. Models miss things when they get too much at once
+MAX_CALLS = 10  # per tender. Longer documents get bigger parts, not more calls
+DOCUMENTS_EVAL_DIR = EVAL_DIR / "documents"

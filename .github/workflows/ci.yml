@@ -26,3 +26,5 @@ jobs:
         run: python -m tender_agent.load --sample --db /tmp/sample.db
       - name: Match the sample with the real command
         run: python -m tender_agent.match --db /tmp/sample.db
+      - name: Word search on the invented tender documents (no AI)
+        run: python -m tender_agent.evaluate_documents --baseline

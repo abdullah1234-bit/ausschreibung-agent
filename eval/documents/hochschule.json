@@ -1,0 +1,167 @@
+[
+ {
+  "id": "bid",
+  "kind": "deadline",
+  "topic": "bid_deadline",
+  "must": true,
+  "date": "2027-01-22T11:00:00+01:00",
+  "amount": null,
+  "places": [
+   {
+    "file": "Bewerbungsbedingungen.pdf",
+    "page": 1,
+    "text": "Die Angebotsfrist endet am 22.01.2027 um 11.00 Uhr."
+   }
+  ]
+ },
+ {
+  "id": "bind",
+  "kind": "deadline",
+  "topic": "binding_until",
+  "must": true,
+  "date": "2027-02-26",
+  "amount": null,
+  "places": [
+   {
+    "file": "Bewerbungsbedingungen.pdf",
+    "page": 1,
+    "text": "Der Bieter ist bis zum Ablauf des 26.02.2027 an sein Angebot gebunden."
+   }
+  ]
+ },
+ {
+  "id": "price-sheet",
+  "kind": "document",
+  "topic": "other",
+  "must": true,
+  "date": null,
+  "amount": null,
+  "places": [
+   {
+    "file": "Bewerbungsbedingungen.pdf",
+    "page": 1,
+    "text": "Ausgefülltes Preisblatt (Anlage A)"
+   }
+  ]
+ },
+ {
+  "id": "self-declaration",
+  "kind": "document",
+  "topic": "other",
+  "must": true,
+  "date": null,
+  "amount": null,
+  "places": [
+   {
+    "file": "Bewerbungsbedingungen.pdf",
+    "page": 1,
+    "text": "Eigenerklärung zur Eignung (Formblatt 124)"
+   }
+  ]
+ },
+ {
+  "id": "minimum-wage",
+  "kind": "document",
+  "topic": "other",
+  "must": true,
+  "date": null,
+  "amount": null,
+  "places": [
+   {
+    "file": "Bewerbungsbedingungen.pdf",
+    "page": 1,
+    "text": "Erklärung zu Tariftreue und Mindestlohn"
+   }
+  ]
+ },
+ {
+  "id": "company-profile",
+  "kind": "document",
+  "topic": "other",
+  "must": false,
+  "date": null,
+  "amount": null,
+  "places": [
+   {
+    "file": "Bewerbungsbedingungen.pdf",
+    "page": 1,
+    "text": "Firmenbroschüre oder Unternehmensdarstellung"
+   }
+  ]
+ },
+ {
+  "id": "typo3",
+  "kind": "requirement",
+  "topic": "certificate",
+  "must": true,
+  "date": null,
+  "amount": null,
+  "places": [
+   {
+    "file": "Bewerbungsbedingungen.pdf",
+    "page": 1,
+    "text": "Mindestens zwei der eingesetzten Personen müssen als TYPO3 CMS Certified Developer zertifiziert sein."
+   }
+  ]
+ },
+ {
+  "id": "insurance",
+  "kind": "requirement",
+  "topic": "insurance",
+  "must": true,
+  "date": null,
+  "amount": 500000,
+  "places": [
+   {
+    "file": "Bewerbungsbedingungen.pdf",
+    "page": 1,
+    "text": "Eine Haftpflichtversicherung für Vermögensschäden über mindestens 500 TEUR ist für die gesamte Vertragslaufzeit nachzuweisen."
+   }
+  ]
+ },
+ {
+  "id": "references",
+  "kind": "requirement",
+  "topic": "references",
+  "must": true,
+  "date": null,
+  "amount": null,
+  "places": [
+   {
+    "file": "Bewerbungsbedingungen.pdf",
+    "page": 1,
+    "text": "Der Bieter benennt mindestens zwei Internetauftritte von Hochschulen oder Forschungseinrichtungen, die er seit 2022 umgesetzt hat."
+   }
+  ]
+ },
+ {
+  "id": "start",
+  "kind": "deadline",
+  "topic": "start_date",
+  "must": true,
+  "date": "2027-03-15",
+  "amount": null,
+  "places": [
+   {
+    "file": "Leistungsverzeichnis.pdf",
+    "page": 1,
+    "text": "Die Arbeiten beginnen am 15. März 2027."
+   }
+  ]
+ },
+ {
+  "id": "kickoff",
+  "kind": "requirement",
+  "topic": "other",
+  "must": true,
+  "date": null,
+  "amount": null,
+  "places": [
+   {
+    "file": "Leistungsverzeichnis.pdf",
+    "page": 1,
+    "text": "Die Teilnahme an der Präsentation vor Ort in Musterstadt ist verpflichtend; Bieter, die nicht teilnehmen, werden ausgeschlossen."
+   }
+  ]
+ }
+]

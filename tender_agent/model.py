@@ -1,0 +1,74 @@
+"""Asks an AI model for an answer in a fixed shape (JSON).
+
+Answers are saved in data/cache, so asking the same thing twice costs nothing.
+"""
+
+import hashlib
+import json
+import os
+from pathlib import Path
+
+from .config import CACHE_DIR, MODEL
+
+
+class ModelError(RuntimeError):
+    """The model gave no usable answer."""
+
+
+NO_KEY = """No Gemini key found. Get a free one at https://aistudio.google.com/apikey
+Then make a file named .env in the project folder with this one line:
+GEMINI_API_KEY=your-key"""
+
+
+class Gemini:
+    def __init__(self, name: str = MODEL, cache: Path | None = CACHE_DIR):
+        self.name = name
+        self.cache = cache
+        self.calls = 0  # real calls, not answers from the cache
+        self._client = None
+
+    def ask(self, rules: str, question: str, shape: dict) -> dict:
+        key = hashlib.sha256(json.dumps([self.name, rules, question, shape], sort_keys=True).encode()).hexdigest()
+        saved = self.cache / f"{key}.json" if self.cache else None
+        if saved and saved.exists():
+            return json.loads(saved.read_text(encoding="utf-8"))
+        answer = self._call(rules, question, shape)
+        if saved:
+            saved.parent.mkdir(parents=True, exist_ok=True)
+            saved.write_text(json.dumps(answer, ensure_ascii=False), encoding="utf-8")
+        return answer
+
+    def _call(self, rules: str, question: str, shape: dict) -> dict:
+        from google import genai
+        from google.genai import errors, types
+
+        if self._client is None:
+            key = os.getenv("GEMINI_API_KEY")
+            if not key:
+                raise ModelError(NO_KEY)
+            # 429 = too many requests, 5xx = Google is busy. Wait and try again.
+            retry = types.HttpRetryOptions(
+                attempts=5, initial_delay=2, max_delay=60, http_status_codes=[429, 500, 503, 504]
+            )
+            self._client = genai.Client(api_key=key, http_options=types.HttpOptions(retry_options=retry))
+        self.calls += 1
+        try:
+            reply = self._client.models.generate_content(
+                model=self.name,
+                contents=question,
+                config=types.GenerateContentConfig(
+                    system_instruction=rules,
+                    temperature=0,
+                    response_mime_type="application/json",
+                    response_json_schema=shape,
+                ),
+            )
+        except errors.APIError as error:
+            raise ModelError(f"Gemini said no: {error}") from error
+        reason = reply.candidates[0].finish_reason if reply.candidates else None
+        if reason != types.FinishReason.STOP:  # a cut-off list looks complete, so never accept it
+            raise ModelError(f"Gemini did not finish its answer ({reason}).")
+        try:
+            return json.loads(reply.text)
+        except (TypeError, ValueError) as error:
+            raise ModelError("Gemini's answer was not valid JSON.") from error

@@ -1,0 +1,182 @@
+[
+ {
+  "id": "request",
+  "kind": "deadline",
+  "topic": "request_deadline",
+  "must": true,
+  "date": "2027-02-05T14:00:00+01:00",
+  "amount": null,
+  "places": [
+   {
+    "file": "Teilnahmeunterlagen.pdf",
+    "page": 1,
+    "text": "Teilnahmeanträge müssen spätestens am 5. Februar 2027 um 14:00 Uhr auf der Vergabeplattform eingegangen sein."
+   }
+  ]
+ },
+ {
+  "id": "q",
+  "kind": "deadline",
+  "topic": "question_deadline",
+  "must": true,
+  "date": "2027-01-26",
+  "amount": null,
+  "places": [
+   {
+    "file": "Teilnahmeunterlagen.pdf",
+    "page": 1,
+    "text": "Fragen zum Teilnahmewettbewerb können bis zum 26. Januar 2027 gestellt werden."
+   }
+  ]
+ },
+ {
+  "id": "browser",
+  "kind": "requirement",
+  "topic": "technical",
+  "must": true,
+  "date": null,
+  "amount": null,
+  "places": [
+   {
+    "file": "Teilnahmeunterlagen.pdf",
+    "page": 11,
+    "text": "WG-181 (Mindestanforderung): Das Fachverfahren muss vollständig im Webbrowser lauffähig sein; Angebote mit lokal zu installierenden Programmen werden ausgeschlossen."
+   }
+  ]
+ },
+ {
+  "id": "turnover",
+  "kind": "requirement",
+  "topic": "turnover",
+  "must": true,
+  "date": null,
+  "amount": 4000000,
+  "places": [
+   {
+    "file": "Teilnahmeunterlagen.pdf",
+    "page": 20,
+    "text": "Zugelassen werden nur Unternehmen, die im Durchschnitt der Jahre 2023 bis 2025 einen Umsatz von wenigstens 4 Millionen Euro pro Jahr erreicht haben."
+   }
+  ]
+ },
+ {
+  "id": "iso27001",
+  "kind": "requirement",
+  "topic": "certificate",
+  "must": true,
+  "date": null,
+  "amount": null,
+  "places": [
+   {
+    "file": "Teilnahmeunterlagen.pdf",
+    "page": 20,
+    "text": "Der Bewerber verfügt zum Zeitpunkt der Antragstellung über ein gültiges Zertifikat nach ISO/IEC 27001 oder einen gleichwertigen Nachweis."
+   }
+  ]
+ },
+ {
+  "id": "iso-copy",
+  "kind": "document",
+  "topic": "other",
+  "must": true,
+  "date": null,
+  "amount": null,
+  "places": [
+   {
+    "file": "Teilnahmeunterlagen.pdf",
+    "page": 20,
+    "text": "Eine Kopie des Zertifikats ist dem Teilnahmeantrag beizulegen."
+   }
+  ]
+ },
+ {
+  "id": "references",
+  "kind": "requirement",
+  "topic": "references",
+  "must": true,
+  "date": null,
+  "amount": null,
+  "places": [
+   {
+    "file": "Teilnahmeunterlagen.pdf",
+    "page": 20,
+    "text": "Es sind zwei Referenzen über Fachverfahren im Sozialwesen zu benennen, deren Einführung nicht länger als fünf Jahre zurückliegt."
+   }
+  ]
+ },
+ {
+  "id": "project-lead",
+  "kind": "requirement",
+  "topic": "staff",
+  "must": true,
+  "date": null,
+  "amount": null,
+  "places": [
+   {
+    "file": "Teilnahmeunterlagen.pdf",
+    "page": 20,
+    "text": "Die vorgesehene Projektleitung muss mindestens fünf Jahre Berufserfahrung in der Leitung von IT-Projekten besitzen."
+   }
+  ]
+ },
+ {
+  "id": "cv",
+  "kind": "document",
+  "topic": "other",
+  "must": true,
+  "date": null,
+  "amount": null,
+  "places": [
+   {
+    "file": "Teilnahmeunterlagen.pdf",
+    "page": 20,
+    "text": "Der Lebenslauf der Projektleitung ist beizufügen."
+   }
+  ]
+ },
+ {
+  "id": "sanctions",
+  "kind": "requirement",
+  "topic": "legal",
+  "must": true,
+  "date": null,
+  "amount": null,
+  "places": [
+   {
+    "file": "Teilnahmeunterlagen.pdf",
+    "page": 21,
+    "text": "Der Bewerber darf nicht zu dem in Art. 5k der Verordnung (EU) Nr. 833/2014 genannten Personenkreis mit Bezug zu Russland gehören."
+   }
+  ]
+ },
+ {
+  "id": "sanctions-form",
+  "kind": "document",
+  "topic": "other",
+  "must": true,
+  "date": null,
+  "amount": null,
+  "places": [
+   {
+    "file": "Teilnahmeunterlagen.pdf",
+    "page": 21,
+    "text": "Dies ist mit der Eigenerklärung Russland-Sanktionen (Anlage 3) zu bestätigen."
+   }
+  ]
+ },
+ {
+  "id": "subcontractor",
+  "kind": "document",
+  "topic": "other",
+  "must": true,
+  "date": null,
+  "amount": null,
+  "places": [
+   {
+    "file": "Teilnahmeunterlagen.pdf",
+    "page": 21,
+    "text": "Von jedem Unterauftragnehmer, auf dessen Eignung sich der Bewerber beruft, ist eine unterschriebene Verpflichtungserklärung vorzulegen."
+   }
+  ]
+ }
+]
