@@ -1,0 +1,472 @@
+[
+ {
+  "notice-identifier": "3da94f6f-a766-447d-8a5c-91d40f65f098",
+  "place-of-performance": [
+   "DEU",
+   "DEU"
+  ],
+  "title-proc": {
+   "deu": "Rahmenvereinbarung über Applikation Management Services SAP"
+  },
+  "publication-number": "895645-2026",
+  "legal-basis": [
+   "32014L0024"
+  ],
+  "main-classification-proc": [
+   "72267000"
+  ],
+  "dispatch-date": "2026-12-21+01:00",
+  "procedure-identifier": "8ad6bd7b-9c50-43c4-9327-53ecd4c70c44",
+  "deadline-receipt-request-time-lot": [
+   "12:00:00+01:00"
+  ],
+  "dispatch-time": "18:53:23+01:00",
+  "document-url-lot": [
+   "https://www.vmp-rheinland.de/VMPSatellite/notice/CXPTYR7DQM6/documents"
+  ],
+  "description-lot": {
+   "deu": [
+    "Gegenstand der Ausschreibung ist der Abschluss einer Rahmenvereinbarung für die bedarfsgerechte Erbringung operativer Dienstleistungen zur Unterstützung der Auftraggeberin bei der Sicherstellung, Aufrechterhaltung und Weiterentwicklung des Betriebs der durch sie betreuten SAP-System- und Anwendungslandschaften. Der Leistungsumfang umfasst insbesondere die ticketbasierte Bearbeitung von Störungen (Incident Management), Serviceanfragen (Service Request Management) sowie betriebsbezogenen Änderungsanforderungen (Change Management). Die Rahmenvereinbarung wird mit einem Auftragnehmer geschlossen. Die Inanspruchnahme der Leistungen ist stufenweise vorgesehen: Phase 1 - Initialer Leistungsumfang ab Zuschlagserteilung - SAP Basis - SAP Accounting (FI/CO/PSM/PSCD) Phase 2 - Erweiterung des Leistungsumfangs, voraussichtlich ab 2028, zusätzlich um - SAP Logistics (SD, CS, PM und MM) - SAP HCM/HR Es gelten - bezogen auf die Gesamtlaufzeit der Rahmenvereinbarung - folgende Mengenvorgaben: - (unverbindliche) Schätzmenge: 1.700 Personentage - Mindestabnahmemenge: 850 Personentage - Höchstmenge: 3.800 Personentage Über die genannte Mindestabnahmemenge hinaus ist die Auftraggeberin nicht dazu verpflichtet, Abruf-Leistungen im Sinne der Rahmenvereinbarung unter der Rahmenvereinbarung zu vergeben (vgl. Erwägungsgrund Nr. 61 der Richtlinie 2014/24/EU)."
+   ]
+  },
+  "procedure-type": "neg-w-call",
+  "classification-cpv": [
+   "72267000",
+   "72253200",
+   "72261000",
+   "72253000",
+   "72250000",
+   "72254000",
+   "72267000",
+   "72253200",
+   "72261000",
+   "72253000",
+   "72250000",
+   "72254000"
+  ],
+  "publication-date": "2026-12-23+01:00",
+  "buyer-name": {
+   "deu": [
+    "Informationsverarbeitung Leverkusen GmbH"
+   ]
+  },
+  "links": {
+   "html": {
+    "DEU": "https://ted.europa.eu/de/notice/-/detail/895645-2026"
+   }
+  },
+  "notice-version": 1,
+  "identifier-lot": [
+   "LOT-0001"
+  ],
+  "deadline": [
+   "2027-01-18T23:59:59+01:00"
+  ],
+  "buyer-city": {
+   "mul": [
+    "Leverkusen"
+   ]
+  },
+  "title-lot": {
+   "deu": [
+    "Rahmenvereinbarung über Applikation Management Services SAP"
+   ]
+  },
+  "deadline-receipt-request-date-lot": [
+   "2027-01-25+01:00"
+  ],
+  "description-proc": {
+   "deu": "Rahmenvereinbarung über Applikation Management Services SAP"
+  }
+ },
+ {
+  "change-reason-code": "update-add",
+  "deadline-receipt-tender-date-lot": [
+   "2027-01-12+01:00"
+  ],
+  "publication-number": "895394-2026",
+  "main-classification-proc": [
+   "72000000"
+  ],
+  "procedure-identifier": "da5b9250-d89e-4f40-a40c-64ff095d3252",
+  "dispatch-time": "12:04:27+01:00",
+  "document-url-lot": [
+   "https://www.dtvp.de/Satellite/notice/CXW8YYDDY60658F7/documents"
+  ],
+  "publication-date": "2026-12-23+01:00",
+  "estimated-value-proc": "1440000.00",
+  "links": {
+   "html": {
+    "DEU": "https://ted.europa.eu/de/notice/-/detail/895394-2026"
+   }
+  },
+  "identifier-lot": [
+   "LOT-0001"
+  ],
+  "deadline": [
+   "2027-01-02T23:59:59+01:00"
+  ],
+  "buyer-city": {
+   "mul": [
+    "Mainz",
+    "Hamburg"
+   ]
+  },
+  "notice-identifier": "23f5b847-1d9b-4fa5-b74b-4cafd7d04d53",
+  "place-of-performance": [
+   "DEB35",
+   "DE600",
+   "DEU",
+   "DEU",
+   "DEU",
+   "DEB35",
+   "DE600",
+   "DEU",
+   "DEU",
+   "DEU"
+  ],
+  "title-proc": {
+   "deu": "Externe Dienstleistungen Informationssicherheit"
+  },
+  "legal-basis": [
+   "32014L0024"
+  ],
+  "dispatch-date": "2026-12-22+01:00",
+  "estimated-value-cur-proc": "EUR",
+  "description-lot": {
+   "deu": [
+    "Das geschätzte Auftragsvolumen für die maximale Vertragslaufzeit beträgt 1.440 Personentage (PT)."
+   ]
+  },
+  "procedure-type": "open",
+  "deadline-receipt-tender-time-lot": [
+   "09:00:00+01:00"
+  ],
+  "classification-cpv": [
+   "72000000",
+   "72000000"
+  ],
+  "buyer-name": {
+   "deu": [
+    "Berufsgenossenschaft Holz und Metall",
+    "Verwaltungs-Berufsgenossenschaft Hamburg"
+   ]
+  },
+  "notice-version": 1,
+  "title-lot": {
+   "deu": [
+    "Externe Dienstleistungen Informationssicherheit"
+   ]
+  },
+  "description-proc": {
+   "deu": "Ziel der Beschaffung ist die Beauftragung eines erfahrenen und leistungsfähigen externen Beraterteams, bestehend aus zwei Beratenden, zur fachlichen Unterstützung der Auftraggeberin in den Bereichen Informationssicherheit, Business Continuity Management (BCM) und Risikomanagement sowie zur Übernahme von Projektverantwortung bei der Umsetzung entsprechender Maßnahmen. Für die Dienstleistungen dieser Ausschreibung soll ein Rahmenvertrag mit (voraussichtlich) halbjährlichen Einzelabrufen auf Basis von EVB-IT Verträgen (Dienstleistung) geschlossen werden."
+  }
+ },
+ {
+  "notice-identifier": "5b59e5df-2579-48a9-b122-bf49793dc6ce",
+  "place-of-performance": [
+   "DED51",
+   "DEU",
+   "DED51",
+   "DEU"
+  ],
+  "deadline-receipt-tender-date-lot": [
+   "2027-01-06+01:00"
+  ],
+  "title-proc": {
+   "deu": "DataMon - Rahmenvereinbarung für geodatenbasierte Plattform- und Entwicklungsleistungen"
+  },
+  "publication-number": "804302-2026",
+  "legal-basis": [
+   "32014L0024"
+  ],
+  "main-classification-proc": [
+   "72200000"
+  ],
+  "dispatch-date": "2026-11-17+01:00",
+  "procedure-identifier": "dc203cea-7885-47a2-81d1-609a9eaa466c",
+  "dispatch-time": "15:12:31+01:00",
+  "document-url-lot": [
+   "https://www.tender24.de/NetServer/TenderingProcedureDetails?function=_Details&TenderOID=54321-Tender-1a1e97ed96a-3b38b8d2b1765d8a"
+  ],
+  "description-lot": {
+   "deu": [
+    "Rahmenvertrag über 4 Jahre inklusive Erstleistung"
+   ]
+  },
+  "procedure-type": "open",
+  "deadline-receipt-tender-time-lot": [
+   "10:00:00+01:00"
+  ],
+  "classification-cpv": [
+   "72200000",
+   "72200000"
+  ],
+  "publication-date": "2026-11-19+01:00",
+  "buyer-name": {
+   "deu": [
+    "Helmholtz-Zentrum für Umweltforschung GmbH - UFZ"
+   ]
+  },
+  "links": {
+   "html": {
+    "DEU": "https://ted.europa.eu/de/notice/-/detail/804302-2026"
+   }
+  },
+  "notice-version": 1,
+  "identifier-lot": [
+   "LOT-0000"
+  ],
+  "buyer-city": {
+   "mul": [
+    "Leipzig"
+   ]
+  },
+  "title-lot": {
+   "deu": [
+    "DataMon - Rahmenvereinbarung für geodatenbasierte Plattform- und Entwicklungsleistungen"
+   ]
+  },
+  "description-proc": {
+   "deu": "DataMon - Rahmenvereinbarung für geodatenbasierte Plattform- und Entwicklungsleistungen"
+  }
+ },
+ {
+  "change-reason-code": "update-add",
+  "notice-identifier": "d94617c3-de75-4b6e-8006-3c8f2979b9fe",
+  "place-of-performance": [
+   "DED51",
+   "DEU",
+   "DED51",
+   "DEU"
+  ],
+  "deadline-receipt-tender-date-lot": [
+   "2027-01-18+01:00"
+  ],
+  "title-proc": {
+   "deu": "DataMon - Rahmenvereinbarung für geodatenbasierte Plattform- und Entwicklungsleistungen"
+  },
+  "publication-number": "897850-2026",
+  "legal-basis": [
+   "32014L0024"
+  ],
+  "main-classification-proc": [
+   "72200000"
+  ],
+  "dispatch-date": "2026-12-22+01:00",
+  "procedure-identifier": "dc203cea-7885-47a2-81d1-609a9eaa466c",
+  "dispatch-time": "09:50:12+01:00",
+  "document-url-lot": [
+   "https://www.tender24.de/NetServer/TenderingProcedureDetails?function=_Details&TenderOID=54321-Tender-1a1e97ed96a-3b38b8d2b1765d8a"
+  ],
+  "description-lot": {
+   "deu": [
+    "Rahmenvertrag über 4 Jahre inklusive Erstleistung"
+   ]
+  },
+  "procedure-type": "open",
+  "deadline-receipt-tender-time-lot": [
+   "10:00:00+01:00"
+  ],
+  "classification-cpv": [
+   "72200000",
+   "72200000"
+  ],
+  "publication-date": "2026-12-23+01:00",
+  "buyer-name": {
+   "deu": [
+    "Helmholtz-Zentrum für Umweltforschung GmbH - UFZ"
+   ]
+  },
+  "links": {
+   "html": {
+    "DEU": "https://ted.europa.eu/de/notice/-/detail/897850-2026"
+   }
+  },
+  "notice-version": 1,
+  "identifier-lot": [
+   "LOT-0000"
+  ],
+  "buyer-city": {
+   "mul": [
+    "Leipzig"
+   ]
+  },
+  "title-lot": {
+   "deu": [
+    "DataMon - Rahmenvereinbarung für geodatenbasierte Plattform- und Entwicklungsleistungen"
+   ]
+  },
+  "description-proc": {
+   "deu": "DataMon - Rahmenvereinbarung für geodatenbasierte Plattform- und Entwicklungsleistungen"
+  }
+ },
+ {
+  "change-reason-code": "update-add",
+  "publication-number": "810275-2026",
+  "main-classification-proc": [
+   "72230000"
+  ],
+  "procedure-identifier": "cd2f8e90-4457-4c6f-84ac-bd240956cf88",
+  "dispatch-time": "13:48:00+01:00",
+  "publication-date": "2026-11-20+01:00",
+  "estimated-value-proc": "1150000.00",
+  "links": {
+   "html": {
+    "DEU": "https://ted.europa.eu/de/notice/-/detail/810275-2026"
+   }
+  },
+  "identifier-lot": [
+   "LOT-0000"
+  ],
+  "buyer-city": {
+   "mul": [
+    "Hamburg"
+   ]
+  },
+  "deadline-receipt-request-date-lot": [
+   "2027-01-07+02:00"
+  ],
+  "notice-identifier": "316a461a-3bd3-453e-b4fd-ae383438fe83",
+  "place-of-performance": [
+   "DE600",
+   "DEU",
+   "DE600",
+   "DEU"
+  ],
+  "title-proc": {
+   "deu": "KI-Agenten für das Bauwesen und Building Information Modeling"
+  },
+  "legal-basis": [
+   "32014L0025"
+  ],
+  "dispatch-date": "2026-11-19+01:00",
+  "estimated-value-cur-proc": "EUR",
+  "deadline-receipt-request-time-lot": [
+   "10:00:00+02:00"
+  ],
+  "description-lot": {
+   "deu": [
+    "Die Hamburg Port Authority AöR (HPA) beabsichtigt den Abschluss einer Rahmenvereinbarung mit einem Auftragnehmer über Beratungs-, Konzeptions-, Pilotierungs-, Umsetzungs- und Befähigungsleistungen zum Einsatz von KI-Agenten im Bauwesen der Technical Division. Grundlage ist eine bereits vorliegende Konzeption mit priorisierten KI-Use-Cases, Agentenkonzepten und einem Umsetzungsplan. Diese ist zu validieren, zu schärfen und in einen praxistauglichen, skalierbaren Einführungsansatz zu überführen. Die Leistung ist keine reine Software- oder Toolbeschaffung und wird produkt- und herstellerneutral ausgeschrieben. Die Rahmenvereinbarung umfasst einen verbindlichen Initialabruf und optionale Einzelabrufe ohne Abrufverpflichtung. Der Initialabruf umfasst insbesondere die Validierung der Konzeptgrundlagen und des Use-Case-Portfolios, die Schärfung des Zielbilds, eine wiederverwendbare Referenzarchitektur, Governance-, Daten- und Integrationskonzept, Schulungsrahmen, Roadmap und Abrufplanung sowie die bedarfsgerechte Konkretisierung des ersten dokumentenbasierten Anwendungsfalls „BIM-Vorlagen und Standards“. Optionale Einzelabrufe betreffen die Abrufgruppen A bis J, unter anderem BIM-Vorlagen und Standards, AIA-Management, Bauwerksmonitoring, Projekt-Dokumentation, Strategie und Governance, Personen und Kompetenz, Tool- und Plattformunterstützung, Entwicklung und Pilotierung funktionsfähiger KI-Agenten, Betriebs-, Hosting- und Umgebungsleistungen sowie KI-Beratungs- und Potenzialleistungen. Die Auftraggeberin ist Betreiberin kritischer Infrastrukturen. Daten sind innerhalb der Europäischen Union beziehungsweise des Europäischen Wirtschaftsraums zu verarbeiten. Die Anforderungen aus Datenschutz, Informationssicherheit, dem Schutz kritischer Infrastrukturen und der KI-Verordnung (EU) 2024/1689 sind einzuhalten."
+   ]
+  },
+  "procedure-type": "neg-w-call",
+  "classification-cpv": [
+   "72230000",
+   "72263000",
+   "72262000",
+   "72267100",
+   "73000000",
+   "72230000",
+   "72262000",
+   "72263000",
+   "72267100",
+   "73000000"
+  ],
+  "buyer-name": {
+   "deu": [
+    "Hamburg Port Authority AöR"
+   ]
+  },
+  "notice-version": 1,
+  "title-lot": {
+   "deu": [
+    "KI-Agenten für das Bauwesen und Building Information Modeling"
+   ]
+  },
+  "description-proc": {
+   "deu": "Die Hamburg Port Authority AöR (HPA) beabsichtigt den Abschluss einer Rahmenvereinbarung mit einem Auftragnehmer über Beratungs-, Konzeptions-, Pilotierungs-, Umsetzungs- und Befähigungsleistungen zum Einsatz von KI-Agenten im Bauwesen der Technical Division. Grundlage ist eine bereits vorliegende Konzeption mit priorisierten KI-Use-Cases, Agentenkonzepten und einem Umsetzungsplan. Diese ist zu validieren, zu schärfen und in einen praxistauglichen, skalierbaren Einführungsansatz zu überführen. Die Leistung ist keine reine Software- oder Toolbeschaffung und wird produkt- und herstellerneutral ausgeschrieben. Die Rahmenvereinbarung umfasst einen verbindlichen Initialabruf und optionale Einzelabrufe ohne Abrufverpflichtung. Der Initialabruf umfasst insbesondere die Validierung der Konzeptgrundlagen und des Use-Case-Portfolios, die Schärfung des Zielbilds, eine wiederverwendbare Referenzarchitektur, Governance-, Daten- und Integrationskonzept, Schulungsrahmen, Roadmap und Abrufplanung sowie die bedarfsgerechte Konkretisierung des ersten dokumentenbasierten Anwendungsfalls „BIM-Vorlagen und Standards“. Optionale Einzelabrufe betreffen die Abrufgruppen A bis J, unter anderem BIM-Vorlagen und Standards, AIA-Management, Bauwerksmonitoring, Projekt-Dokumentation, Strategie und Governance, Personen und Kompetenz, Tool- und Plattformunterstützung, Entwicklung und Pilotierung funktionsfähiger KI-Agenten, Betriebs-, Hosting- und Umgebungsleistungen sowie KI-Beratungs- und Potenzialleistungen. Die Auftraggeberin ist Betreiberin kritischer Infrastrukturen. Daten sind innerhalb der Europäischen Union beziehungsweise des Europäischen Wirtschaftsraums zu verarbeiten. Die Anforderungen aus Datenschutz, Informationssicherheit, dem Schutz kritischer Infrastrukturen und der KI-Verordnung (EU) 2024/1689 sind einzuhalten. Die HPA plant, die Arbeit im Bauwesen und Building Information Modeling (BIM) durch den Einsatz von KI zu modernisieren. KI-Agenten sollen insbesondere als digitale Assistenz- und Unterstützungsfunktionen für BIM und Bauwerkszwillinge wirken, HPA-spezifische Projektmanagementaufgaben unterstützen und Prozesse wie Dokumentation, Archivierung und Zustandsanalysen vorbereitend unterstützen. Ein KI-Agent ist dabei eine fachlich abgegrenzte Verarbeitungseinheit mit definierter Aufgabe, Datenzugriffen, Qualitätsanforderungen und Grenzen; ein Chat ist lediglich ein möglicher Interaktionskanal. Verbindliche fachliche Entscheidungen und Freigaben bleiben den hierzu berechtigten Personen vorbehalten. Ziel ist die Beauftragung eines Dienstleisters, der die HPA bei der fachlichen, technischen, organisatorischen und methodischen Konkretisierung sowie bei Pilotierung, Befähigung und Skalierung von KI-Agenten unterstützt und die HPA befähigt, KI-Anwendungsfälle selbst einzuordnen, zu steuern und weiterzuentwickeln."
+  }
+ },
+ {
+  "publication-number": "848938-2026",
+  "main-classification-proc": [
+   "48730000"
+  ],
+  "procedure-identifier": "2bf35e17-1002-4188-a073-c6877b6044dc",
+  "dispatch-time": "16:30:04+01:00",
+  "document-url-lot": [
+   "https://www.subreport.de/E77276712",
+   "https://www.subreport.de/E77276712",
+   "https://www.subreport.de/E77276712"
+  ],
+  "publication-date": "2026-12-07+01:00",
+  "estimated-value-proc": "1876000.00",
+  "links": {
+   "html": {
+    "DEU": "https://ted.europa.eu/de/notice/-/detail/848938-2026"
+   }
+  },
+  "identifier-lot": [
+   "LOT-0001",
+   "LOT-0002",
+   "LOT-0003"
+  ],
+  "buyer-city": {
+   "mul": [
+    "Norderstedt"
+   ]
+  },
+  "deadline-receipt-request-date-lot": [
+   "2027-01-13+01:00",
+   "2027-01-13+01:00",
+   "2027-01-13+01:00"
+  ],
+  "notice-identifier": "2648ba8f-77c4-4030-b69c-536fc41abb9e",
+  "place-of-performance": [
+   "DEF0D",
+   "DEU",
+   "DEF0D",
+   "DEF0D",
+   "DEF0D",
+   "DEU",
+   "DEU",
+   "DEU"
+  ],
+  "title-proc": {
+   "deu": "Erweiterung und Verlängerung von Software- und Firewall Lizenzen sowie Services des Fabrikats Palo Alto und Cortex XSIAM, 3 LOSE, losweise Vergabe"
+  },
+  "legal-basis": [
+   "32014L0025"
+  ],
+  "dispatch-date": "2026-12-03+01:00",
+  "estimated-value-cur-proc": "EUR",
+  "deadline-receipt-request-time-lot": [
+   "14:00:00+01:00",
+   "14:00:00+01:00",
+   "14:00:00+01:00"
+  ],
+  "description-lot": {
+   "deu": [
+    "LOS 1: Vertragslaufzeit 25.06.2027 – 28.08.2030 PA 3420",
+    "LOS 2: Vertragslaufzeit 29.08.2027 – 28.08.2030 PA 3420",
+    "LOS 3: Vertragslaufzeit 01.04.2027 – 30.09.2029 Cortex XSIAM"
+   ]
+  },
+  "procedure-type": "neg-w-call",
+  "classification-cpv": [
+   "48730000",
+   "72263000",
+   "48730000",
+   "48730000",
+   "48730000",
+   "72263000"
+  ],
+  "buyer-name": {
+   "deu": [
+    "Stadtwerke Norderstedt"
+   ]
+  },
+  "notice-version": 1,
+  "title-lot": {
+   "deu": [
+    "Erweiterung und Verlängerung von Software- und Firewall Lizenzen sowie Services des Fabrikats Palo Alto und Cortex XSIAM 3 LOSE, losweise Vergabe",
+    "Erweiterung und Verlängerung von Software- und Firewall Lizenzen sowie Services des Fabrikats Palo Alto und Cortex XSIAM 3 LOSE, losweise Vergabe",
+    "Erweiterung und Verlängerung von Software- und Firewall Lizenzen sowie Services des Fabrikats Palo Alto und Cortex XSIAM 3 LOSE, losweise Vergabe"
+   ]
+  },
+  "description-proc": {
+   "deu": "LOS 1: Vertragslaufzeit 25.06.2027 – 28.08.2030 PA 3420 LOS 2: Vertragslaufzeit 29.08.2027 – 28.08.2030 PA 3420 LOS 3: Vertragslaufzeit 01.04.2027 – 30.09.2029 Cortex XSIAM"
+  }
+ }
+]

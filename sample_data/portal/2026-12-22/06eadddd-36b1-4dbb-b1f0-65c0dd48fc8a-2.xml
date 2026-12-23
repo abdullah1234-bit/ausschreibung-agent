@@ -1,0 +1,192 @@
+<cn:ContractNotice xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2" xmlns:cn="urn:oasis:names:specification:ubl:schema:xsd:ContractNotice-2" xmlns:efac="http://data.europa.eu/p27/eforms-ubl-extension-aggregate-components/1" xmlns:efbc="http://data.europa.eu/p27/eforms-ubl-extension-basic-components/1" xmlns:efext="http://data.europa.eu/p27/eforms-ubl-extensions/1" xmlns:ext="urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2">
+   <ext:UBLExtensions>
+      <ext:UBLExtension>
+         <ext:ExtensionContent>
+            <efext:EformsExtension>
+               <efac:Change>
+                  <efbc:ChangedNoticeIdentifier>1</efbc:ChangedNoticeIdentifier>
+                  <efac:ChangeReason>
+                     <efbc:ReasonCode listName="change-corrig-justification">cancel</efbc:ReasonCode>
+                     <efbc:ReasonDescription languageID="DEU">Das Vergabeverfahren wurde eingestellt</efbc:ReasonDescription>
+                  </efac:ChangeReason>
+               </efac:Change>
+            </efext:EformsExtension>
+         </ext:ExtensionContent>
+      </ext:UBLExtension>
+   </ext:UBLExtensions>
+   <cbc:UBLVersionID>2.3</cbc:UBLVersionID>
+   <cbc:CustomizationID>eforms-sdk-0.1</cbc:CustomizationID>
+   <cbc:ID>06eadddd-36b1-4dbb-b1f0-65c0dd48fc8a</cbc:ID>
+   <cbc:ContractFolderID>67c10988-d8c1-4d1b-9e2e-53fd346692ff</cbc:ContractFolderID>
+   <cbc:IssueDate>2026-12-22+01:00</cbc:IssueDate>
+   <cbc:IssueTime>12:42:35+01:00</cbc:IssueTime>
+   <cbc:VersionID>2</cbc:VersionID>
+   <cbc:RequestedPublicationDate>2026-12-22</cbc:RequestedPublicationDate>
+   <cbc:RegulatoryDomain>de-uvgo</cbc:RegulatoryDomain>
+   <cbc:NoticeTypeCode listName="change">cn-standard</cbc:NoticeTypeCode>
+   <cbc:NoticeLanguageCode>DEU</cbc:NoticeLanguageCode>
+   <cac:ContractingParty>
+      <cac:Party>
+         <cbc:WebsiteURI>http://www.evergabe-online.de/</cbc:WebsiteURI>
+         <cac:PartyName>
+            <cbc:Name languageID="DEU">BAPersBw I 1.5.2.3 Team Beschaffung BFD/ZAW</cbc:Name>
+         </cac:PartyName>
+         <cac:PostalAddress>
+            <cbc:StreetName>Militärringstr. 1000</cbc:StreetName>
+            <cbc:CityName>Köln</cbc:CityName>
+            <cbc:PostalZone>50737</cbc:PostalZone>
+            <cac:Country>
+               <cbc:IdentificationCode>DEU</cbc:IdentificationCode>
+            </cac:Country>
+         </cac:PostalAddress>
+         <cac:ServiceProviderParty>
+            <cbc:ServiceTypeCode listName="organisation-role">ted-esen</cbc:ServiceTypeCode>
+            <cac:Party>
+               <cbc:EndpointID>http://bescha.bund.de:9930:DE122268496</cbc:EndpointID>
+               <cac:PartyName>
+                  <cbc:Name>Beschaffungsamt des BMI</cbc:Name>
+               </cac:PartyName>
+               <cac:PostalAddress>
+                  <cbc:StreetName>Brühler Str. 3</cbc:StreetName>
+                  <cbc:CityName>Bonn</cbc:CityName>
+                  <cbc:PostalZone>53119</cbc:PostalZone>
+                  <cbc:CountrySubentityCode listName="nuts">DEA22</cbc:CountrySubentityCode>
+                  <cac:Country>
+                     <cbc:IdentificationCode>DEU</cbc:IdentificationCode>
+                  </cac:Country>
+               </cac:PostalAddress>
+               <cac:PartyLegalEntity>
+                  <cbc:CompanyID>0204: 991-1405-10</cbc:CompanyID>
+               </cac:PartyLegalEntity>
+               </cac:Party>
+         </cac:ServiceProviderParty>
+      </cac:Party>
+   </cac:ContractingParty>
+   <cac:TenderingTerms>
+      <cac:TenderValidityPeriod>
+         <cbc:DurationMeasure unitCode="DAY">94</cbc:DurationMeasure>
+      </cac:TenderValidityPeriod>
+      <cac:LotDistribution>
+         <cbc:GroupingLots>keine Losaufteilung</cbc:GroupingLots>
+      </cac:LotDistribution>
+   </cac:TenderingTerms>
+   <cac:TenderingProcess>
+      <cbc:ProcedureCode listName="procurement-procedure-type">de-open</cbc:ProcedureCode>
+   </cac:TenderingProcess>
+   <cac:ProcurementProject>
+      <cbc:ID schemeName="InternalID">6003175471-Team I 1 5.2.3 Beschfg BFD IM</cbc:ID>
+      <cbc:Name languageID="DEU">IM - Management of Risk- Practitioner - Online</cbc:Name>
+      <cbc:Description languageID="DEU">Ziel und Inhalt der Maßnahme:
+Den Teilnehmenden (TN) soll ein grundlegendes und praxisorientiertes Verständnis der wesentlichen "Ma-nagement of Risk (MoR)" - Prinzipien und Elemente vermittelt werden.
+Weiter soll ihnen die Gelegenheit ge-geben werden, die Zertifikatsprüfung abzulegen.
+Folgender Lernstoff muss beinhaltet sein:
+- Einleitung zu Risiko Management
+- Definition der wichtigsten Begriffe
+- Aufbau des MoR Frameworks
+- MoR-Prinzipien, Perspektiven und Prozesse
+- Das Kapitel "People"
+- Praktische Ausarbeitung und Übungen
+- Zertifikatsprüfung
+Der Kurs muss von einem/einer durch die APMG/AXELOS akkreditierten Dozenten/in durchgeführt werden.
+Anzahl und Dauer der Maßnahme(n):
+Rahmenvertrag über 4 Jahre mit der Verlängerungsoption um bis zu 2 Jahren.
+Pro Jahr sind bis zu 2 Abrufe geplant.
+Die Maßnahme hat eine Dauer von 3 Tagen mit 27 Unterrichtseinheiten (UE).
+Der Rahmenvertrag hat eine Laufzeit bis 31.12.2030.</cbc:Description>
+      <cbc:ProcurementTypeCode listName="contract-nature">services</cbc:ProcurementTypeCode>
+      <cbc:Note languageID="DEU">Vorraussichtlicher Zeitraum der Ausführung: Beginn: 03.05.2027
+Ende: 31.12.2030
+Bemerkung zur Ausführungsfrist: Anzahl und Dauer der Maßnahme(n):, Rahmenvertrag über 4 Jahre mit der Verlängerungsoption um bis zu 2 Jahren., Pro Jahr sind bis zu 2 Abrufe geplant., Die Maßnahme hat eine Dauer von 3 Tagen mit 27 Unterrichtseinheiten (UE). , Der Rahmenvertrag hat eine Laufzeit bis 31.12.2030.Unterteilung in Lose: keine Losaufteilung</cbc:Note>
+      <cac:MainCommodityClassification>
+         <cbc:ItemClassificationCode listName="cpv">80000000</cbc:ItemClassificationCode>
+      </cac:MainCommodityClassification>
+      <cac:RealizedLocation>
+         <cbc:Description languageID="DEU">Online</cbc:Description>
+      </cac:RealizedLocation>
+   </cac:ProcurementProject>
+   <cac:ProcurementProjectLot>
+      <cbc:ID schemeName="Lot">LOT-0000</cbc:ID>
+      <cac:TenderingTerms>
+         <ext:UBLExtensions>
+            <ext:UBLExtension>
+               <ext:ExtensionContent>
+                  <efext:EformsExtension>
+                     <efac:SelectionCriteria>
+                        <cbc:CriterionTypeCode listName="selection-criterion">sui-act</cbc:CriterionTypeCode>
+                        <cbc:Description languageID="DEU">k.A.</cbc:Description>
+                        <cbc:CalculationExpressionCode listName="usage">used</cbc:CalculationExpressionCode>
+                     </efac:SelectionCriteria>
+                  </efext:EformsExtension>
+               </ext:ExtensionContent>
+            </ext:UBLExtension>
+         </ext:UBLExtensions>
+         <cbc:VariantConstraintCode listName="permission">not-allowed</cbc:VariantConstraintCode>
+         <cac:RequiredFinancialGuarantee>
+            <cbc:GuaranteeTypeCode listName="required-guarantee">none</cbc:GuaranteeTypeCode>
+         </cac:RequiredFinancialGuarantee>
+         <cac:CallForTendersDocumentReference>
+            <cbc:ID>No ID</cbc:ID>
+            <cbc:DocumentTypeCode listName="communication-justification">sen-info</cbc:DocumentTypeCode>
+            <cbc:DocumentType>non-restricted-document</cbc:DocumentType>
+            <cac:Attachment>
+               <cac:ExternalReference>
+                  <cbc:URI>https://www.evergabe-online.de/tenderdetails.html?id=916090</cbc:URI>
+               </cac:ExternalReference>
+            </cac:Attachment>
+         </cac:CallForTendersDocumentReference>
+         <cac:PaymentTerms>
+            <cbc:Note languageID="DEU">Gemäß Bewerbungsbedingungen (Abschlags- und Schlusszahlungen im Rahmen der Verdingungsordnung für Leistungen Teil B (VOL/B))</cbc:Note>
+         </cac:PaymentTerms>
+         <cac:ContractExecutionRequirement>
+            <cbc:ExecutionRequirementCode listName="esignature-submission">false</cbc:ExecutionRequirementCode>
+         </cac:ContractExecutionRequirement>
+         <cac:AwardingTerms>
+            <cac:AwardingCriterion>
+               <cac:SubordinateAwardingCriterion>
+                  <cbc:Description languageID="DEU">siehe Vergabeunterlagen</cbc:Description>
+               </cac:SubordinateAwardingCriterion>
+            </cac:AwardingCriterion>
+         </cac:AwardingTerms>
+      </cac:TenderingTerms>
+      <cac:TenderingProcess>
+         <cbc:SubmissionMethodCode listName="esubmission">allowed</cbc:SubmissionMethodCode>
+         <cac:TenderSubmissionDeadlinePeriod>
+            <cbc:EndDate>2027-01-26+01:00</cbc:EndDate>
+            <cbc:EndTime>13:00:00+01:00</cbc:EndTime>
+         </cac:TenderSubmissionDeadlinePeriod>
+      </cac:TenderingProcess>
+      <cac:ProcurementProject>
+         <cbc:ID schemeName="InternalID">6003175471-Team I 1 5.2.3 Beschfg BFD IM</cbc:ID>
+         <cbc:Name languageID="DEU">IM - Management of Risk- Practitioner - Online</cbc:Name>
+         <cbc:Description languageID="DEU">Ziel und Inhalt der Maßnahme:
+Den Teilnehmenden (TN) soll ein grundlegendes und praxisorientiertes Verständnis der wesentlichen "Ma-nagement of Risk (MoR)" - Prinzipien und Elemente vermittelt werden.
+Weiter soll ihnen die Gelegenheit ge-geben werden, die Zertifikatsprüfung abzulegen.
+Folgender Lernstoff muss beinhaltet sein:
+- Einleitung zu Risiko Management
+- Definition der wichtigsten Begriffe
+- Aufbau des MoR Frameworks
+- MoR-Prinzipien, Perspektiven und Prozesse
+- Das Kapitel "People"
+- Praktische Ausarbeitung und Übungen
+- Zertifikatsprüfung
+Der Kurs muss von einem/einer durch die APMG/AXELOS akkreditierten Dozenten/in durchgeführt werden.
+Anzahl und Dauer der Maßnahme(n):
+Rahmenvertrag über 4 Jahre mit der Verlängerungsoption um bis zu 2 Jahren.
+Pro Jahr sind bis zu 2 Abrufe geplant.
+Die Maßnahme hat eine Dauer von 3 Tagen mit 27 Unterrichtseinheiten (UE).
+Der Rahmenvertrag hat eine Laufzeit bis 31.12.2030.</cbc:Description>
+         <cbc:Note languageID="DEU">Vorraussichtlicher Zeitraum der Ausführung: Beginn: 03.05.2027
+Ende: 31.12.2030
+Bemerkung zur Ausführungsfrist: Anzahl und Dauer der Maßnahme(n):, Rahmenvertrag über 4 Jahre mit der Verlängerungsoption um bis zu 2 Jahren., Pro Jahr sind bis zu 2 Abrufe geplant., Die Maßnahme hat eine Dauer von 3 Tagen mit 27 Unterrichtseinheiten (UE). , Der Rahmenvertrag hat eine Laufzeit bis 31.12.2030.Unterteilung in Lose: keine Losaufteilung</cbc:Note>
+         <cac:MainCommodityClassification>
+            <cbc:ItemClassificationCode listName="cpv">80000000</cbc:ItemClassificationCode>
+         </cac:MainCommodityClassification>
+         <cac:RealizedLocation>
+            <cbc:Description languageID="DEU">Online</cbc:Description>
+         </cac:RealizedLocation>
+         <cac:PlannedPeriod>
+            <cbc:DescriptionCode listName="timeperiod">UNKNOWN</cbc:DescriptionCode>
+         </cac:PlannedPeriod>
+      </cac:ProcurementProject>
+   </cac:ProcurementProjectLot>
+</cn:ContractNotice>

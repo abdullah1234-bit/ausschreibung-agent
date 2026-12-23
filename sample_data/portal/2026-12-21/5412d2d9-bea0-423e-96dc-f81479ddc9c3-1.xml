@@ -1,0 +1,238 @@
+<cn:ContractNotice xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2" xmlns:cn="urn:oasis:names:specification:ubl:schema:xsd:ContractNotice-2" xmlns:efac="http://data.europa.eu/p27/eforms-ubl-extension-aggregate-components/1" xmlns:efext="http://data.europa.eu/p27/eforms-ubl-extensions/1" xmlns:ext="urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2">
+   <cbc:UBLVersionID>2.3</cbc:UBLVersionID>
+   <cbc:CustomizationID>eforms-sdk-0.1</cbc:CustomizationID>
+   <cbc:ID>5412d2d9-bea0-423e-96dc-f81479ddc9c3</cbc:ID>
+   <cbc:ContractFolderID>2917f12a-381b-4f0d-b6d0-57d1c392d547</cbc:ContractFolderID>
+   <cbc:IssueDate>2026-12-21+01:00</cbc:IssueDate>
+   <cbc:IssueTime>12:45:00+01:00</cbc:IssueTime>
+   <cbc:VersionID>1</cbc:VersionID>
+   <cbc:RequestedPublicationDate>2026-12-21</cbc:RequestedPublicationDate>
+   <cbc:RegulatoryDomain>de-uvgo</cbc:RegulatoryDomain>
+   <cbc:NoticeTypeCode listName="competition">cn-standard</cbc:NoticeTypeCode>
+   <cbc:NoticeLanguageCode>DEU</cbc:NoticeLanguageCode>
+   <cac:ContractingParty>
+      <cac:Party>
+         <cbc:WebsiteURI>http://www.ble.de/zv</cbc:WebsiteURI>
+         <cac:PartyName>
+            <cbc:Name languageID="DEU">Bundesanstalt für Landwirtschaft und Ernährung (BLE)</cbc:Name>
+         </cac:PartyName>
+         <cac:PostalAddress>
+            <cbc:StreetName>Deichmanns Aue 29</cbc:StreetName>
+            <cbc:CityName>Bonn</cbc:CityName>
+            <cbc:PostalZone>53179</cbc:PostalZone>
+            <cac:Country>
+               <cbc:IdentificationCode>DEU</cbc:IdentificationCode>
+            </cac:Country>
+         </cac:PostalAddress>
+         <cac:ServiceProviderParty>
+            <cbc:ServiceTypeCode listName="organisation-role">ted-esen</cbc:ServiceTypeCode>
+            <cac:Party>
+               <cbc:EndpointID>http://bescha.bund.de:9930:DE122268496</cbc:EndpointID>
+               <cac:PartyName>
+                  <cbc:Name>Beschaffungsamt des BMI</cbc:Name>
+               </cac:PartyName>
+               <cac:PostalAddress>
+                  <cbc:StreetName>Brühler Str. 3</cbc:StreetName>
+                  <cbc:CityName>Bonn</cbc:CityName>
+                  <cbc:PostalZone>53119</cbc:PostalZone>
+                  <cbc:CountrySubentityCode listName="nuts">DEA22</cbc:CountrySubentityCode>
+                  <cac:Country>
+                     <cbc:IdentificationCode>DEU</cbc:IdentificationCode>
+                  </cac:Country>
+               </cac:PostalAddress>
+               <cac:PartyLegalEntity>
+                  <cbc:CompanyID>0204: 991-1405-10</cbc:CompanyID>
+               </cac:PartyLegalEntity>
+               </cac:Party>
+         </cac:ServiceProviderParty>
+      </cac:Party>
+   </cac:ContractingParty>
+   <cac:ContractingParty>
+      <cac:ContractingRepresentationType>
+         <cbc:RepresentationTypeCode listName="organisation-role">cpb-awa</cbc:RepresentationTypeCode>
+      </cac:ContractingRepresentationType>
+      <cac:Party>
+         <cbc:WebsiteURI>https://www.ble.de/zv</cbc:WebsiteURI>
+         <cac:PartyName>
+            <cbc:Name languageID="DEU">Bundesanstalt für Landwirtschaft und Ernährung (BLE)</cbc:Name>
+         </cac:PartyName>
+         <cac:PostalAddress>
+            <cbc:StreetName>Deichmanns Aue 29</cbc:StreetName>
+            <cbc:CityName>Bonn</cbc:CityName>
+            <cbc:PostalZone>53179</cbc:PostalZone>
+            <cac:Country>
+               <cbc:IdentificationCode>DEU</cbc:IdentificationCode>
+            </cac:Country>
+         </cac:PostalAddress>
+         <cac:ServiceProviderParty>
+            <cbc:ServiceTypeCode listName="organisation-role">ted-esen</cbc:ServiceTypeCode>
+            <cac:Party>
+               <cbc:EndpointID>http://bescha.bund.de:9930:DE122268496</cbc:EndpointID>
+               <cac:PartyName>
+                  <cbc:Name>Beschaffungsamt des BMI</cbc:Name>
+               </cac:PartyName>
+               <cac:PostalAddress>
+                  <cbc:StreetName>Brühler Str. 3</cbc:StreetName>
+                  <cbc:CityName>Bonn</cbc:CityName>
+                  <cbc:PostalZone>53119</cbc:PostalZone>
+                  <cbc:CountrySubentityCode listName="nuts">DEA22</cbc:CountrySubentityCode>
+                  <cac:Country>
+                     <cbc:IdentificationCode>DEU</cbc:IdentificationCode>
+                  </cac:Country>
+               </cac:PostalAddress>
+               <cac:PartyLegalEntity>
+                  <cbc:CompanyID>0204: 991-1405-10</cbc:CompanyID>
+               </cac:PartyLegalEntity>
+               </cac:Party>
+         </cac:ServiceProviderParty>
+      </cac:Party>
+   </cac:ContractingParty>
+   <cac:TenderingTerms>
+      <cac:TenderValidityPeriod>
+         <cbc:DurationMeasure unitCode="DAY">50</cbc:DurationMeasure>
+      </cac:TenderValidityPeriod>
+      <cac:LotDistribution>
+         <cbc:GroupingLots>keine Losaufteilung</cbc:GroupingLots>
+      </cac:LotDistribution>
+   </cac:TenderingTerms>
+   <cac:TenderingProcess>
+      <cbc:ProcedureCode listName="procurement-procedure-type">de-open</cbc:ProcedureCode>
+   </cac:TenderingProcess>
+   <cac:ProcurementProject>
+      <cbc:ID schemeName="InternalID">BA126-26</cbc:ID>
+      <cbc:Name languageID="DEU">Software Nexus Repository Pro und Nexus Firewall</cbc:Name>
+      <cbc:Description languageID="DEU">Software "Nexus Repository Pro" und "Nexus Firewall"
+Auftragsgegenstand ist die zeitlich befristete Überlassung von Standardsoftware für supply chain Schutz und Repository Firewall für die Dauer von drei Jahren.</cbc:Description>
+      <cbc:ProcurementTypeCode listName="contract-nature">supplies</cbc:ProcurementTypeCode>
+      <cbc:Note languageID="DEU">Vorraussichtlicher Zeitraum der Ausführung: Beginn: ..
+Ende: ..
+Bemerkung zur Ausführungsfrist: Die Ausführungsfristen sind den Vergabeunterlagen zu entnehmen.Unterteilung in Lose: keine Losaufteilung
+Zusätzliche Informationen: A)
+Die Vergabeunterlagen werden auf www.evergabe-online.de zum Download bereitgestellt.
+B)
+Das Angebot ist ausschließlich elektronisch auf der e- Vergabe- Plattform des Bundes www.evergabe-online.de ("Meine e- Vergabe") über die Funktion "Angebot abgeben" einzureichen. Es ist kein zip-Ordner zu verwenden. Angebote, welche auf anderem Wege, z. B. dem Postweg, persönlich, per E-Mail, per Fax oder über die Funktion "Vergabestelle kontaktieren" der e- Vergabe-Plattform des Bundes ("Meine e- Vergabe") als Nachricht übermittelt werden, sind ausgeschlossen und können nicht berücksichtigt werden.
+C)
+Zusätzlich zu den unter Nr. 11 beschriebenen Erklärungen hat der Bieter folgende Dokumente mit Angebotsabgabe vorzulegen:
+- Leistungsverzeichnis im aidf.-Format,
+- Eigenerklärung Angebotsbestätigung.
+D)
+Eventuelle Fragen sowie deren Beantwortung und ggf. ergänzende Dokumente werden allen potenziellen Bietern ausschließlich auf der e-Vergabe-Plattform des Bundes zur Verfügung gestellt und sind bei der Erstellung des Angebotes zu beachten.
+E)
+Bietergemeinschaften
+Nähere Angaben hierzu sind den Teilnahmebedingungen (siehe Vergabeunterlagen) zu entnehmen.
+F)
+Nachunternehmen/Unteraufträge
+Nähere Angaben hierzu sind den Teilnahmebedingungen (siehe Vergabeunterlagen) zu entnehmen.
+G)
+Die Anwendung von UN-Kaufrecht wird ausgeschlossen. Im Übrigen gilt ausschließlich deutsches Recht.
+H)
+Die gesamte Korrespondenz ist in deutscher Sprache abzufassen.</cbc:Note>
+      <cac:MainCommodityClassification>
+         <cbc:ItemClassificationCode listName="cpv">48100000</cbc:ItemClassificationCode>
+      </cac:MainCommodityClassification>
+      <cac:RealizedLocation>
+         <cbc:Description languageID="DEU">Bundesanstalt für Landwirtschaft und Ernährung (BLE)
+Referat 221
+Deichmanns Aue 29
+53119 Bonn</cbc:Description>
+      </cac:RealizedLocation>
+   </cac:ProcurementProject>
+   <cac:ProcurementProjectLot>
+      <cbc:ID schemeName="Lot">LOT-0000</cbc:ID>
+      <cac:TenderingTerms>
+         <ext:UBLExtensions>
+            <ext:UBLExtension>
+               <ext:ExtensionContent>
+                  <efext:EformsExtension>
+                     <efac:SelectionCriteria>
+                        <cbc:CriterionTypeCode listName="selection-criterion">sui-act</cbc:CriterionTypeCode>
+                        <cbc:Description languageID="DEU">- Eigenerklärung Ausschlussgründe (siehe Vergabeunterlagen)
+Mit Angebotsabgabe ist die vollständig und zweifelsfrei ausgefüllte Eigenerklärung Ausschlussgründe in Textform gemäß § 126b BGB zu übermitteln.
+- Eigenerklärung Auftragsverarbeitung
+Mit Angebotsabgabe ist die vollständig und zweifelsfrei ausgefüllte Eigenerklärung Auftragsverarbeitung in Textform gemäß § 126b BGB zu übermitteln.
+- Eigenerklärung Hafpflichtversicherung (siehe Vergabeunterlagen)
+Mit Angebotsabgabe ist die vollständig und zweifelsfrei ausgefüllte Eigenerklärung Haftpflichtversicherung in Textform gemäß § 126b BGB zu übermitteln.</cbc:Description>
+                        <cbc:CalculationExpressionCode listName="usage">used</cbc:CalculationExpressionCode>
+                     </efac:SelectionCriteria>
+                  </efext:EformsExtension>
+               </ext:ExtensionContent>
+            </ext:UBLExtension>
+         </ext:UBLExtensions>
+         <cbc:VariantConstraintCode listName="permission">not-allowed</cbc:VariantConstraintCode>
+         <cac:RequiredFinancialGuarantee>
+            <cbc:GuaranteeTypeCode listName="required-guarantee">none</cbc:GuaranteeTypeCode>
+         </cac:RequiredFinancialGuarantee>
+         <cac:CallForTendersDocumentReference>
+            <cbc:ID>No ID</cbc:ID>
+            <cbc:DocumentTypeCode listName="communication-justification">sen-info</cbc:DocumentTypeCode>
+            <cbc:DocumentType>non-restricted-document</cbc:DocumentType>
+            <cac:Attachment>
+               <cac:ExternalReference>
+                  <cbc:URI>https://www.evergabe-online.de/tenderdetails.html?id=915856</cbc:URI>
+               </cac:ExternalReference>
+            </cac:Attachment>
+         </cac:CallForTendersDocumentReference>
+         <cac:PaymentTerms>
+            <cbc:Note languageID="DEU">Wesentliche Zahlungsbedingungen sind in den Vergabeunterlagen genannt.</cbc:Note>
+         </cac:PaymentTerms>
+         <cac:ContractExecutionRequirement>
+            <cbc:ExecutionRequirementCode listName="esignature-submission">false</cbc:ExecutionRequirementCode>
+         </cac:ContractExecutionRequirement>
+         <cac:AwardingTerms>
+            <cac:AwardingCriterion>
+               <cac:SubordinateAwardingCriterion>
+                  <cbc:Description languageID="DEU">Preis</cbc:Description>
+               </cac:SubordinateAwardingCriterion>
+            </cac:AwardingCriterion>
+         </cac:AwardingTerms>
+      </cac:TenderingTerms>
+      <cac:TenderingProcess>
+         <cbc:SubmissionMethodCode listName="esubmission">allowed</cbc:SubmissionMethodCode>
+         <cac:TenderSubmissionDeadlinePeriod>
+            <cbc:EndDate>2027-01-19+01:00</cbc:EndDate>
+            <cbc:EndTime>12:00:00+01:00</cbc:EndTime>
+         </cac:TenderSubmissionDeadlinePeriod>
+      </cac:TenderingProcess>
+      <cac:ProcurementProject>
+         <cbc:ID schemeName="InternalID">BA126-26</cbc:ID>
+         <cbc:Name languageID="DEU">Software Nexus Repository Pro und Nexus Firewall</cbc:Name>
+         <cbc:Description languageID="DEU">Software "Nexus Repository Pro" und "Nexus Firewall"
+Auftragsgegenstand ist die zeitlich befristete Überlassung von Standardsoftware für supply chain Schutz und Repository Firewall für die Dauer von drei Jahren.</cbc:Description>
+         <cbc:Note languageID="DEU">Vorraussichtlicher Zeitraum der Ausführung: Beginn: ..
+Ende: ..
+Bemerkung zur Ausführungsfrist: Die Ausführungsfristen sind den Vergabeunterlagen zu entnehmen.Unterteilung in Lose: keine Losaufteilung
+Zusätzliche Informationen: A)
+Die Vergabeunterlagen werden auf www.evergabe-online.de zum Download bereitgestellt.
+B)
+Das Angebot ist ausschließlich elektronisch auf der e- Vergabe- Plattform des Bundes www.evergabe-online.de ("Meine e- Vergabe") über die Funktion "Angebot abgeben" einzureichen. Es ist kein zip-Ordner zu verwenden. Angebote, welche auf anderem Wege, z. B. dem Postweg, persönlich, per E-Mail, per Fax oder über die Funktion "Vergabestelle kontaktieren" der e- Vergabe-Plattform des Bundes ("Meine e- Vergabe") als Nachricht übermittelt werden, sind ausgeschlossen und können nicht berücksichtigt werden.
+C)
+Zusätzlich zu den unter Nr. 11 beschriebenen Erklärungen hat der Bieter folgende Dokumente mit Angebotsabgabe vorzulegen:
+- Leistungsverzeichnis im aidf.-Format,
+- Eigenerklärung Angebotsbestätigung.
+D)
+Eventuelle Fragen sowie deren Beantwortung und ggf. ergänzende Dokumente werden allen potenziellen Bietern ausschließlich auf der e-Vergabe-Plattform des Bundes zur Verfügung gestellt und sind bei der Erstellung des Angebotes zu beachten.
+E)
+Bietergemeinschaften
+Nähere Angaben hierzu sind den Teilnahmebedingungen (siehe Vergabeunterlagen) zu entnehmen.
+F)
+Nachunternehmen/Unteraufträge
+Nähere Angaben hierzu sind den Teilnahmebedingungen (siehe Vergabeunterlagen) zu entnehmen.
+G)
+Die Anwendung von UN-Kaufrecht wird ausgeschlossen. Im Übrigen gilt ausschließlich deutsches Recht.
+H)
+Die gesamte Korrespondenz ist in deutscher Sprache abzufassen.</cbc:Note>
+         <cac:MainCommodityClassification>
+            <cbc:ItemClassificationCode listName="cpv">48100000</cbc:ItemClassificationCode>
+         </cac:MainCommodityClassification>
+         <cac:RealizedLocation>
+            <cbc:Description languageID="DEU">Bundesanstalt für Landwirtschaft und Ernährung (BLE)
+Referat 221
+Deichmanns Aue 29
+53119 Bonn</cbc:Description>
+         </cac:RealizedLocation>
+         <cac:PlannedPeriod>
+            <cbc:DescriptionCode listName="timeperiod">UNKNOWN</cbc:DescriptionCode>
+         </cac:PlannedPeriod>
+      </cac:ProcurementProject>
+   </cac:ProcurementProjectLot>
+</cn:ContractNotice>
