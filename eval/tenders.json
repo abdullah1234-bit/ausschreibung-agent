@@ -1,0 +1,1284 @@
+{
+ "as_of": "2026-12-23T15:39:36+00:00",
+ "tenders": [
+  {
+   "source": "ted",
+   "notice_id": "fcf8ba51-a2b7-4b32-9936-1aacdcd0ab14",
+   "version": 1,
+   "procedure_id": "da6e6fc7-c831-46e7-b714-fa04a6c7325b",
+   "title": "Website-Betreuung",
+   "published": "2026-12-16",
+   "sent": "2026-12-14T15:33:02+00:00",
+   "publication_number": "872835-2026",
+   "description": "Die NOW GmbH betreibt im Rahmen ihrer Tätigkeiten insgesamt 19 Webseiten, die fortlaufend gepflegt und aktualisiert werden müssen. Die Ausschreibung dient der Beschaffung von Dienstleistungen zur Betreuung der Webseiten, die insbesondere die nachfolgenden Tätigkeitsbereiche erfasst: - technische Wartung - Weiterentwicklung der Webseiten (auf Abruf) - Content Management und optional die Migration 4 weiterer Webseiten. Der Vertrag hat eine maximale Laufzeit von 4 Jahren. Beginn der Leistung soll der 01.03.2027 sein.",
+   "buyer": "NOW GmbH",
+   "buyer_city": "Berlin",
+   "cpv_main": "72413000",
+   "cpv_codes": [
+    "72413000",
+    "72422000"
+   ],
+   "regions": [
+    "anyw"
+   ],
+   "procedure_type": "open",
+   "legal_basis": "32014L0024",
+   "deadline_type": "tender",
+   "first_deadline": "2027-01-19T13:00:00+00:00",
+   "last_deadline": "2027-01-19T13:00:00+00:00",
+   "question_deadline": "2027-01-08T22:59:59+00:00",
+   "value": null,
+   "currency": null,
+   "documents_url": "https://www.dtvp.de/Satellite/notice/CXP4YWL4RG1/documents",
+   "notice_url": "https://ted.europa.eu/de/notice/-/detail/872835-2026",
+   "cancelled": false,
+   "lots": [
+    {
+     "lot_id": "LOT-0001",
+     "title": "Website-Betreuung",
+     "description": "Die NOW GmbH betreibt im Rahmen ihrer Tätigkeiten insgesamt 19 Webseiten, die fortlaufende gepflegt und aktualisiert werden müssen. Die Ausschreibung dient der Beschaffung von Dienstleistungen zur Betreuung der Webseiten, die insbesondere die nachfolgenden Tätigkeitsbereiche erfasst: - technische Wartung - Weiterentwicklung der Webseiten (auf Abruf) - Content Management und optional die Migration 4 weiterer Webseiten. Der Vertrag hat eine maximale Laufzeit von 4 Jahren. Beginn der Leistung soll der 01.03.2027 sein.",
+     "deadline": "2027-01-19T13:00:00+00:00"
+    }
+   ]
+  },
+  {
+   "source": "ted",
+   "notice_id": "42120ab5-0698-4c5a-b7fc-528817740f60",
+   "version": 1,
+   "procedure_id": "6128d584-41ea-44c1-a684-0e54f9102295",
+   "title": "Integrierte Produktionsplanungs- und steuerung BaySF",
+   "published": "2026-12-23",
+   "sent": "2026-12-22T13:43:03+00:00",
+   "publication_number": "897731-2026",
+   "description": "Die Bayerischen Staatsforsten AöR (BaySF) beabsichtigen die Beschaffung und Einführung eines integrierten Produktionsplanungs- und -steuerungssystems (PPS) für die digitale Planung, Steuerung, Durchführung und Auswertung forstlicher Maßnahmen. Ziel des Vorhabens ist die durchgängige Digitalisierung und Optimierung der strategischen, operativen und dispositiven Prozesse der Waldbewirtschaftung sowie die Ablösung bestehender Insellösungen und Medienbrüche durch ein zentrales, integriertes System. Das PPS soll insbesondere die Maßnahmenplanung, Ressourcen- und Kapazitätssteuerung, mobile und offlinefähige Arbeitsprozesse im Wald, die Zusammenarbeit mit externen Dienstleistern, die Integration von GIS- und SAP-Systemen sowie ein umfassendes Berichtswesen unterstützen. Die Einführung erfolgt modular und schrittweise im Rahmen eines wettbewerblichen Dialogs. Gegenstand der Beschaffung sind neben der Software auch erforderliche Implementierungs-, Integrations-, Projektmanagement-, Schulungs-, Betriebs- und Softwarepflegeleistungen.",
+   "buyer": "Bayerische Staatsforsten AöR",
+   "buyer_city": "Regensburg",
+   "cpv_main": "72000000",
+   "cpv_codes": [
+    "72000000",
+    "72200000",
+    "72212000",
+    "72212100",
+    "72230000",
+    "72250000",
+    "72260000"
+   ],
+   "regions": [
+    "DE232",
+    "DEU"
+   ],
+   "procedure_type": "comp-dial",
+   "legal_basis": "32014L0024",
+   "deadline_type": "request",
+   "first_deadline": "2027-01-25T11:00:00+00:00",
+   "last_deadline": "2027-01-25T11:00:00+00:00",
+   "question_deadline": "2027-01-14T11:00:00+00:00",
+   "value": null,
+   "currency": null,
+   "documents_url": "https://bieterzugang.deutsche-evergabe.de/evergabe.bieter/api/supplier/external/deeplink/subproject/4b87443b-9eed-475e-ace1-f06dabac3827",
+   "notice_url": "https://ted.europa.eu/de/notice/-/detail/897731-2026",
+   "cancelled": false,
+   "lots": [
+    {
+     "lot_id": "LOT-0001",
+     "title": "Integrierte Produktionsplanungs- und steuerung BaySF",
+     "description": "Die Bayerischen Staatsforsten AöR (BaySF) beabsichtigen die Beschaffung und Einführung eines integrierten Produktionsplanungs- und -steuerungssystems (PPS) für die digitale Planung, Steuerung, Durchführung und Auswertung forstlicher Maßnahmen. Ziel des Vorhabens ist die durchgängige Digitalisierung und Optimierung der strategischen, operativen und dispositiven Prozesse der Waldbewirtschaftung sowie die Ablösung bestehender Insellösungen und Medienbrüche durch ein zentrales, integriertes System. Das PPS soll insbesondere die Maßnahmenplanung, Ressourcen- und Kapazitätssteuerung, mobile und offlinefähige Arbeitsprozesse im Wald, die Zusammenarbeit mit externen Dienstleistern, die Integration von GIS- und SAP-Systemen sowie ein umfassendes Berichtswesen unterstützen. Die Einführung erfolgt modular und schrittweise im Rahmen eines wettbewerblichen Dialogs. Gegenstand der Beschaffung sind neben der Software auch erforderliche Implementierungs-, Integrations-, Projektmanagement-, Schulungs-, Betriebs- und Softwarepflegeleistungen.",
+     "deadline": "2027-01-25T11:00:00+00:00"
+    }
+   ]
+  },
+  {
+   "source": "ted",
+   "notice_id": "4bb8c203-e300-47bb-b04b-fe8896efc560",
+   "version": 1,
+   "procedure_id": "7e7d435a-5747-4a8f-873a-9ee7dafee1fa",
+   "title": "Cloudbasiertes Redaktionssystem",
+   "published": "2026-12-08",
+   "sent": "2026-12-07T11:05:09+00:00",
+   "publication_number": "852832-2026",
+   "description": "Cloudbasiertes Redaktionssystem",
+   "buyer": "Bundesanstalt für Landwirtschaft und Ernährung (BLE)",
+   "buyer_city": "Bonn",
+   "cpv_main": "72000000",
+   "cpv_codes": [
+    "72000000"
+   ],
+   "regions": [
+    "DEA22",
+    "DEU"
+   ],
+   "procedure_type": "open",
+   "legal_basis": "32014L0024",
+   "deadline_type": "tender",
+   "first_deadline": "2027-01-19T11:00:00+00:00",
+   "last_deadline": "2027-01-19T11:00:00+00:00",
+   "question_deadline": null,
+   "value": null,
+   "currency": null,
+   "documents_url": "https://www.evergabe-online.de/tenderdocuments.html?id=912473",
+   "notice_url": "https://ted.europa.eu/de/notice/-/detail/852832-2026",
+   "cancelled": false,
+   "lots": [
+    {
+     "lot_id": "LOT-0000",
+     "title": "Cloudbasiertes Redaktionssystem",
+     "description": "Auftragsgegenstand ist die Bereitstellung eines cloudbasierten Redaktionssystems zur Koordinierung und Planung der Kommunikationsaktivitäten folgender zwei Newsrooms des Auftraggebers: Bundeszentrum für Ernährung (BZfE) und Bundesinformationszentrum Landwirtschaft (BZL).",
+     "deadline": "2027-01-19T11:00:00+00:00"
+    }
+   ]
+  },
+  {
+   "source": "ted",
+   "notice_id": "8e907f6f-c42c-4ad3-8ad8-a5a50fea97e4",
+   "version": 1,
+   "procedure_id": "7aa3b5f8-17b4-42fb-b572-c8da230458b6",
+   "title": "Beschaffung einer neuen XDR-Lösung",
+   "published": "2026-11-30",
+   "sent": "2026-11-27T10:17:56+00:00",
+   "publication_number": "830406-2026",
+   "description": "Beschaffung, Bereitstellung, Einführung und Betriebsunterstützung einer neuen Extended-Detection-and-Response-Lösung (XDR) für die Heinrich-Heine-Universität Düsseldorf. Die Lösung dient der Absicherung der IT-Endpunkte, insbesondere der Mitarbeitenden-Clients und zentralen Server, sowie der Stärkung der Cyber-Resilienz der Universität. Der Leistungsumfang umfasst insbesondere die XDR-Plattform, erforderliche Software-Komponenten und Lizenzen, ggf. Managed Security Services, Einführungs-, Support-, Schulungs- und Dokumentationsleistungen sowie datenschutz- und compliancebezogene Anforderungen.",
+   "buyer": "Heinrich-Heine-Universität Düsseldorf",
+   "buyer_city": "Düsseldorf",
+   "cpv_main": "48730000",
+   "cpv_codes": [
+    "48730000"
+   ],
+   "regions": [
+    "DEA11",
+    "DEU"
+   ],
+   "procedure_type": "neg-w-call",
+   "legal_basis": "32014L0024",
+   "deadline_type": "request",
+   "first_deadline": "2027-01-15T11:00:00+00:00",
+   "last_deadline": "2027-01-15T11:00:00+00:00",
+   "question_deadline": "2026-12-07T22:59:59+00:00",
+   "value": null,
+   "currency": null,
+   "documents_url": "https://www.evergabe.nrw.de/VMPSatellite/notice/CXVHY58YT215SYC5/documents",
+   "notice_url": "https://ted.europa.eu/de/notice/-/detail/830406-2026",
+   "cancelled": false,
+   "lots": [
+    {
+     "lot_id": "LOT-0001",
+     "title": "Beschaffung einer neuen XDR-Lösung",
+     "description": "Gegenstand der Beschaffung ist die Bereitstellung, Einführung und Betriebsunterstützung einer neuen Extended-Detection-and-Response-Lösung (XDR) für die Heinrich-Heine-Universität Düsseldorf. Die Lösung soll die IT-Endpunkte der Universität, insbesondere Mitarbeitenden-Clients, zentrale Server sowie weitere relevante Endpunkttypen, absichern und die Erkennung, Analyse und Reaktion auf Cyberbedrohungen verbessern. Der Leistungsumfang umfasst insbesondere die Lieferung bzw. Bereitstellung der erforderlichen XDR-Plattform, der notwendigen Software-Komponenten und Software-Lizenzen, der Agenten- und Managementkomponenten sowie ggf. erforderlicher Hardware bei einer On-Premises-Bereitstellung. Die Lösung soll als SaaS-, On-Premises- oder hybride Betriebsform angeboten werden können und in die bestehende IT-Systemlandschaft der Universität integrierbar sein. Zu den Anforderungen gehören insbesondere Management- und Monitoring-Funktionen, Telemetrie- und Analysefunktionen, plattformübergreifende Unterstützung für Windows-, Linux- und macOS-Systeme, Möglichkeiten zur Erkennung und Reaktion auf Sicherheitsvorfälle, Deployment- und Integrationsmöglichkeiten, insbesondere in bestehende Verwaltungs- und Betriebsumgebungen, sowie Funktionen zur Protokollierung, Auditierbarkeit und Einhaltung datenschutz- und compliancebezogener Vorgaben. Der Beschaffungsumfang umfasst ferner ggf. Managed Security Services, Support- und Einführungsleistungen, Installationsunterstützung, Schulungen, Dokumentationsleistungen sowie die Unterstützung bei Workshop, Teststellung und späterer Inbetriebnahme der Lösung.",
+     "deadline": "2027-01-15T11:00:00+00:00"
+    }
+   ]
+  },
+  {
+   "source": "ted",
+   "notice_id": "f85d76c9-5445-44f9-b875-3fa734219450",
+   "version": 1,
+   "procedure_id": "f958eda5-35d5-4776-bc47-70e79f78a7f5",
+   "title": "Lieferung/Verlängerung von Atlassian Data Center Produkten",
+   "published": "2026-12-16",
+   "sent": "2026-12-15T12:46:37+00:00",
+   "publication_number": "872824-2026",
+   "description": "Lieferung/Verlängerung von Atlassian Data Center Produkten",
+   "buyer": "Deutscher Wetterdienst",
+   "buyer_city": "Offenbach am Main",
+   "cpv_main": "48000000",
+   "cpv_codes": [
+    "48000000"
+   ],
+   "regions": [
+    "DE713",
+    "DEU"
+   ],
+   "procedure_type": "open",
+   "legal_basis": "32014L0024",
+   "deadline_type": "tender",
+   "first_deadline": "2027-01-15T08:00:00+00:00",
+   "last_deadline": "2027-01-15T08:00:00+00:00",
+   "question_deadline": "2027-01-05T22:59:59+00:00",
+   "value": null,
+   "currency": null,
+   "documents_url": "https://evergabe.bundesverkehrsverwaltung.de/VMPSatellite/notice/CXWSYY5DY4A7DQDH/documents",
+   "notice_url": "https://ted.europa.eu/de/notice/-/detail/872824-2026",
+   "cancelled": false,
+   "lots": [
+    {
+     "lot_id": "LOT-0001",
+     "title": "Lieferung/Verlängerung von Atlassian Data Center Produkten",
+     "description": "Auftragsgegenstand ist die Lieferung/Verlängerung von Atlassian Data Center Produkten mit einer Laufzeit von 12 Monaten.",
+     "deadline": "2027-01-15T08:00:00+00:00"
+    }
+   ]
+  },
+  {
+   "source": "ted",
+   "notice_id": "b5884f33-0135-4003-9d4a-f0af14dfc50b",
+   "version": 1,
+   "procedure_id": "e9fd263a-bd3d-4dd3-96c2-4734bf2eb634",
+   "title": "Ausstattung Innung Elektrotechnik Münster AS2",
+   "published": "2026-12-08",
+   "sent": "2026-12-06T09:07:55+00:00",
+   "publication_number": "852926-2026",
+   "description": "Software zur WLAN-Modellierung",
+   "buyer": "Innung für Elektrotechnik Münster",
+   "buyer_city": "Münster",
+   "cpv_main": "48000000",
+   "cpv_codes": [
+    "48000000",
+    "48200000"
+   ],
+   "regions": [
+    "DEU"
+   ],
+   "procedure_type": "open",
+   "legal_basis": "32014L0024",
+   "deadline_type": "tender",
+   "first_deadline": "2027-01-10T22:59:00+00:00",
+   "last_deadline": "2027-01-10T22:59:00+00:00",
+   "question_deadline": "2026-12-18T22:59:59+00:00",
+   "value": null,
+   "currency": null,
+   "documents_url": "https://www.dtvp.de/Satellite/notice/CXP4YML4DKM/documents",
+   "notice_url": "https://ted.europa.eu/de/notice/-/detail/852926-2026",
+   "cancelled": false,
+   "lots": [
+    {
+     "lot_id": "LOT-0001",
+     "title": "WLAN-Modellierungssoftware",
+     "description": "Beschaffung einer Modellierungssoftware zur Simulation einer optimalen WLAN-Ausleuchtung unter Einbeziehung der verwendeten Funkquellen.",
+     "deadline": "2027-01-10T22:59:00+00:00"
+    }
+   ]
+  },
+  {
+   "source": "ted",
+   "notice_id": "b83b32f5-1692-4b99-9a56-3ebd90742f48",
+   "version": 1,
+   "procedure_id": "248152bd-080c-4567-b1d9-511c135173a2",
+   "title": "RV Webdienstleistungen",
+   "published": "2026-12-10",
+   "sent": "2026-12-09T12:21:13+00:00",
+   "publication_number": "857740-2026",
+   "description": "Ziel der Dienstleistung, die durch diese Ausschreibung abgefragt wird, ist die Betreuung, Weiterentwicklung und Neuentwicklung von Websites und Webdienstleistungen für die ZUG. Die ZUG betreibt im Rahmen ihrer Projektträgerschaft im Auftrag des Umwelt- und des Wirtschaftsministeriums derzeit mehrere TYPO3-Websites. Diese müssen gehostet, technisch betreut (Wartung und Problembehandlung) sowie weiterentwickelt und ausgebaut werden. Mit der Übernahme neuer Förderprogramme und Aufträge kommt es zudem vor, dass bestehende Websites von der ZUG übernommen oder neue Websites entwickelt werden. Hierfür benötigt die ZUG zuverlässige und erfahrene Dienstleistende, die mindestens folgende Kompetenzen aufweisen: - TYPO3-Backendentwicklung - Frontendentwicklung - Hosting und Serverkonfiguration, Deployment - Continuous Integration/Maintenance - UX / UI - Matomo-Hosting und -konfiguration - Konzeption - Beratung - Barrierefreiheit - Datenschutz",
+   "buyer": "Zukunft - Umwelt - Gesellschaft gGmbH",
+   "buyer_city": "Bonn",
+   "cpv_main": "72212220",
+   "cpv_codes": [
+    "72212220",
+    "72000000",
+    "72400000"
+   ],
+   "regions": [
+    "anyw"
+   ],
+   "procedure_type": "open",
+   "legal_basis": "32014L0024",
+   "deadline_type": "tender",
+   "first_deadline": "2027-01-11T09:00:00+00:00",
+   "last_deadline": "2027-01-11T09:00:00+00:00",
+   "question_deadline": "2027-01-04T22:59:59+00:00",
+   "value": 4200000.0,
+   "currency": "EUR",
+   "documents_url": "https://www.dtvp.de/Satellite/notice/CXVHY69DYY5RYB1Y/documents",
+   "notice_url": "https://ted.europa.eu/de/notice/-/detail/857740-2026",
+   "cancelled": false,
+   "lots": [
+    {
+     "lot_id": "LOT-0001",
+     "title": "RV Webdienstleistungen",
+     "description": "Ziel der Dienstleistung, die durch diese Ausschreibung abgefragt wird, ist die Betreuung, Weiterentwicklung und Neuentwicklung von Websites und Webdienstleistungen für die ZUG.",
+     "deadline": "2027-01-11T09:00:00+00:00"
+    }
+   ]
+  },
+  {
+   "source": "ted",
+   "notice_id": "bdf3b71b-76d1-44fe-89d0-fe5aa2011f2b",
+   "version": 1,
+   "procedure_id": "bdf3b71b-76d1-44fe-89d0-fe5aa2011f2b",
+   "title": "Beschaffung zentrale Medientechnik",
+   "published": "2026-12-03",
+   "sent": "2026-12-02T11:36:00+00:00",
+   "publication_number": "842505-2026",
+   "description": "Der Freistaat Bayern, vertreten durch das Bayerische Staatsministerium des Inneren, für Sport und Integration (StMI), dieses vertreten durch das Bayerische Landeskriminalamt, beabsichtigt die Beschaffung der zentralen Medientechnik für die Autorisierten Stelle Bayern (AS BY) in Königsbrunn. Gegenstand ist der Abschluss je eines EVB-IT Systemsvertrages je Los in 2 Losen.",
+   "buyer": "Bayerisches Landeskriminalamt",
+   "buyer_city": "München",
+   "cpv_main": "32320000",
+   "cpv_codes": [
+    "32320000",
+    "72212000"
+   ],
+   "regions": [
+    "DE276",
+    "DEU"
+   ],
+   "procedure_type": "open",
+   "legal_basis": "32014L0024",
+   "deadline_type": "tender",
+   "first_deadline": "2027-01-25T11:00:00+00:00",
+   "last_deadline": "2027-01-25T11:00:00+00:00",
+   "question_deadline": null,
+   "value": null,
+   "currency": null,
+   "documents_url": "https://www.deutsche-evergabe.de/dashboards/dashboard_off/bdf3b71b-76d1-44fe-89d0-fe5aa2011f2b",
+   "notice_url": "https://ted.europa.eu/de/notice/-/detail/842505-2026",
+   "cancelled": false,
+   "lots": [
+    {
+     "lot_id": "LOT-0001",
+     "title": "Los 1 Hardwarebeschaffung",
+     "description": "Lieferung, Montage und Inbetriebnahme der Medientechnik auf Basis von AV-over-IP (IPMX, SMPTE 2110, NMOS): Sender und Empfänger, Smart Screens mit Touch, Steuerpanels, Audioverstärker, Videowand und Seitenmonitore der Leitstelle. Dazu gehören Demontage und Entsorgung der Altgeräte. Objektbesichtigung ist Pflicht.",
+     "deadline": "2027-01-25T11:00:00+00:00"
+    },
+    {
+     "lot_id": "LOT-0002",
+     "title": "Los 2 Softwareerstellung",
+     "description": "Konzeption, Erstellung, Installation, Integration und Inbetriebnahme einer zentralen Steuerungssoftware mit mandantenfähiger Weboberfläche auf einem Server der AS BY, inklusive Dokumentation und Übergabe, sodass der AG die Software selbst weiterentwickeln kann.",
+     "deadline": "2027-01-25T11:00:00+00:00"
+    }
+   ]
+  },
+  {
+   "source": "ted",
+   "notice_id": "49cc1723-1c33-46e4-a1e7-8a9166d80db3",
+   "version": 1,
+   "procedure_id": "3281ad2a-500a-43d8-9b33-b5d64e7230c4",
+   "title": "Simulation von Cyber-Angriffen - Zunächst als Phishing mit Meldebutton in MS Outlook",
+   "published": "2026-12-11",
+   "sent": "2026-12-09T16:31:53+00:00",
+   "publication_number": "860947-2026",
+   "description": "Die KfW benötigt folgende fortlaufende Infrastrukturleistung (Software-as-a-Service Dienstleistung): a) Bereitstellung und fortwährende Weiterentwicklung eines standardisierten IT-Tools, mit dem die KfW gegenüber ihren Mitarbeitenden Cyber-Angriffe – zunächst in Gestalt erfundener aber glaubwürdig klingender Phishing-Mails – simulieren und deren Reaktion hierauf dokumentieren kann. Nutzer des Simulations-Tools wird das für Informationssicherheit zuständige Team der KfW sein. Adressaten der simulierten Cyber-Angriffe, die zunächst via Phishing-Mails erfolgen, sind die Mitarbeitenden der KfW, der KfW IPEX-Bank GmbH und der KfW Capital GmbH & Co.KG – im Folgenden vereinfacht bezeichnet als „KfW-Mitarbeitende“. b) Platzierung eines Schaltknopfes in der E-Mail-Anwendung der KfW (Microsoft Outlook), mit dessen Hilfe KfW-Mitarbeitende alle Mails, die sie für Phishing-Angriffe halten, unverzüglich und unkompliziert an das Security Operations Center der KfW melden können (sog. „Meldebutton“). c) Bereitstellung eines Online-Portals mit Reporting-Funktionalität mit allen Informationen, welche die KfW für eine umfassende Analyse und Auswertung benötigt, inwieweit ihre Mitarbeitenden einen simulierten Cyber-Angriff – zunächst in Gestalt einer erhaltenen ausgedachten Phishing-Mail – tatsächlich als Angriff erkannt und gemeldet haben. d) Bereitstellung eines Supports, der mit deutsch- und englischsprachigen Fachkräften besetzt und entweder telefonisch oder per E-Mail erreichbar ist während folgender Zeiten: Montag bis Freitag 09:00 Uhr bis 17:00 Uhr außer an bundesweiten gesetzlichen Feiertagen und an freien Tagen gemäß Tarifvertrag öffentlicher Banken. Supportanfragen müssen binnen 3 Werktagen beantwortet werden. Störungsmeldungen sind binnen 2 Werktagen zu beantworten. e) Fortlaufende Unterstützung des in der KfW für Informationssicherheit zuständigen Teams in der Konzeption und Ausführung von Angriffssimulationen. Dies umfasst im Besonderen die überzeugende Gestaltung von Phishing-Mails sowie den Umgang des Auftraggebers mit auftretenden neuen Erscheinungsformen und Angriffsvektoren von Cyber-Attacken. Spätestens nach Ablauf des ersten Vertragsjahres ist die KfW berechtigt, neben simuliertem E-Mail Phishing zusätzlich folgende Leistung abzurufen: -- Der Auftragnehmer (im Folgenden: AN) führt rollenbasierte Kampagnen durch, etwa zielgruppenspezifisches Spear-Phishing. Spätestens nach Ablauf des zweiten Vertragsjahres ist die KfW berechtigt, neben simuliertem E-Mail Phishing und rollenbasierten Kampagnen zusätzlich folgende Leistungen abzurufen: -- Vishing: Der Auftragnehmer simuliert realitätsnah KI-generiertes zielgruppenspezifisches Voice-Cloning, etwa in Gestalt von CEO-Fraud. -- Deepfake Video: Der Auftragnehmer erstellt zielgruppenspezifisch KI-generierte ausgedachte Deepfake Videos und simuliert sie täuschend echt per WebEx oder über andere Collaboration-Tools, die die KfW zum fraglichen Zeitpunkt einsetzt. Besondere Ausführungsbedingungen der Leistungserbringung: (a) Nicht benötigte Daten (z.B. Log-In Daten) wird der AN soweit technisch möglich weder erheben noch speichern. (b) Der AN unternimmt kein personengenaues Tracking des Klick- oder Eingabeverhaltens, welches KfW-Mitarbeitende während eines simulierten Cyber- bzw. Phishing-Angriffs zeigen. Durch den AN bereitgestellte Reports im Dashboard sind komplett anonym.",
+   "buyer": "KfW Bankengruppe",
+   "buyer_city": "Frankfurt am Main",
+   "cpv_main": "72268000",
+   "cpv_codes": [
+    "72268000",
+    "72261000",
+    "72263000",
+    "72314000",
+    "72319000"
+   ],
+   "regions": [
+    "DE712",
+    "DEU"
+   ],
+   "procedure_type": "open",
+   "legal_basis": "32014L0024",
+   "deadline_type": "tender",
+   "first_deadline": "2027-01-25T09:00:00+00:00",
+   "last_deadline": "2027-01-25T09:00:00+00:00",
+   "question_deadline": "2027-01-12T22:59:00+00:00",
+   "value": null,
+   "currency": null,
+   "documents_url": "https://ausschreibungen.kfw.de/evergabe.bieter/api/supplier/external/deeplink/subproject/c1ca2591-baa1-47b9-b6cf-4bc363b328ac",
+   "notice_url": "https://ted.europa.eu/de/notice/-/detail/860947-2026",
+   "cancelled": false,
+   "lots": [
+    {
+     "lot_id": "LOT-0001",
+     "title": "Simulation von Cyber-Angriffen - Zunächst als Phishing mit Meldebutton in MS Outlook",
+     "description": "Die KfW benötigt folgende fortlaufende Infrastrukturleistung (Software-as-a-Service Dienstleistung): a) Bereitstellung und fortwährende Weiterentwicklung eines standardisierten IT-Tools, mit dem die KfW gegenüber ihren Mitarbeitenden Cyber-Angriffe – zunächst in Gestalt erfundener aber glaubwürdig klingender Phishing-Mails – simulieren und deren Reaktion hierauf dokumentieren kann. Nutzer des Simulations-Tools wird das für Informationssicherheit zuständige Team der KfW sein. Adressaten der simulierten Cyber-Angriffe, die zunächst via Phishing-Mails erfolgen, sind die Mitarbeitenden der KfW, der KfW IPEX-Bank GmbH und der KfW Capital GmbH & Co.KG – im Folgenden vereinfacht bezeichnet als „KfW-Mitarbeitende“. b) Platzierung eines Schaltknopfes in der E-Mail-Anwendung der KfW (Microsoft Outlook), mit dessen Hilfe KfW-Mitarbeitende alle Mails, die sie für Phishing-Angriffe halten, unverzüglich und unkompliziert an das Security Operations Center der KfW melden können (sog. „Meldebutton“). c) Bereitstellung eines Online-Portals mit Reporting-Funktionalität mit allen Informationen, welche die KfW für eine umfassende Analyse und Auswertung benötigt, inwieweit ihre Mitarbeitenden einen simulierten Cyber-Angriff – zunächst in Gestalt einer erhaltenen ausgedachten Phishing-Mail – tatsächlich als Angriff erkannt und gemeldet haben. d) Bereitstellung eines Supports, der mit deutsch- und englischsprachigen Fachkräften besetzt und entweder telefonisch oder per E-Mail erreichbar ist während folgender Zeiten: Montag bis Freitag 09:00 Uhr bis 17:00 Uhr außer an bundesweiten gesetzlichen Feiertagen und an freien Tagen gemäß Tarifvertrag öffentlicher Banken. Supportanfragen müssen binnen 3 Werktagen beantwortet werden. Störungsmeldungen sind binnen 2 Werktagen zu beantworten. e) Fortlaufende Unterstützung des in der KfW für Informationssicherheit zuständigen Teams in der Konzeption und Ausführung von Angriffssimulationen. Dies umfasst im Besonderen die überzeugende Gestaltung von Phishing-Mails sowie den Umgang des Auftraggebers mit auftretenden neuen Erscheinungsformen und Angriffsvektoren von Cyber-Attacken. Spätestens nach Ablauf des ersten Vertragsjahres ist die KfW berechtigt, neben simuliertem E-Mail Phishing zusätzlich folgende Leistung abzurufen: -- Der Auftragnehmer (im Folgenden: AN) führt rollenbasierte Kampagnen durch, etwa zielgruppenspezifisches Spear-Phishing. Spätestens nach Ablauf des zweiten Vertragsjahres ist die KfW berechtigt, neben simuliertem E-Mail Phishing und rollenbasierten Kampagnen zusätzlich folgende Leistungen abzurufen: -- Vishing: Der Auftragnehmer simuliert realitätsnah KI-generiertes zielgruppenspezifisches Voice-Cloning, etwa in Gestalt von CEO-Fraud. -- Deepfake Video: Der Auftragnehmer erstellt zielgruppenspezifisch KI-generierte ausgedachte Deepfake Videos und simuliert sie täuschend echt per WebEx oder über andere Collaboration-Tools, die die KfW zum fraglichen Zeitpunkt einsetzt. Besondere Ausführungsbedingungen der Leistungserbringung: (a) Nicht benötigte Daten (z.B. Log-In Daten) wird der AN soweit technisch möglich weder erheben noch speichern. (b) Der AN unternimmt kein personengenaues Tracking des Klick- oder Eingabeverhaltens, welches KfW-Mitarbeitende während eines simulierten Cyber- bzw. Phishing-Angriffs zeigen. Durch den AN bereitgestellte Reports im Dashboard sind komplett anonym.",
+     "deadline": "2027-01-25T09:00:00+00:00"
+    }
+   ]
+  },
+  {
+   "source": "ted",
+   "notice_id": "9c390f14-558d-437d-a5f5-72bf90ef2e24",
+   "version": 1,
+   "procedure_id": "0a276c1c-b87e-4c38-9dd2-7ef4e3e1e37d",
+   "title": "Development Support",
+   "published": "2026-12-22",
+   "sent": "2026-12-21T11:58:34+00:00",
+   "publication_number": "893579-2026",
+   "description": "COMMON CODES GmbH (Common Codes or hereinafter also \"the Client\") intends to conclude a framework agreement with up to three contractors for software development support services for Germany\"s national European Digital Identity Wallet (EUDI Wallet) and its asso-ciated EUDI Wallet ecosystem. This document describes the procedural and submission requirements for the procurement procedure. The EUDI Wallet is an initiative of the European Commission that will provide EU citizens, residents and businesses with a digital identity and a personal digital wallet. It allows them to prove their identity securely and easily when accessing digital services. The wallet app ena-bles users to securely receive, store and share digital documents and credentials, and to sign documents electronically or to seal them. For example, it is intended to make it possible to provide the documents required for opening a new bank account, enrolling at a university abroad or applying for a job. Privacy must be protected at all times; the person concerned must be able to control which data is shared and who has access to it. Regulation (EU) No 910/2014 as amended by Regulation (EU) 2024/1183 (eIDAS 2.0) enables the digital transformation of the public sector and ensures that more services are acces-sible digitally, including across borders. For businesses, it will be easier to offer online services throughout Europe, as the EUDI Wallet provides secure authentication and is available to every potential customer in the EU. Each Member State provides at least one version of the EUDI Wallet, built on the same common specifications. On behalf of the Federal Ministry for Digital Affairs and State Modernisation (BMDS), Common Codes carries out the project \"EUDI Wallet Infrastructure\" and, as part of this assignment, develops the national EUDI Wallet for Germany (d-you) and its ecosystem compo-nents. With this tender, the Client establishes a framework agreement for hands-on development support. The Client seeks specialists with proven, practical experience in the roles described in this Service Description, who support the Client in delivering specific service modules. The tender is not aimed at the delivery of a complete product by an external party. The framework contract runs for 2 years after tender conclusion. The Client may extend the Framework Agreement twice, in each case by one additional year. The estimated contract value is 3.960.000 EUR net. This amount relates to the contract term including extension op-tions. Considering a potential four-year service period, a total maximum contract value of 4.752.000 EUR applies. The contractor (whether a group of companies or a single company) must have its head office within the European Economic Area (EEA). Further information on the scope of services can be found in the service description (Part B of the tender documentation).",
+   "buyer": "Common Codes GmbH",
+   "buyer_city": "Berlin",
+   "cpv_main": "72200000",
+   "cpv_codes": [
+    "72200000"
+   ],
+   "regions": [
+    "DE300",
+    "DEU"
+   ],
+   "procedure_type": "open",
+   "legal_basis": "32014L0024",
+   "deadline_type": "tender",
+   "first_deadline": "2027-01-05T09:00:00+00:00",
+   "last_deadline": "2027-01-05T09:00:00+00:00",
+   "question_deadline": "2026-12-18T22:59:59+00:00",
+   "value": null,
+   "currency": null,
+   "documents_url": "https://www.dtvp.de/Satellite/notice/CXP4D9L4DLK/documents",
+   "notice_url": "https://ted.europa.eu/de/notice/-/detail/893579-2026",
+   "cancelled": false,
+   "lots": [
+    {
+     "lot_id": "LOT-0001",
+     "title": "Development Support",
+     "description": "COMMON CODES GmbH (Common Codes or hereinafter also \"the Client\") intends to conclude a framework agreement with up to three contractors for software development support services for Germany\"s national European Digital Identity Wallet (EUDI Wallet) and its asso-ciated EUDI Wallet ecosystem. This document describes the procedural and submission requirements for the procurement procedure. The EUDI Wallet is an initiative of the European Commission that will provide EU citizens, residents and businesses with a digital identity and a personal digital wallet. It allows them to prove their identity securely and easily when accessing digital services. The wallet app ena-bles users to securely receive, store and share digital documents and credentials, and to sign documents electronically or to seal them. For example, it is intended to make it possible to provide the documents required for opening a new bank account, enrolling at a university abroad or applying for a job. Privacy must be protected at all times; the person concerned must be able to control which data is shared and who has access to it. Regulation (EU) No 910/2014 as amended by Regulation (EU) 2024/1183 (eIDAS 2.0) enables the digital transformation of the public sector and ensures that more services are acces-sible digitally, including across borders. For businesses, it will be easier to offer online services throughout Europe, as the EUDI Wallet provides secure authentication and is available to every potential customer in the EU. Each Member State provides at least one version of the EUDI Wallet, built on the same common specifications. On behalf of the Federal Ministry for Digital Affairs and State Modernisation (BMDS), Common Codes carries out the project \"EUDI Wallet Infrastructure\" and, as part of this assignment, develops the national EUDI Wallet for Germany (d-you) and its ecosystem compo-nents. With this tender, the Client establishes a framework agreement for hands-on development support. The Client seeks specialists with proven, practical experience in the roles described in this Service Description, who support the Client in delivering specific service modules. The tender is not aimed at the delivery of a complete product by an external party. The framework contract runs for 2 years after tender conclusion. The Client may extend the Framework Agreement twice, in each case by one additional year. The estimated contract value is 3.960.000 EUR net. This amount relates to the contract term including extension op-tions. Considering a potential four-year service period, a total maximum contract value of 4.752.000 EUR applies. The contractor (whether a group of companies or a single company) must have its head office within the European Economic Area (EEA). Further information on the scope of services can be found in the service description (Part B of the tender documentation).",
+     "deadline": "2027-01-05T09:00:00+00:00"
+    }
+   ]
+  },
+  {
+   "source": "ted",
+   "notice_id": "a37081d3-6d90-4c64-955b-4f632d70723e",
+   "version": 1,
+   "procedure_id": "f7d8ca6a-f579-4444-aeed-c35bc29c162f",
+   "title": "Abschluss von Rahmenvereinbarungen über die Lieferung von einer schlüsselfertigen PKI-Lösung für die Polizei NRW",
+   "published": "2026-12-22",
+   "sent": "2026-12-21T08:24:44+00:00",
+   "publication_number": "890724-2026",
+   "description": "Das Landesamt für Zentrale Polizeiliche Dienste Nordrhein-Westfalen beabsichtigt, im Zuge des vorliegenden offenen Verfahrens einen EVB-IT Erstellungsvertrag für die Erstellung einer schlüsselfertigen PKI-Lösung auf Basis von Hardware-Appliances zur manuellen und automatisierten Bereitstellung von digitalen Zertifikaten für den internen Einsatz bei der Polizei NRW gemäß Leistungsbeschreibung (Kapitel B) zu vergeben.",
+   "buyer": "Landesamt für Zentrale Polizeiliche Dienste Nordrhein-Westfalen",
+   "buyer_city": "Duisburg",
+   "cpv_main": "48200000",
+   "cpv_codes": [
+    "48200000"
+   ],
+   "regions": [
+    "DEA12",
+    "DEU"
+   ],
+   "procedure_type": "open",
+   "legal_basis": "32014L0024",
+   "deadline_type": "tender",
+   "first_deadline": "2027-01-19T11:00:00+00:00",
+   "last_deadline": "2027-01-19T11:00:00+00:00",
+   "question_deadline": "2026-12-21T22:59:59+00:00",
+   "value": null,
+   "currency": null,
+   "documents_url": "https://www.evergabe.nrw.de/VMPSatellite/notice/CXS7YY5DY5KAKD4A/documents",
+   "notice_url": "https://ted.europa.eu/de/notice/-/detail/890724-2026",
+   "cancelled": false,
+   "lots": [
+    {
+     "lot_id": "LOT-0001",
+     "title": "Abschluss von Rahmenvereinbarungen über die Lieferung von einer schlüsselfertigen PKI-Lösung für die Polizei NRW",
+     "description": "Im Hinblick auf die Rahmenvereinbarung werden keine Mindestabnahmemengen vereinbart. Nach Rechtsprechung des EuGH vom 17.06.2021_RS C - 23/20 - ist der Auftraggeber zur Sicherung der Transparenz und Diskriminierungsfreiheit im Wettbewerb dazu verpflichtet, eine Höchstmenge anzugeben. Eine Abrufverpflichtung kann daraus nicht abgeleitet werden. Der Auftraggeber schätzt, dass während der gesamten Vertragslaufzeit acht (8) Produkte aus der Rahmenvereinbarung abgerufen werden. Die Höchstmenge der anliegenden Rahmenvereinbarungen wird auf acht (8) Hardware Appliances beziffert. Die Rahmenvereinbarung endet ohne dass es einer Kündigung bedarf, je nachdem welches Ereignis früher eintritt, mit dem Ablauf der Laufzeit der Rahmenvereinbarung (Mindestlaufzeit bei Betätigung des Kündigungsrechts durch den Auftraggeber, oder Maximallaufzeit bei fehlender Kündigung des Auftraggebers) oder bei Erreichen der Höchstmenge.",
+     "deadline": "2027-01-19T11:00:00+00:00"
+    }
+   ]
+  },
+  {
+   "source": "ted",
+   "notice_id": "e3f045b0-c071-4bcb-be89-4cd73082e8f1",
+   "version": 1,
+   "procedure_id": "0727d0dd-ff19-40bd-8306-e061b94b5c1d",
+   "title": "Beschaffung und Einführung einer Vertragsmanagement-Software (SaaS)",
+   "published": "2026-12-23",
+   "sent": "2026-12-22T08:44:33+00:00",
+   "publication_number": "896022-2026",
+   "description": "Ausgeschrieben wird ein EVB-IT-Cloudvertrag. Dieser hat die Beschaffung und Einführung einer zentralen, webbasierten Vertragsmanagementlösung zum Inhalt. Folgende Leistungen beinhaltet der Vertrag: • Bezug der Nutzungsrechte der Software (Software as a Service - Lösung (SaaS)) einschließlich der für ihre Nutzung erforderlichen technischen Infrastruktur, • Dienstleistungen zum Aufbau und Einführung (Implementierung, Konfiguration, Datenmigration sowie Schulung) • Wartungs- und Supportleistungen im Rahmen des Betriebs • Dienstleistungen auf Abruf (nach Herstellung der Betriebsbereitschaft) Mit Zuschlagserteilung wird der EVB-IT-Cloudvertrag geschlossen. Er hat eine unbefristete Laufzeit und eine Mindestvertragslaufzeit von 48 Monaten.",
+   "buyer": "BAHN-BKK",
+   "buyer_city": "Frankfurt/Main",
+   "cpv_main": "48311100",
+   "cpv_codes": [
+    "48311100",
+    "48000000",
+    "72300000",
+    "72224100",
+    "72268000"
+   ],
+   "regions": [
+    "DE712",
+    "DEU"
+   ],
+   "procedure_type": "open",
+   "legal_basis": "32014L0024",
+   "deadline_type": "tender",
+   "first_deadline": "2027-02-02T09:00:00+00:00",
+   "last_deadline": "2027-02-02T09:00:00+00:00",
+   "question_deadline": null,
+   "value": 215000.0,
+   "currency": "EUR",
+   "documents_url": "https://www.subreport.de/E61121311",
+   "notice_url": "https://ted.europa.eu/de/notice/-/detail/896022-2026",
+   "cancelled": false,
+   "lots": [
+    {
+     "lot_id": "LOT-0001",
+     "title": "Beschaffung und Einführung einer Vertragsmanagement-Software (SaaS)",
+     "description": "Ausgeschrieben wird ein EVB-IT-Cloudvertrag. Dieser hat die Beschaffung und Einführung einer zentralen, webbasierten Vertragsmanagementlösung zum Inhalt. Folgende Leistungen beinhaltet der Vertrag: • Bezug der Nutzungsrechte der Software (Software as a Service - Lösung (SaaS)) einschließlich der für ihre Nutzung erforderlichen technischen Infrastruktur, • Dienstleistungen zum Aufbau und Einführung (Implementierung, Konfiguration, Datenmigration sowie Schulung) • Wartungs- und Supportleistungen im Rahmen des Betriebs • Dienstleistungen auf Abruf (nach Herstellung der Betriebsbereitschaft) Mit Zuschlagserteilung wird der EVB-IT-Cloudvertrag geschlossen. Er hat eine unbefristete Laufzeit und eine Mindestvertragslaufzeit von 48 Monaten. Der Leistungsumfang umfasst mindestens: • die Bereitstellung der Vertragsdatenbank als Software-as-a-Service-Lösung über eine verschlüsselte Webverbindung, • die Erfassung, Pflege und Verwaltung von Vertragsstammdaten, Vertragsdokumenten, Anlagen, Nachträgen, Kündigungen, Verlängerungen, Fristen, Terminen, Aufgaben und Freigaben, • die Unterstützung zur Erfassung, Klassifizierung, Analyse und Zusammenfassung von Vertragsdokumenten sowie die Extraktion vertragsrelevanter Daten, • die Einrichtung und Nutzung regelbasierter Workflows für die Bearbeitung, Prüfung, Freigabe, Änderung, Verlängerung und Kündigung von Verträgen, • die automatisierte Überwachung von Vertragslaufzeiten, Kündigungsfristen, Verlängerungsoptionen, Wiedervorlagen und weiteren festgelegten Terminen einschließlich automatisierter Erinnerungen und Eskalationen, • Automatisierte Funktionen zur Analyse, Klassifizierung, Zusammenfassung und Auswertung von Vertragsinhalten, • die Volltextsuche sowie die strukturierte Suche, Filterung und Auswertung von Vertragsdaten und Vertragsdokumenten, • die Erstellung, Speicherung und der Export von Auswertungen und Berichten zu Vertragsbeständen, Laufzeiten, Fristen, Vertragswerten, Vertragsarten, Vertragspartnern und Bearbeitungsständen, • die Anbindbarkeit von Signaturlösungen über dokumentierte Schnittstellen für medienbruchfreie Vertragsprozesse, • die rollen- und berechtigungsbasierte Zugriffsteuerung, • die revisionssichere, nachvollziehbare Ablage und Historisierung von Vertragsdokumenten, Datenänderungen, Freigaben und Bearbeitungsschritten, • standardisierte und dokumentierte APIs zur Integration in bestehende und zukünftige Unternehmensanwendungen, • die Bereitstellung von Nutzungs-, Administrations- und Betriebsdokumentationen, • die Beratung und Unterstützung bei Einführung, • die Durchführung von Schulungen für unterschiedliche Benutzergruppen, • den Betrieb, die Wartung, die Fehlerbehebung, die Datensicherung, die Wiederherstellung, die Sicherheitsaktualisierung und den Support der SaaS-Vertragsdatenbank, • die Migration des bestehenden Vertragsbestandes der Verwaltungskostenverträge einschließlich zugehöriger Dokumente und Metadaten, • die Migration des bestehenden Vertragsbestandes der SGB-V-Verträge einschließlich zugehöriger Dokumente und Metadaten.",
+     "deadline": "2027-02-02T09:00:00+00:00"
+    }
+   ]
+  },
+  {
+   "source": "ted",
+   "notice_id": "0c48cd78-98e2-44db-acc8-9ed76729540d",
+   "version": 1,
+   "procedure_id": "8e931a7b-9713-47d7-86c9-d53b8b533078",
+   "title": "Verbunddatenbank",
+   "published": "2026-12-10",
+   "sent": "2026-12-09T10:58:54+00:00",
+   "publication_number": "859235-2026",
+   "description": "Gegenstand der Ausschreibung ist die Konzeption, Entwicklung und Implementierung einer Verbundabrechnungsdatenbank zur digitalen Erfassung, Verarbeitung und Bereitstellung von Verbunddaten. Ziel ist die Entwicklung einer leistungsfähigen und zukunftssicheren Datenbankanwendung, über die die für die Verbundabrechnung erforderlichen Daten von den beteiligten lokalen Nahverkehrsorganisationen bzw. deren Verkehrsunternehmen online erfasst und an den Auftraggeber übermittelt werden können. Die Anwendung soll die strukturierte Erfassung und Verarbeitung der Daten unterstützen und eine verlässliche Datengrundlage für die nachgelagerten Abrechnungs- und Auswertungsprozesse schaffen. Der Leistungsumfang umfasst insbesondere die fachliche und technische Konzeption der Anwendung, die Programmierung der Datenbank und der erforderlichen webbasierten Benutzeroberflächen, die Umsetzung geeigneter Prüf- und Validierungsmechanismen sowie die Implementierung der notwendigen Funktionen für Datenimport, Datenexport und Datenverarbeitung. Darüber hinaus sind die Anforderungen an Datenschutz, Informationssicherheit, Benutzer- und Berechtigungsverwaltung sowie Nachvollziehbarkeit der Datenverarbeitung zu berücksichtigen. Bestandteil der Leistung sind ebenfalls die technische Dokumentation, Tests und Qualitätssicherung sowie die Unterstützung bei der Einführung und Inbetriebnahme der Anwendung. Die detaillierten fachlichen und technischen Anforderungen sowie die weiteren Rahmenbedingungen ergeben sich aus den Vergabeunterlagen.",
+   "buyer": "Rhein-Main-Verkehrsverbund GmbH",
+   "buyer_city": "Hofheim am Taunus",
+   "cpv_main": "72000000",
+   "cpv_codes": [
+    "72000000",
+    "72260000",
+    "72212610"
+   ],
+   "regions": [
+    "DE71A",
+    "DEU"
+   ],
+   "procedure_type": "restricted",
+   "legal_basis": "32014L0024",
+   "deadline_type": "request",
+   "first_deadline": "2027-01-19T10:00:00+00:00",
+   "last_deadline": "2027-01-19T10:00:00+00:00",
+   "question_deadline": null,
+   "value": null,
+   "currency": null,
+   "documents_url": "https://vergabe-rmv.de/E94943643",
+   "notice_url": "https://ted.europa.eu/de/notice/-/detail/859235-2026",
+   "cancelled": false,
+   "lots": [
+    {
+     "lot_id": "LOT-0000",
+     "title": "Verbunddatenbank",
+     "description": "Gegenstand der Ausschreibung ist die Konzeption, Entwicklung und Implementierung einer Verbundabrechnungsdatenbank zur digitalen Erfassung, Verarbeitung und Bereitstellung von Verbunddaten. Ziel ist die Entwicklung einer leistungsfähigen und zukunftssicheren Datenbankanwendung, über die die für die Verbundabrechnung erforderlichen Daten von den beteiligten lokalen Nahverkehrsorganisationen bzw. deren Verkehrsunternehmen online erfasst und an den Auftraggeber übermittelt werden können. Die Anwendung soll die strukturierte Erfassung und Verarbeitung der Daten unterstützen und eine verlässliche Datengrundlage für die nachgelagerten Abrechnungs- und Auswertungsprozesse schaffen. Der Leistungsumfang umfasst insbesondere die fachliche und technische Konzeption der Anwendung, die Programmierung der Datenbank und der erforderlichen webbasierten Benutzeroberflächen, die Umsetzung geeigneter Prüf- und Validierungsmechanismen sowie die Implementierung der notwendigen Funktionen für Datenimport, Datenexport und Datenverarbeitung. Darüber hinaus sind die Anforderungen an Datenschutz, Informationssicherheit, Benutzer- und Berechtigungsverwaltung sowie Nachvollziehbarkeit der Datenverarbeitung zu berücksichtigen. Bestandteil der Leistung sind ebenfalls die technische Dokumentation, Tests und Qualitätssicherung sowie die Unterstützung bei der Einführung und Inbetriebnahme der Anwendung. Die detaillierten fachlichen und technischen Anforderungen sowie die weiteren Rahmenbedingungen ergeben sich aus den Vergabeunterlagen.",
+     "deadline": "2027-01-19T10:00:00+00:00"
+    }
+   ]
+  },
+  {
+   "source": "ted",
+   "notice_id": "a5647efb-4f5c-453c-a043-fa46b43ccf1b",
+   "version": 1,
+   "procedure_id": "9cd03c5a-07fb-43e2-a088-cd537d3726f1",
+   "title": "Service Provider für den Betrieb von Kubernetes, GitLab und Artifactory",
+   "published": "2026-12-01",
+   "sent": "2026-11-30T13:33:24+00:00",
+   "publication_number": "832581-2026",
+   "description": "Gegenstand der Ausschreibung ist die Beauftragung eines Service Providers für den Betrieb und die Bereitstellung der IT-Services Kubernetes, GitLab und Artifactory für das Deutsche Zentrum für Luft- und Raumfahrt e.V. (DLR). Der Leistungsumfang umfasst insbesondere folgende Services: • Kubernetes: Betrieb und Weiterentwicklung einer containerbasierten Plattform zur Unterstützung moderner DevOps-Prozesse mit einem hohen Self-Service-Anteil. Hierzu gehören der Betrieb zentraler und institutseigener Kubernetes-Cluster, das GitOps-basierte Konfigurationsmanagement sowie das Multi-Cluster-Management. Bei den eingesetzten Plattformkomponenten ist ein konsequenter Open-Source-Ansatz umzusetzen. • GitLab: Betrieb und Administration der bestehenden On-Premises-GitLab-Instanz. Die Plattform dient der zentralen und institutsübergreifenden Softwareentwicklung in internen und externen Projekten. • Artifactory: Betrieb und Bereitstellung der zentralen JFrog-Artifactory-Enterprise-X-Instanz einschließlich der Scanning-Komponente sowie Gewährleistung der Verfügbarkeit, der Repository-Bereitstellung auf Basis von Berechtigungskonzepten und des grundlegenden Nutzersupports. Ziel der Ausschreibung ist die Sicherstellung eines leistungsfähigen, sicheren und kontinuierlichen Betriebs der genannten Plattformservices sowie deren bedarfsgerechte Weiterentwicklung zur nachhaltigen Unterstützung der digitalen Softwareentwicklungsprozesse des DLR. Der voraussichtliche Vertragsbeginn ist der 01.05.2027. Für die Services Kubernetes und Artifactory beginnt die jeweils zweimonatige Aufbau- und Transitionphase unmittelbar mit Vertragsbeginn. Der produktive Betrieb ist ab dem 01.07.2027 vorgesehen. Für den bereits durch einen bestehenden Provider betriebenen Service GitLab beginnt die dreimonatige Transitionphase am 01.07.2027. Der produktive Betrieb durch den neuen Auftragnehmer ist ab dem 01.10.2027 vorgesehen. Die Grundvertragslaufzeit beträgt drei Jahre ab dem Vertragsbeginn. Darüber hinaus bestehen drei Verlängerungsoptionen je Service um jeweils ein weiteres Jahr.",
+   "buyer": "Deutsches Zentrum für Luft- und Raumfahrt e.V. (DLR)",
+   "buyer_city": "Köln",
+   "cpv_main": "72260000",
+   "cpv_codes": [
+    "72260000"
+   ],
+   "regions": [
+    "DEA23",
+    "DEU"
+   ],
+   "procedure_type": "neg-w-call",
+   "legal_basis": "32014L0024",
+   "deadline_type": "request",
+   "first_deadline": "2027-01-11T09:00:00+00:00",
+   "last_deadline": "2027-01-11T09:00:00+00:00",
+   "question_deadline": "2026-12-18T09:00:00+00:00",
+   "value": null,
+   "currency": null,
+   "documents_url": null,
+   "notice_url": "https://ted.europa.eu/de/notice/-/detail/832581-2026",
+   "cancelled": false,
+   "lots": [
+    {
+     "lot_id": "LOT-0001",
+     "title": "Beauftragung eines Service Providers für den Betrieb und die Bereitstellung der IT-Services Kubernetes, GitLab und Artifactory",
+     "description": "Gegenstand der Ausschreibung ist die Beauftragung eines Service Providers für den Betrieb und die Bereitstellung der IT-Services Kubernetes, GitLab und Artifactory für das Deutsche Zentrum für Luft- und Raumfahrt e.V. (DLR). Der Leistungsumfang umfasst insbesondere folgende Services: • Kubernetes: Betrieb und Weiterentwicklung einer containerbasierten Plattform zur Unterstützung moderner DevOps-Prozesse mit einem hohen Self-Service-Anteil. Hierzu gehören der Betrieb zentraler und institutseigener Kubernetes-Cluster, das GitOps-basierte Konfigurationsmanagement sowie das Multi-Cluster-Management. Bei den eingesetzten Plattformkomponenten ist ein konsequenter Open-Source-Ansatz umzusetzen. • GitLab: Betrieb und Administration der bestehenden On-Premises-GitLab-Instanz. Die Plattform dient der zentralen und institutsübergreifenden Softwareentwicklung in internen und externen Projekten. • Artifactory: Betrieb und Bereitstellung der zentralen JFrog-Artifactory-Enterprise-X-Instanz einschließlich der Scanning-Komponente sowie Gewährleistung der Verfügbarkeit, der Repository-Bereitstellung auf Basis von Berechtigungskonzepten und des grundlegenden Nutzersupports. Ziel der Ausschreibung ist die Sicherstellung eines leistungsfähigen, sicheren und kontinuierlichen Betriebs der genannten Plattformservices sowie deren bedarfsgerechte Weiterentwicklung zur nachhaltigen Unterstützung der digitalen Softwareentwicklungsprozesse des DLR. Der voraussichtliche Vertragsbeginn ist der 01.05.2027. Für die Services Kubernetes und Artifactory beginnt die jeweils zweimonatige Aufbau- und Transitionphase unmittelbar mit Vertragsbeginn. Der produktive Betrieb ist ab dem 01.07.2027 vorgesehen. Für den bereits durch einen bestehenden Provider betriebenen Service GitLab beginnt die dreimonatige Transitionphase am 01.07.2027. Der produktive Betrieb durch den neuen Auftragnehmer ist ab dem 01.10.2027 vorgesehen. Die Grundvertragslaufzeit beträgt drei Jahre ab dem Vertragsbeginn. Darüber hinaus bestehen drei Verlängerungsoptionen je Service um jeweils ein weiteres Jahr.",
+     "deadline": "2027-01-11T09:00:00+00:00"
+    }
+   ]
+  },
+  {
+   "source": "ted",
+   "notice_id": "fc6e324b-152a-49be-9f23-681a9d9913f1",
+   "version": 1,
+   "procedure_id": "aebd422d-7c12-4eae-974d-abdeb1ae480e",
+   "title": "Online-Beratung der Kommunen in NRW zur Umsetzung von Hochwasserschutzmaßnahmen",
+   "published": "2026-12-15",
+   "sent": "2026-12-14T09:31:31+00:00",
+   "publication_number": "870551-2026",
+   "description": "Online-Beratung der Kommunen in NRW zur Umsetzung von Hochwasserschutzmaßnahmen Einführung/Ausgangslage: Im Rahmen dieses Auftrags sollen die in NRW gesetzlich verpflichteten Kommunen (396 Städte und Gemeinden, 31 Kreise) zur Umsetzung von Maßnahmen zum \"Schutz vor Hochwasser und Starkregen\" über einen Zeitraum von 36 Monaten beraten werden. Mit der Beratung wird das Ziel verfolgt, mehr Maßnahmen anzustoßen und schneller umsetzen zu können. Darüber hinaus soll die Beratung sicherstellen, dass Wissen weitergegeben und dadurch erhalten bleibt. Außerdem soll eine Unterstützung für den Aufbau eines Wissensmanagements zur Aufgabenwahrnehmung im Bereich Hochwasserschutz und Starkregenvorsorge erbracht werden. Um die Beratung niederschwellig erreichbar zu halten und einem möglichst großen Personenkreis zu erreichen, soll die Beratung online stattfinden, unter Zuhilfenahme einer von der Auftragnehmerin zu erstellenden Website mit unterschiedlichen Online-Formaten (\"Online-Zentralberatung\"). Die Website soll auch dem Wissenstransfer dienen (z. B. durch eine anonymisierte Dokumentation von Einzelfallberatungen) und Vernetzungsmöglichkeiten zwischen den Kommunen bieten. Diese kommunale Beratung soll die Umsetzung des 10-Punkte-Arbeitsplans \"Hochwasserschutz in Zeiten des Klimawandels\" auf kommunaler Ebene, insbesondere zu den folgenden Arbeitspunkten (AP) stärken: o AP 3 Hochwasserrisikomanagementplanung o AP 4 Verbesserung des Hochwasserschutzes vor Ort o AP 7 Resilienz von Kommunen bei lokalen Starkregenereignissen und Hochwasser o AP 9 Stärkung der Selbsthilfefähigkeit und des Risikobewusstseins Der aktuelle Stand zu diesen Arbeitspunkten lässt sich dem \"Bericht zum Umsetzungsstand des 10-Punkte-Arbeitsplans \"Hochwasserschutz in Zeiten des Klimawandels\" anlässlich des fünften Jahrestags der Flutkatastrophe\" vom 07.07.2026 in den Kapiteln 5, 6, 9 und 11 entnehmen. Wesentlich für die beschleunigte Umsetzung von Hochwasserschutzmaßnahmen ist der Pakt für Hochwasserschutz unter Leitung des Auftraggebers als rahmenbildendes Instrument mit den künftigen Regionalpakten (siehe Kapitel 6.5 des Berichts zum 10-Punkte-Arbeitsplan). Diese Regionalpakte werden inhaltlich auch im Verlauf des Auftrags für die kommunale Beratung richtungsweisend sein. Die kommunale Beratung soll sich darüber hinaus inhaltlich an den Zwischen- und Endergebnissen der \"Projektgruppe Starkregenmanagement\", insbesondere die aktualisierte Arbeitshilfe \"Kommunales Starkregenrisikomanagement und ihre Umsetzung\", ausrichten (siehe Kapitel 9.2.4, 9.2.5 des Berichts zum 10-Punkte-Arbeitsplan). Die für die kommunale Beratung hilfreichen aktuellen Unterlagen zum 10-Punkte-Arbeitsplan, zum Pakt für Hochwasserschutz bzw. zu den Regionalpakten und zu den Ergebnissen der Projektgruppe werden der Auftragnehmerin jeweils per E-Mail zur Verfügung gestellt. Im Auftaktgespräch und im Rahmen der stattfindenden Projektsteuerungstermine für die Schaffung von Synergien werden diese dann auch kommuniziert und erläutert. Im Rahmen der Projektsteuerung werden auch die Bezirksregierungen als Bewilligungsbehörden für die Förderung von Hochwasserschutzmaßnahmen durch den Auftraggeber eng einbezogen. Mit der \"Online-Zentralberatung\" werden die zuständigen Wasserbehörden bei der Beratung der Kommunen insbesondere zu aktuellen Themen unterstützt.",
+   "buyer": "Ministerium für Umwelt, Naturschutz und Verkehr des Landes NRW",
+   "buyer_city": "Düsseldorf",
+   "cpv_main": "90721000",
+   "cpv_codes": [
+    "90721000",
+    "72413000",
+    "75100000",
+    "75110000",
+    "75120000",
+    "75130000"
+   ],
+   "regions": [
+    "DEA11",
+    "DEU"
+   ],
+   "procedure_type": "open",
+   "legal_basis": "32014L0024",
+   "deadline_type": "tender",
+   "first_deadline": "2027-01-29T11:00:00+00:00",
+   "last_deadline": "2027-01-29T11:00:00+00:00",
+   "question_deadline": "2027-01-14T22:59:59+00:00",
+   "value": 222000.0,
+   "currency": "EUR",
+   "documents_url": "https://www.evergabe.nrw.de/VMPSatellite/notice/CXS7YYMDYYHKW2E1/documents",
+   "notice_url": "https://ted.europa.eu/de/notice/-/detail/870551-2026",
+   "cancelled": false,
+   "lots": [
+    {
+     "lot_id": "LOT-0001",
+     "title": "Online-Beratung der Kommunen in NRW zur Umsetzung von Hochwasserschutzmaßnahmen",
+     "description": "Die Ausgestaltung der \"Beratung der Kommunen\" soll in Form einer neu zu erstellenden, eigenständig von der Auftragnehmerin gehosteten Website als zentrale Anlaufstelle für Kommunen erfolgen. Die Website-Domain sowie der Projektname wird im Rahmen der Auftragsdurchführung zwischen der Auftragnehmerin und dem Auftraggeber abgestimmt. Die Beratungsleistung erfolgt u. a. in Form von - Live Online-Veranstaltungen zu Einzelthemen (Frequenz mindestens einmal im Monat, inhaltliche Festlegung in den Projektsteuerungssitzungen) mit Videoaufzeichnungen, die auf der Website später abrufbar sind, - bedarfsorientierten Online-Sprechstunden, die offen für alle interessierten Kommunen sind, - individuellen Einzelberatungen (telefonisch, per Videokonferenz, per E-Mail), - Aufbereitung der Beratungsergebnisse anonymisiert für die Website, - aktuellen Beratungsangeboten auf der Website verbunden mit entsprechender Websitepflege - einem Newsletter zur Ankündigung und Information über aktuelle Beratungsangebote. Erfolgskriterien bei der Umsetzung der \"Online-Zentralberatung\" sind neben einer beschleunigten Maßnahmenumsetzung u. a. eine hohe Teilnehmendenzahl aus allen Regierungsbezirken sowie regelmäßig stattfindende Beratungsangebote. Die Kommunen sollen zu den folgenden Positionen 1 bis 4 beraten werden: Position 1: Stärkung der intra- und interkommunalen Zusammenarbeit zur Erarbeitung und Umsetzung von risikobasierten Hochwasserschutzkonzepten Position 2: Optimierung der kommunalen Organisation zur Maßnahmenumsetzung zum Schutz vor Hochwasser und Starkregen Position 3: Hochwasserrisikokommunikation und Bewusstseinsbildung in der Öffentlichkeit Position 4: Rechtliche Fallberatung zur Umsetzung von Hochwasserschutzmaßnahmen: Position 5: Entwicklung, Betrieb und Pflege einer Website für die Online-Beratung: Position 6: Fortschritts- und Ergebnisdokumentation zur Erfolgskontrolle Position 7: Projektsteuerung Details zu dem konkreten Leistungsinhalt und den einzelnen Positionen sind der Leistungsbeschreibung zu entnehmen.",
+     "deadline": "2027-01-29T11:00:00+00:00"
+    }
+   ]
+  },
+  {
+   "source": "ted",
+   "notice_id": "2bef317a-2a2a-4291-85ec-f8e6201f92ab",
+   "version": 1,
+   "procedure_id": "e792139a-caba-48e0-a2ab-647f8fe682f1",
+   "title": "Betreuung, Pflege Engergiert in NRW",
+   "published": "2026-12-14",
+   "sent": "2026-12-10T14:31:20+00:00",
+   "publication_number": "865678-2026",
+   "description": "Betreuung, Pflege und Weiterentwicklung der Kommunikationskanäle en-gagiert-in-nrw mit dem Internetportal \"www.engagiert-in-nrw.de\" (Online Redaktion), sowie Newsletter und Social-Media-Kanäle.",
+   "buyer": "Staatskanzlei des Landes Nordrhein-Westfalen",
+   "buyer_city": "Düsseldorf",
+   "cpv_main": "72000000",
+   "cpv_codes": [
+    "72000000",
+    "72400000",
+    "72422000"
+   ],
+   "regions": [
+    "anyw"
+   ],
+   "procedure_type": "open",
+   "legal_basis": "32014L0024",
+   "deadline_type": "tender",
+   "first_deadline": "2027-01-14T11:00:00+00:00",
+   "last_deadline": "2027-01-14T11:00:00+00:00",
+   "question_deadline": "2026-12-22T22:59:59+00:00",
+   "value": null,
+   "currency": null,
+   "documents_url": "https://www.evergabe.nrw.de/VMPSatellite/notice/CXS7YYUDYMXZJW12/documents",
+   "notice_url": "https://ted.europa.eu/de/notice/-/detail/865678-2026",
+   "cancelled": false,
+   "lots": [
+    {
+     "lot_id": "LOT-0001",
+     "title": "Betreuung, Pflege Engergiert in NRW",
+     "description": "Betreuung, Pflege und Weiterentwicklung der Kommunikationskanäle en-gagiert-in-nrw mit dem Internetportal \"www.engagiert-in-nrw.de\" (Online Redaktion), sowie Newsletter und Social-Media-Kanäle. (Weiteres siehe Leistungsbeschreibung)",
+     "deadline": "2027-01-14T11:00:00+00:00"
+    }
+   ]
+  },
+  {
+   "source": "ted",
+   "notice_id": "5cfbe312-b412-4d1c-9615-527a58f3996c",
+   "version": 1,
+   "procedure_id": "3963550f-5445-4a26-a597-b014fb50dc04",
+   "title": "Wandel von DMS/Archiv zu ECM",
+   "published": "2026-12-02",
+   "sent": "2026-12-01T12:51:11+00:00",
+   "publication_number": "838011-2026",
+   "description": "Gegenstand der Ausschreibung ist die Bereitstellung und Einführung einer zentralen, integrierten und cloudbasierten Enterprise-Content-Management-Plattform (ECM) als Software-as-a-Service (SaaS). Die ausgeschriebene Gesamtleistung umfasst insbesondere die Bereitstellung der ECM-Plattform, die fachliche und technische Konzeption, Konfiguration und Implementierung, die Integration in die bestehende Systemlandschaft, die Migration bestehender Dokumenten- und Datenbestände, Tests und Produktivsetzung sowie Schulung und Wissenstransfer. Darüber hinaus sind der anschließende Betrieb, die Wartung und der Support der Lösung Bestandteil der Leistung. Die zukünftige ECM-Plattform soll insbesondere Funktionen für Dokumenten- und Aktenmanagement, revisionssichere Archivierung, Inputmanagement, Workflow- und Prozessunterstützung sowie Automatisierung bereitstellen und die bestehenden Lösungen IBM FileNet P8 und Kofax/Tungsten Capture schrittweise ablösen bzw. funktional ersetzen.",
+   "buyer": "Westfalen Weser Netz GmbH",
+   "buyer_city": "Herford",
+   "cpv_main": "72263000",
+   "cpv_codes": [
+    "72263000",
+    "72267100",
+    "72268000"
+   ],
+   "regions": [
+    "DEA43",
+    "DEU"
+   ],
+   "procedure_type": "neg-w-call",
+   "legal_basis": "32014L0025",
+   "deadline_type": "request",
+   "first_deadline": "2027-01-18T11:00:00+00:00",
+   "last_deadline": "2027-01-18T11:00:00+00:00",
+   "question_deadline": "2027-01-07T22:59:59+00:00",
+   "value": null,
+   "currency": null,
+   "documents_url": "https://www.dtvp.de/Satellite/notice/CXP4Y9E4D3D/documents",
+   "notice_url": "https://ted.europa.eu/de/notice/-/detail/838011-2026",
+   "cancelled": false,
+   "lots": [
+    {
+     "lot_id": "LOT-0001",
+     "title": "Wandel von DMS/Archiv zu ECM",
+     "description": "Gegenstand der Beschaffung ist eine zentrale Enterprise-Content-Management-Plattform (ECM), die die bestehenden DMS-/Archiv- und Capture-Lösungen schrittweise ablösen und die dokumentenbezogenen Prozesse der Westfalen Weser Unternehmensgruppe zukunftsfähig abbilden soll. Die wesentlichen Themengebiete der Beschaffung umfassen: - Dokumentenmanagement und digitale Akten - revisionssichere Archivierung und langfristige Aufbewahrung - Inputmanagement und Verarbeitung eingehender Dokumente - Workflow- und Prozessmanagement - Automatisierung dokumentenbezogener Prozesse - Integration in die bestehende SAP-S/4HANA- und Microsoft-365-Systemlandschaft - Anbindung weiterer Fachanwendungen und Systeme über geeignete Schnittstellen - Migration bestehender Dokumente, Daten und Archivbestände - Rollen-, Rechte- und Mandantenkonzepte - Datenschutz, Informationssicherheit und regulatorische Anforderungen - Einführung, Test, Produktivsetzung und Wissenstransfer - Betrieb, Wartung, Support und Weiterentwicklung der ECM-Plattform Ein wesentlicher Bestandteil des Vorhabens ist die Migration und schrittweise Ablösung der bestehenden Lösungen IBM FileNet P8 und Kofax/Tungsten Capture. Die neue Plattform soll als zentrale ECM-Lösung in die bestehende IT-Landschaft integriert werden. Die konkreten fachlichen, technischen und organisatorischen Anforderungen sowie der vollständige Leistungsumfang ergeben sich aus den Vergabeunterlagen.",
+     "deadline": "2027-01-18T11:00:00+00:00"
+    }
+   ]
+  },
+  {
+   "source": "ted",
+   "notice_id": "b46de916-9bb8-4525-bf1a-719969aac582",
+   "version": 1,
+   "procedure_id": "f697d284-0f43-440f-a96c-75fccdd44ad7",
+   "title": "Baumanagementsoftware",
+   "published": "2026-12-21",
+   "sent": "2026-12-17T15:52:48+00:00",
+   "publication_number": "885419-2026",
+   "description": "Die Baukosten-Software (fortfolgend BKS) dient der optimalen Planung, Budgetierung, Beauftragung und Abrechnung von Bauprojekten/-aufträgen an Immobilien. Wegen einer direkten Einbindung von externen Auftragnehmern in die Arbeitsprozesse der BKS ist eine Nutzung von eigenen (internen) Mitarbeitern, wie von Mitarbeitern anderer Unternehmen (externe Mitarbeiter) gleichermaßen notwendig. Durch die gemeinsame Nutzung einer Softwarelösung mit internen und externen Partnern ist sichergestellt, dass eine einheitliche Informationslage zu den betreuten Projekten vorhanden ist und somit aus einem System ein Berichtswesen möglich ist. Mit Standardsoftware/-lösung ist ein deutschsprachiges, im DACH-Markt bereits eingesetztes Produkt gemeint, das erweiterte Fachfunktionen inkl. umfangreicher fachspezifischer Standardberichte in einem sehr hohen Maße vorgefertigt beinhaltet und die BKS nach einer kurzen Implementierungsphase von ca. vier bis sechs Wochen vollständig nutzbar zur Verfügung steht. Neben der Installation und der grundlegenden Einrichtung des Systems muss der Hersteller auch das Projekt der Einführung des Systems begleiten. Dazu gehören u. a. die Projektierung und Herstellung notwendiger Schnittstellen, die Migration vorhandener Daten in das neue System sowie Testszenarien und die Schulung der Anwender und Administratoren. Weiterhin muss der Hersteller die Wartung, Pflege und Weiterentwicklung der Standardsoftware für die Laufzeit des Vertrags sicherstellen und durchführen.",
+   "buyer": "Universitätsklinikum Düsseldorf",
+   "buyer_city": "Düsseldorf",
+   "cpv_main": "48000000",
+   "cpv_codes": [
+    "48000000",
+    "48300000",
+    "48330000",
+    "48331000",
+    "48421000",
+    "72263000",
+    "72267100",
+    "72268000",
+    "72261000",
+    "72212331"
+   ],
+   "regions": [
+    "DEA11",
+    "DEU"
+   ],
+   "procedure_type": "neg-w-call",
+   "legal_basis": "32014L0024",
+   "deadline_type": "request",
+   "first_deadline": "2027-01-28T10:00:00+00:00",
+   "last_deadline": "2027-01-28T10:00:00+00:00",
+   "question_deadline": "2027-01-20T22:59:59+00:00",
+   "value": null,
+   "currency": null,
+   "documents_url": "https://www.evergabe.nrw.de/VMPSatellite/notice/CXPNYBBDWXP/documents",
+   "notice_url": "https://ted.europa.eu/de/notice/-/detail/885419-2026",
+   "cancelled": false,
+   "lots": [
+    {
+     "lot_id": "LOT-0001",
+     "title": "Baumanagementsoftware",
+     "description": "Gefordert sind Lizenzierung, Bereitstellung und Betrieb eines integrierten, einheitlichen, skalierbaren, bereits am deutschen Markt eingeführten Softwareproduktes zur Baukostensteuerung mit möglichst wenigen individuellen Anpassungen für die Funktionalitäten und Prozesse sowie Auswertung von Datenbeständen zum Zwecke der Berichtserstellung, der interaktiven Analyse und der Präsentation von Daten sowie der Planung. Es ist eine Standardsoftware zur Bearbeitung von Aufgaben und Abläufen der Baukostensteuerung zu beschaffen und zu betreiben bzw. betreiben zu lassen. Die Standardsoftware ermöglicht dem Baumanagement und insbesondere externen Projektsteuerern Bauprojekte gemeinsam zu managen, Budgets und Kosten anzupassen und zu überwachen, Aufträge im freigegebenen Budgetrahmen zu erteilen und Zahlungsstände wie auch Bautenstände zu überblicken. Die Baukostensteuerung umfasst mehrere Arbeitsabläufe, die mit der BKS unterstützt werden müssen: - geplante Bauvorhaben mit Projektfläche und Schätzkosten verwalten - Bauvorhaben zum Bauprojekt umqualifizieren oder zusammenfassen (Projektbildung) - Budgets nach Gewerken aus der DIN 276 verwalten und freigeben - Kosten von Bauprojekten steuern und umschichten (auch teil-/projektübergreifend) - Auftrags- und Nachtragsmanagement im Rahmen freigegebener Budgets - Baufortschrittsüberwachung anhand Beauftragungen, erbrachter Leistungen und gezahlter Rechnungen - Planung, Fortschreibung und Kontrolle von Mittelabflussplänen - Controlling und Reporting einzelner oder zusammengefasster Bauprojekte - Grafische Darstellung einzelner, mehrerer oder zusammengefasster Projekte (Dashboard) - Projektabschluss mit Abrechnung und Betriebsübergabe Die Software verfügt über Schnittstellen, die mit der SAP Cloud, private Edition integriert werden können. Es ist ebenfalls erforderlich, Excel (XLSX, CSV/Text) und oder XML für den Import von - Stammdaten - Auftragsdaten (GAEB-Format) und Rechnungsdaten nutzen zu können. Vorhandene Schnittstellen sollen für eine Migration von Daten aus der bisherigen Software und sonstigen Quellen (z.B. Excel) verwendbar sein. Als Schnittstellenarchitektur werden Web-/Micro-Services eingesetzt. Es müssen anpassbare Exportfunktionen auf jeder Ebene vorhanden sein, die Optionen zum Ausleiten (Exportieren) von Daten in verschiedenen einschlägigen Standardformaten (PDF, XLSX, XML, DOCX etc.) bieten. Die Applikation wird auf einem von der Datenbank separaten Server betrieben und muss mit aktuellen Internetbrowsern (EDGE, EDGE-Chromium, Chrome, Mozilla Firefox) verwendet werden können. Die Web-Services basieren auf den aktuell gängigen Standards. Eine Anbindung über standardisierte Schnittstellenarchitektur (WEB-/Micro-Services) muss realisiert werden können. Notwendige Installationen auf Clients (Arbeitsplatzrechnern) sind unerwünscht. Der Transfer von Daten ist optimiert, verschlüsselt und auf ein Minimum beschränkt. Für den Betrieb müssen die Server in einem EU Land stehen. Die Grundsätze der DSGVO in der jeweils aktuellen Fassung werden seitens Betriebes und Software gewährleistet/unterstützt. Die Verfügbarkeit sowie Service- und Supportzeiten sind für eine normale Büroanwendung ausgelegt. Ein wesentlicher Teil dieser Anwender wird über das Internet auf die Anwendung zugreifen.",
+     "deadline": "2027-01-28T10:00:00+00:00"
+    }
+   ]
+  },
+  {
+   "source": "ted",
+   "notice_id": "dd0a3332-55a4-4137-b764-529d4a632c76",
+   "version": 1,
+   "procedure_id": "b7b78607-166d-4366-953e-a2554bbdde1e",
+   "title": "Maintenance and extension of the existing distributed real-time digitizer framework for GSI and FAIR",
+   "published": "2026-11-25",
+   "sent": "2026-11-24T10:50:55+00:00",
+   "publication_number": "819595-2026",
+   "description": "Maintenance and extension of the existing distributed real-time digitizer framework for GSI and FAIR",
+   "buyer": "FAIR - Facility for Antiproton and Ion Research in Europe GmbH",
+   "buyer_city": "Darmstadt",
+   "cpv_main": "48614000",
+   "cpv_codes": [
+    "48614000",
+    "73000000"
+   ],
+   "regions": [
+    "DE711",
+    "DEU"
+   ],
+   "procedure_type": "neg-w-call",
+   "legal_basis": "32014L0024",
+   "deadline_type": "request",
+   "first_deadline": "2027-01-11T11:00:00+00:00",
+   "last_deadline": "2027-01-11T11:00:00+00:00",
+   "question_deadline": "2027-01-04T22:59:59+00:00",
+   "value": 2500000.0,
+   "currency": "EUR",
+   "documents_url": "https://www.dtvp.de/Satellite/notice/CXS0YYEDYH77H1GV/documents",
+   "notice_url": "https://ted.europa.eu/de/notice/-/detail/819595-2026",
+   "cancelled": false,
+   "lots": [
+    {
+     "lot_id": "LOT-0001",
+     "title": "Maintenance and extension of the existing distributed real-time digitizer framework for GSI and FAIR",
+     "description": "Maintenance and extension of the existing distributed real-time digitizer frame-work for FAIR. The software development process for FAIR follows a lean pull-driven workflow management methodology for defining, implementing and iteratively improving software functionalities. It relies on Kanban boards to a) help visualise the individual work items as well as work-in-progress (WIP) b) coordinate the workflow from features (i.e. functional user requirements), that are broken down into smaller (user) stories and epics (i.e. collections of stories, defining overarching goals and constraints), and are further tracked through the development, testing and deployment steps.",
+     "deadline": "2027-01-11T11:00:00+00:00"
+    }
+   ]
+  },
+  {
+   "source": "ted",
+   "notice_id": "5a9be6b7-0150-43c4-827c-82c690818612",
+   "version": 1,
+   "procedure_id": "d5c2ba37-ebfc-4dc1-a52e-14d648d9fa94",
+   "title": "DL20230719-018100: Ausgeschrieben wird ein dynamisches Beschaffungssystem gemäß §§ 22 bis 24 VgV für diverse Tätigkeiten aus dem IT-Dienstleistungs- und Projektumfeld, die der Unterstützung des Schulrechenzentrums im IT-DLZ dienen. Das dynamische Beschaffungssystem soll für einen Zeitraum von fünf Jahren gelten. Startzeitpunkt ist der Zuschlag auf die erste Einzelvergabe.",
+   "published": "2023-12-26",
+   "sent": "2023-12-22T07:58:43+00:00",
+   "publication_number": "788011-2023",
+   "description": "Unterstützung des Schulrechenzentrums im IT-Dienstleistungs- und Projektumfeld. Die konkreten Aufgaben und Projektschwerpunkte werden im Zuge der Einzelvergaben definiert, spezifiziert und konkretisiert. Die Unterstützungsschwerpunkte liegen auf der Neu- und Weiterentwicklung von Softwarelösungen (u.a. im Bereich der Amtlichen Schulverwaltung). Die Unterstützung bezieht sich hierbei sowohl auf die Implementierung neuer fachlicher Anforderungen, als auch auf die technische Softwareaktualisierung. Die Anforderungen können sowohl dazu führen, dass bestehende Anwendungen überarbeitet, oder neue eigenständige Anwendungen entwickelt werden müssen. Sollte eine neue Anwendung notwendig sein, muss diese in die bestehende Systemlandschaft eingebettet werden. Insbesondere die Neuentwicklung von Softwaremodulen bedarf der Ausarbeitung und Analyse von Softwarearchitekturentwürfen. Für den Bereich der Schulverwaltung ist folgendes zu beachten: Es handelt sich aus rechtlichen und organisatorischen Gründen um ein verteiltes Softwaresystem. Es werden sowohl zentrale Services im IT-DLZ betrieben, aber auch abhängig vom Softwarebestandteil Komponenten on Premise bei unterschiedlichen Betreibern auf bis zu 1.600 Servern. Zu den zentralen Komponenten gehört unter anderem ein Identitätsmanagementsystem und ein zentraler Schulserver, sowie weitere Anwendungen. Softwarebestandteile, wie z. B. die Unterrichtsverwaltung, werden dezentral betrieben. Die zentralen Komponenten werden von allen Schulen genutzt und müssen für eine entsprechende Last ausgelegt sein. Es ist zu beachten, dass für den Betrieb der dezentralen Komponenten Windows, Linux und MacOS unterstützt werden müssen. Bei Webkomponenten wird erwartet, dass diese für unterschiedliche Browser auf unterschiedlichen Betriebssystemen funktionieren (z. B. Chrome, Firefox, Safari). In der Regel bedeutet die Implementierung von neuen Anforderungen, dass sowohl die zentralen Komponenten, als auch für die dezentralen Komponenten berücksichtigt werden müssen. Die Neu- und Weiterentwicklung der Anwendungen erfolgt auf Basis einzelner Entwicklungspakete. Die Grundlage bildet die fachliche Zusammenstellung von Anforderungen an das System. Technische Anforderungen werden vom IT-DLZ zusammengestellt und mit den gewünschten fachlichen Anforderungen gebündelt. Diese technischen Anforderungen werden unter den Be-griff „Wartung und Pflege“ subsumiert. Das IT-DLZ ist bei den vorhandenen Softwaremodulen dafür zuständig, die Aufrechterhaltung der Funktionsfähigkeit der Software sicherzustellen. Das bedeutet insbesondere, dass die Softwarekomponenten an neue Versionen z. B. von Betriebssystemen, Applikationsservern, Datenbanken oder eingesetzte Drittbibliotheken angepasst werden. Die fachlichen Anforderungen werden z. B. vom StMUK erarbeitet und mit dem IT-DLZ abgestimmt. Das IT-DLZ als Auftraggeber stimmt dann die Anforderungen mit dem Auftragnehmer ab. Ein Bestandteil der Aufgaben wird die Erarbeitung eines groben technischen Umsetzungsvorschlags mit einer Einschätzung zum Aufwand sein. Auf Basis der Analysen werden die fachlichen Anforderungen priorisiert und zu Entwicklungspaketen gebündelt. Nach der vollständigen Zusammenstellung eines Weiterentwicklungspakets erfolgt die abschließende Aufwandsschätzung zur Umsetzung dieses Weiterentwicklungspakets. Basierend auf dieser Aufwandsschätzung beauftragt z. B. das StMUK den Auftraggeber (IT-DLZ) mit der Umsetzung des Weiterentwicklungspakets. Die Umsetzung freigegebener Weiterentwicklungspakete folgt einem agilen Softwareentwicklungsprozess.",
+   "buyer": "Bayerisches Landesamt für Digitalisierung, Breitband und Vermessung",
+   "buyer_city": "München",
+   "cpv_main": "72212100",
+   "cpv_codes": [
+    "72212100",
+    "72211000",
+    "72212190",
+    "72212517",
+    "72212610",
+    "72224000",
+    "72227000",
+    "72232000",
+    "72240000",
+    "72243000",
+    "72254000",
+    "72260000",
+    "72266000"
+   ],
+   "regions": [
+    "DE212",
+    "DEU"
+   ],
+   "procedure_type": "restricted",
+   "legal_basis": "32014L0024",
+   "deadline_type": "tender",
+   "first_deadline": "2029-01-31T11:00:00+00:00",
+   "last_deadline": "2029-01-31T11:00:00+00:00",
+   "question_deadline": null,
+   "value": null,
+   "currency": null,
+   "documents_url": "https://www.evergabe.bayern.de/evergabe.bieter/api/external/deeplink/subproject/e4ba6c78-1821-41ae-88f1-4591c8b306df",
+   "notice_url": "https://ted.europa.eu/de/notice/-/detail/788011-2023",
+   "cancelled": false,
+   "lots": [
+    {
+     "lot_id": "LOT-0001",
+     "title": "DL20230719-018100: Ausgeschrieben wird ein dynamisches Beschaffungssystem gemäß §§ 22 bis 24 VgV für diverse Tätigkeiten aus dem IT-Dienstleistungs- und Projektumfeld, die der Unterstützung des Schulrechenzentrums im IT-DLZ dienen. Das dynamische Beschaffungssystem soll für einen Zeitraum von fünf Jahren gelten. Startzeitpunkt ist der Zuschlag auf die erste Einzelvergabe.",
+     "description": "Unterstützung des Schulrechenzentrums im IT-Dienstleistungs- und Projektumfeld. Die konkreten Aufgaben und Projektschwerpunkte werden im Zuge der Einzelvergaben definiert, spezifiziert und konkretisiert. Die Unterstützungsschwerpunkte liegen auf der Neu- und Weiterentwicklung von Softwarelösungen (u.a. im Bereich der Amtlichen Schulverwaltung). Die Unterstützung bezieht sich hierbei sowohl auf die Implementierung neuer fachlicher Anforderungen, als auch auf die technische Softwareaktualisierung. Die Anforderungen können sowohl dazu führen, dass bestehende Anwendungen überarbeitet, oder neue eigenständige Anwendungen entwickelt werden müssen. Sollte eine neue Anwendung notwendig sein, muss diese in die bestehende Systemlandschaft eingebettet werden. Insbesondere die Neuentwicklung von Softwaremodulen bedarf der Ausarbeitung und Analyse von Softwarearchitekturentwürfen. Für den Bereich der Schulverwaltung ist folgendes zu beachten: Es handelt sich aus rechtlichen und organisatorischen Gründen um ein verteiltes Softwaresystem. Es werden sowohl zentrale Services im IT-DLZ betrieben, aber auch abhängig vom Softwarebestandteil Komponenten on Premise bei unterschiedlichen Betreibern auf bis zu 1.600 Servern. Zu den zentralen Komponenten gehört unter anderem ein Identitätsmanagementsystem und ein zentraler Schulserver, sowie weitere Anwendungen. Softwarebestandteile, wie z. B. die Unterrichtsverwaltung, werden dezentral betrieben. Die zentralen Komponenten werden von allen Schulen genutzt und müssen für eine entsprechende Last ausgelegt sein. Es ist zu beachten, dass für den Betrieb der dezentralen Komponenten Windows, Linux und MacOS unterstützt werden müssen. Bei Webkomponenten wird erwartet, dass diese für unterschiedliche Browser auf unterschiedlichen Betriebssystemen funktionieren (z. B. Chrome, Firefox, Safari). In der Regel bedeutet die Implementierung von neuen Anforderungen, dass sowohl die zentralen Komponenten, als auch für die dezentralen Komponenten berücksichtigt werden müssen. Die Neu- und Weiterentwicklung der Anwendungen erfolgt auf Basis einzelner Entwicklungspakete. Die Grundlage bildet die fachliche Zusammenstellung von Anforderungen an das System. Technische Anforderungen werden vom IT-DLZ zusammengestellt und mit den gewünschten fachlichen Anforderungen gebündelt. Diese technischen Anforderungen werden unter den Be-griff „Wartung und Pflege“ subsumiert. Das IT-DLZ ist bei den vorhandenen Softwaremodulen dafür zuständig, die Aufrechterhaltung der Funktionsfähigkeit der Software sicherzustellen. Das bedeutet insbesondere, dass die Softwarekomponenten an neue Versionen z. B. von Betriebssystemen, Applikationsservern, Datenbanken oder eingesetzte Drittbibliotheken angepasst werden. Die fachlichen Anforderungen werden z. B. vom StMUK erarbeitet und mit dem IT-DLZ abgestimmt. Das IT-DLZ als Auftraggeber stimmt dann die Anforderungen mit dem Auftragnehmer ab. Ein Bestandteil der Aufgaben wird die Erarbeitung eines groben technischen Umsetzungsvorschlags mit einer Einschätzung zum Aufwand sein. Auf Basis der Analysen werden die fachlichen Anforderungen priorisiert und zu Entwicklungspaketen gebündelt. Nach der vollständigen Zusammenstellung eines Weiterentwicklungspakets erfolgt die abschließende Aufwandsschätzung zur Umsetzung dieses Weiterentwicklungspakets. Basierend auf dieser Aufwandsschätzung beauftragt z. B. das StMUK den Auftraggeber (IT-DLZ) mit der Umsetzung des Weiterentwicklungspakets. Die Umsetzung freigegebener Weiterentwicklungspakete folgt einem agilen Softwareentwicklungsprozess.",
+     "deadline": "2029-01-31T11:00:00+00:00"
+    }
+   ]
+  },
+  {
+   "source": "ted",
+   "notice_id": "cf336e07-1be5-44df-9823-0e206140824c",
+   "version": 1,
+   "procedure_id": "83013814-648f-4097-afdd-6409c4db0ca2",
+   "title": "Bereitstellung eines CMS und Implementierung der Vergabehandbücher des BMV",
+   "published": "2026-11-27",
+   "sent": "2026-11-25T15:43:15+00:00",
+   "publication_number": "826794-2026",
+   "description": "Gegenstand der Ausschreibung ist die Bereitstellung eines digitalen Redaktions- und Content-Management-Systems (CMS) für die Vergabehandbücher des BMV einschließlich der Migration der bestehenden Inhalte, der Abnahme und Inbetriebnahme der Lösung, des Anwendungsbetriebs einschließlich Support- und Wartungsleistungen, der Durchführung von Schulungen sowie optionaler Leistungen zur Weiterentwicklung und Erweiterung des Systems.",
+   "buyer": "Bundesministerium für Verkehr",
+   "buyer_city": "Bonn",
+   "cpv_main": "72268000",
+   "cpv_codes": [
+    "72268000",
+    "72263000",
+    "72265000"
+   ],
+   "regions": [
+    "DEA22",
+    "DE300",
+    "DEU"
+   ],
+   "procedure_type": "open",
+   "legal_basis": "32014L0024",
+   "deadline_type": "tender",
+   "first_deadline": "2027-01-18T08:00:00+00:00",
+   "last_deadline": "2027-01-18T08:00:00+00:00",
+   "question_deadline": "2027-01-08T22:59:59+00:00",
+   "value": null,
+   "currency": null,
+   "documents_url": "https://evergabe.bundesverkehrsverwaltung.de/VMPSatellite/notice/CXWSYYDDYH0CUXKK/documents",
+   "notice_url": "https://ted.europa.eu/de/notice/-/detail/826794-2026",
+   "cancelled": false,
+   "lots": [
+    {
+     "lot_id": "LOT-0001",
+     "title": "Bereitstellung eines CMS und Implementierung der Vergabehandbücher des BMV",
+     "description": "Die Vergabehandbücher des BMV sind in eine zentrale, webbasierte Wissensplattform zu überführen. Das System soll eine strukturierte und modulare Inhaltsverwaltung, Versionierung, Redaktion und Freigabeprozesse, Kollaborationsfunktionen, leistungsfähige Such- und Navigationsfunktionen sowie die Verknüpfung von Regelungstexten mit Vorlagen Formularen und Arbeitshilfen unterstützen. Bestandteil der Leistung sind insbesondere: - Bereitstellung eines SaaS-basierten CMS einschließlich Produktiv- und Testumgebung, - Migration und Strukturierung der bestehenden Inhalte, - Einrichtung von Rollen- und Berechtigungskonzepten, - Implementierung von Redaktions-, Prüf- und Freigabeworkflows, - Betrieb, Wartung und Support der Lösung, - Durchführung von Schulungen für Administratoren und Redakteure. Das System ist zunächst für die Nutzung durch interne Anwender des Geschäftsbereichs des BMV bereitzustellen und soll auch die Veröffentlichung ausgewählter Inhalte im Internet unterstützen. Die Lösung muss die Anforderungen an Datenschutz, Informationssicherheit, Barrierefreiheit sowie den Cloud-Betrieb im Umfeld der Bundesverwaltung erfüllen. ##### Weitere Informationen sind den elektronisch bereitgestellten Vergabeunterlagen zu entnehmen.",
+     "deadline": "2027-01-18T08:00:00+00:00"
+    }
+   ]
+  },
+  {
+   "source": "ted",
+   "notice_id": "cc23cde2-d5d6-462e-b38b-004ab415c666",
+   "version": 1,
+   "procedure_id": "4b110d15-1864-4efc-b5ed-512fab1c93e0",
+   "title": "OSLOCO DL Kernentwicklung",
+   "published": "2026-12-22",
+   "sent": "2026-12-21T13:18:32+00:00",
+   "publication_number": "894148-2026",
+   "description": "Gegenstand dieser Ausschreibung ist ausschließlich die Kernentwicklung der Software, die technische Konkretisierung und Erstellung der zehn Musteranwendungen sowie das Deployment und der anwendungsseitige Betrieb von OSLOCO-Hessen auf der Deutschlandplattform (AP 2). Weitere Bausteine von OSLOCO-Hessen (bspw. operatives Projektmanagement, Öffentlichkeitsarbeit einschließlich Webpräsenz, Schulung und konzeptioneller Datenschutz und IT-Sicherheit) sind nicht Teil des Leistungsumfangs; sie werden gesondert vergeben. . Der AN arbeitet mit den hierfür beauftragten Dienstleistern im erforderlichen Umfang zusammen (siehe AP 1). Die anschließende Spezifikation der Arbeitspakete und Leistungsgegenstände definiert verbindlich, welche Leistungen vom Auftragnehmer im Rahmen dieses Projekts zu erbringen sind.",
+   "buyer": "GovTech Platforms GmbH",
+   "buyer_city": "Berlin",
+   "cpv_main": "72200000",
+   "cpv_codes": [
+    "72200000",
+    "72212000",
+    "72266000",
+    "72263000"
+   ],
+   "regions": [
+    "DEU"
+   ],
+   "procedure_type": "open",
+   "legal_basis": "32014L0024",
+   "deadline_type": "tender",
+   "first_deadline": "2027-01-21T13:00:00+00:00",
+   "last_deadline": "2027-01-21T13:00:00+00:00",
+   "question_deadline": null,
+   "value": null,
+   "currency": null,
+   "documents_url": "https://www.dtvp.de/Satellite/notice/CXP4YWL4DUP/documents",
+   "notice_url": "https://ted.europa.eu/de/notice/-/detail/894148-2026",
+   "cancelled": false,
+   "lots": [
+    {
+     "lot_id": "LOT-0001",
+     "title": "OSLOCO DL Kernentwicklung",
+     "description": "OSLOCO-Hessen wird die offene Low-Code-Backoffice-Entwicklungsumgebung der öffentlichen Verwaltung in Hessen - eine quelloffene, sichere und intuitiv bedienbare Plattform, mit der Kommunen ihre Prozesse eigenständig digitalisieren. OSLOCO-Hessen baut dabei auf der bestehenden Open-Source-Plattform Limbas auf. Diese verbindet die Offenheit und Nachhaltigkeit von Open Source mit der Niedrigschwelligkeit moderner Low-Code- und No-Code-Technologien. Im Folgenden wird mit OSLOCO-Hessen die zu entwickelnde Lösung und der Projektkontext beschrieben und mit LIMBAS die zugrundeliegende Open Source-Plattform. OSLOCO-Hessen ist konsequent auf den Verwaltungskontext zugeschnitten und bildet damit das gemeinsame, nachnutzbare Fundament für die digitale Eigenständigkeit hessischer Städte, Gemeinden und Landkreise. LIMBAS wird dabei zur offenen, GPL-2.0-basierten Low-Code Business Application Platform für kommunale Fachanwendungen, die datenmodellgetriebene Entwicklung, modellgetriebene Assistenten, prozessorientierte Vorgangsbearbeitung, KI-Unterstützung und nachnutzbare Public-Code-Module verbindet.",
+     "deadline": "2027-01-21T13:00:00+00:00"
+    }
+   ]
+  },
+  {
+   "source": "ted",
+   "notice_id": "d52aefdd-332a-40ef-93de-9b98aeea4313",
+   "version": 1,
+   "procedure_id": "97096910-89cc-4b91-b878-6e6d3a511517",
+   "title": "Entwicklung des Förderinformationssystems Naturschutz und Natürlicher Klimaschutz (FINK)",
+   "published": "2026-12-16",
+   "sent": "2026-12-14T11:14:22+00:00",
+   "publication_number": "873277-2026",
+   "description": "Das Bundesamt für Naturschutz (BfN) beabsichtigt, mit dem Förderinformationssystem FINK (Förderinformationssystem Naturschutz und natürlicher Klimaschutz) eine zentrale, Förderprogrammübergreifende Fachanwendung zur Erfassung, Verwaltung, Verknüpfung und Auswertung von Förderprojektdaten aufzubauen und weiterzuentwickeln. FINK soll die fachliche Umsetzung der Förderprogramme des Aktionsprogramms Natürlicher Klimaschutz (ANK) und des Bundesnaturschutzfonds (BNF) unterstützen. Hierzu führt das System relevante Projektstammdaten, Finanzierungsinformationen, Flächen- und Geodaten sowie Monitoring- und Indikatorendaten in einer einheitlichen Datenstruktur zusammen. Ziel ist es, eine belastbare und qualitätsgesicherte Datengrundlage für die Förderkoordination, das Monitoring, die Evaluation und das Berichtswesen auf Bundesebene bereitzustellen. Die Fachanwendung soll eine effiziente Recherche, Verknüpfung und Auswertung der Daten über Förderprogramme und Projekte hinweg ermöglichen. Dazu gehören insbesondere flexible Filter- und Suchfunktionen, standardisierte Datenimporte und Schnittstellen, fachliche Validierungs- und Plausibilitätsprüfungen sowie die Erstellung von Auswertungen und Berichten. Durch die Integration geografischer Informationssysteme (GIS) sollen Förderflächen räumlich dargestellt, analysiert und mit weiteren Geodaten verknüpft werden können. Ein besonderer Anwendungsfall ist die Identifizierung räumlicher und inhaltlicher Überschneidungen von Fördermaßnahmen als Grundlage für die Prüfung möglicher Doppelförderungen. Die technische Umsetzung soll auf einer leistungsfähigen, erweiterbaren und wartbaren Systemarchitektur basieren. Vorgesehen sind eine relationale Datenbank auf Basis von PostgreSQL/PostGIS, ein webbasiertes Frontend sowie geeignete Schnittstellen und Verfahren zur Datenintegration. Ein rollen- und rechtebasiertes Zugriffskonzept sowie nachvollziehbare Datenprüfungs- und Freigabeprozesse sollen die Datenqualität, Datensicherheit und kontrollierte Bereitstellung von Informationen gewährleisten. FINK soll modular und skalierbar konzipiert werden, damit weitere Förderprogramme, Datenquellen und fachliche Anforderungen schrittweise integriert werden können. Das System soll die programmübergreifende Fördersteuerung des BfN verbessern, den Aufwand für manuelle Datenzusammenführungen reduzieren und eine verlässliche Grundlage für die Bewertung der Mittelverwendung, der Zielerreichung und der Wirkungen geförderter Naturschutz- und Klimaschutzmaßnahmen schaffen.",
+   "buyer": "Bundesamt für Naturschutz",
+   "buyer_city": "Bonn",
+   "cpv_main": "72230000",
+   "cpv_codes": [
+    "72230000",
+    "72310000",
+    "72319000"
+   ],
+   "regions": [
+    "DEA22",
+    "DEU"
+   ],
+   "procedure_type": "open",
+   "legal_basis": "32014L0024",
+   "deadline_type": "tender",
+   "first_deadline": "2027-01-14T09:00:00+00:00",
+   "last_deadline": "2027-01-14T09:00:00+00:00",
+   "question_deadline": null,
+   "value": null,
+   "currency": null,
+   "documents_url": "https://www.evergabe-online.de/tenderdocuments.html?id=888347",
+   "notice_url": "https://ted.europa.eu/de/notice/-/detail/873277-2026",
+   "cancelled": false,
+   "lots": [
+    {
+     "lot_id": "LOT-0000",
+     "title": "Entwicklung des Förderinformationssystems Naturschutz und Natürlicher Klimaschutz (FINK)",
+     "description": "Das Bundesamt für Naturschutz (BfN) beabsichtigt, mit dem Förderinformationssystem FINK (Förderinformationssystem Naturschutz und natürlicher Klimaschutz) eine zentrale, Förderprogrammübergreifende Fachanwendung zur Erfassung, Verwaltung, Verknüpfung und Auswertung von Förderprojektdaten aufzubauen und weiterzuentwickeln. FINK soll die fachliche Umsetzung der Förderprogramme des Aktionsprogramms Natürlicher Klimaschutz (ANK) und des Bundesnaturschutzfonds (BNF) unterstützen. Hierzu führt das System relevante Projektstammdaten, Finanzierungsinformationen, Flächen- und Geodaten sowie Monitoring- und Indikatorendaten in einer einheitlichen Datenstruktur zusammen. Ziel ist es, eine belastbare und qualitätsgesicherte Datengrundlage für die Förderkoordination, das Monitoring, die Evaluation und das Berichtswesen auf Bundesebene bereitzustellen. Die Fachanwendung soll eine effiziente Recherche, Verknüpfung und Auswertung der Daten über Förderprogramme und Projekte hinweg ermöglichen. Dazu gehören insbesondere flexible Filter- und Suchfunktionen, standardisierte Datenimporte und Schnittstellen, fachliche Validierungs- und Plausibilitätsprüfungen sowie die Erstellung von Auswertungen und Berichten. Durch die Integration geografischer Informationssysteme (GIS) sollen Förderflächen räumlich dargestellt, analysiert und mit weiteren Geodaten verknüpft werden können. Ein besonderer Anwendungsfall ist die Identifizierung räumlicher und inhaltlicher Überschneidungen von Fördermaßnahmen als Grundlage für die Prüfung möglicher Doppelförderungen. Die technische Umsetzung soll auf einer leistungsfähigen, erweiterbaren und wartbaren Systemarchitektur basieren. Vorgesehen sind eine relationale Datenbank auf Basis von PostgreSQL/PostGIS, ein webbasiertes Frontend sowie geeignete Schnittstellen und Verfahren zur Datenintegration. Ein rollen- und rechtebasiertes Zugriffskonzept sowie nachvollziehbare Datenprüfungs- und Freigabeprozesse sollen die Datenqualität, Datensicherheit und kontrollierte Bereitstellung von Informationen gewährleisten. FINK soll modular und skalierbar konzipiert werden, damit weitere Förderprogramme, Datenquellen und fachliche Anforderungen schrittweise integriert werden können. Das System soll die programmübergreifende Fördersteuerung des BfN verbessern, den Aufwand für manuelle Datenzusammenführungen reduzieren und eine verlässliche Grundlage für die Bewertung der Mittelverwendung, der Zielerreichung und der Wirkungen geförderter Naturschutz- und Klimaschutzmaßnahmen schaffen.",
+     "deadline": "2027-01-14T09:00:00+00:00"
+    }
+   ]
+  },
+  {
+   "source": "ted",
+   "notice_id": "493558bb-0e16-4132-8bf3-b247a22a25cc",
+   "version": 1,
+   "procedure_id": "7984628a-9c9f-4e80-a3a4-ddb5a25c3467",
+   "title": "\"LIMES unLIMited\" - Entwicklung und Betrieb einer nativen Augmented-Reality-Anwendung zum Erleben römischer Spuren in NRW",
+   "published": "2026-12-11",
+   "sent": "2026-12-10T12:55:24+00:00",
+   "publication_number": "862633-2026",
+   "description": "Eine App, die im Rahmen dieser Vergabe B ausgeschrieben wird, soll historische und archäologische Inhalte an den jeweiligen Fundstätten durch Augmented Reality-Elemente, audiovisuelle Inszenierungen und eine nutzerfreundliche Karten- und Routenlogik erlebbar machen. Auch Gamification-Elemente und ggf. dialogische Tools sind Bestandteil der digitalen Inszenierung. Im Fokus steht die touristische Inszenierung bisher unterbelichteter römischer Fundstätten in Nordrhein-Westfalen sowie die Integration aller Standorte in eine stimmige Gesamtkommunikation.",
+   "buyer": "Tourismus NRW e.V.",
+   "buyer_city": "Düsseldorf",
+   "cpv_main": "72212000",
+   "cpv_codes": [
+    "72212000",
+    "72262000",
+    "72250000",
+    "72267100",
+    "72212100"
+   ],
+   "regions": [
+    "DEA11",
+    "DEU"
+   ],
+   "procedure_type": "neg-w-call",
+   "legal_basis": "32014L0024",
+   "deadline_type": "request",
+   "first_deadline": "2027-01-15T09:00:00+00:00",
+   "last_deadline": "2027-01-15T09:00:00+00:00",
+   "question_deadline": "2027-01-06T22:59:59+00:00",
+   "value": 607500.0,
+   "currency": "EUR",
+   "documents_url": "https://www.evergabe.nrw.de/VMPSatellite/notice/CXPNY5TDWKJ/documents",
+   "notice_url": "https://ted.europa.eu/de/notice/-/detail/862633-2026",
+   "cancelled": false,
+   "lots": [
+    {
+     "lot_id": "LOT-0001",
+     "title": "\"LIMES unLIMited\" - Entwicklung und Betrieb einer nativen Augmented-Reality-Anwendung zum Erleben römischer Spuren in NRW",
+     "description": "Gegenstand der verbindlich zu kalkulierenden Grundleistung ist die technische Umsetzung und Integration von AR-Erlebnissen an insgesamt 49 Standorten. Davon entfallen 35 Standorte auf die Kategorie \"Basis\" und 14 Standorte auf die Kategorie \"Premium\". Zusätzlich sind circa 30 Begleitorte ohne eigenständige AR-Asset-Produktion in der Karten- und Standortübersicht abzubilden. Die Mengen von 35 Basis- und 14 Premiumstandorten sind verbindliche Kalkulationsmengen. Die Zuordnung der einzelnen Standorte erfolgt auf Grundlage der den Vergabeunterlagen beigefügten Standortliste. Änderungen der Anzahl oder der vereinbarten Leistungskategorie bedürfen einer gesonderten vertraglichen Regelung. Weitere Gegenstände der Beschaffung sind die App-Entwicklung, das Backend/CMS, Schnittstellen, Qualitätssicherung und Projektmanagement gemäß gesonderter Leistungsbeschreibung. Der Auftragsgegenstand kann sich, innerhalb der vergaberechtlichen Grenzen, während des Verhandlungsverfahrens weiterentwickeln und verändern.",
+     "deadline": "2027-01-15T09:00:00+00:00"
+    }
+   ]
+  },
+  {
+   "source": "ted",
+   "notice_id": "cfc0c520-cf47-474a-9458-3f6651f4c314",
+   "version": 1,
+   "procedure_id": "2ef19c44-7b70-464a-9517-40643ee6f6e8",
+   "title": "Unterstützungs- und Programmierleistungen zur Weiterentwicklung von Fachanwendungen",
+   "published": "2026-11-11",
+   "sent": "2026-11-10T11:36:59+00:00",
+   "publication_number": "784542-2026",
+   "description": "Entwicklung, Anpassung, Fehlerbehebung und Test von Fachanwendungen einschließlich technischer Dokumentation Gegenstand der Auftragsvergabe ist der Abschluss eines Rahmenvertrages über Unterstützungsleistungen bei der Weiterentwicklung des integrierten Lagerinformationssystems (ILS) und dem Betriebs-Informations-System (BIS) in Abstimmung mit der technischen Projektleitung der BGZ. Ziel des Auftrags ist die Unterstützung der BGZ bei der Programmierung, Weiterentwicklung und Pflege der zum ILS gehörenden Fachanwendungen sowie Komponenten und dem BIS unter Berücksichtigung der in der Leistungsbeschreibung genannten technischen Rahmenbedingungen und insbesondere unter Verwendung des BGZ-Entwicklungsframeworks.",
+   "buyer": "BGZ Gesellschaft für Zwischenlagerung mbH",
+   "buyer_city": "Essen",
+   "cpv_main": "72261000",
+   "cpv_codes": [
+    "72261000",
+    "72262000",
+    "72240000"
+   ],
+   "regions": [
+    "DEA13",
+    "DEU"
+   ],
+   "procedure_type": "open",
+   "legal_basis": "32014L0024",
+   "deadline_type": "tender",
+   "first_deadline": "2027-01-08T15:00:00+00:00",
+   "last_deadline": "2027-01-08T15:00:00+00:00",
+   "question_deadline": null,
+   "value": null,
+   "currency": null,
+   "documents_url": "https://www.subreport.de/E21692431",
+   "notice_url": "https://ted.europa.eu/de/notice/-/detail/784542-2026",
+   "cancelled": false,
+   "lots": [
+    {
+     "lot_id": "LOT-0001",
+     "title": "Integrierte Lagerinformationssystem (ILS) - Los 1 Entwicklung, Anpassung, Fehlerbehebung und Test von Fachanwendungen einschließlich technischer Dokumentation",
+     "description": "Das Integrierte Lagerinformationssystem (ILS) ist eine von der BGZ entwickelte Softwarelandschaft aus mehreren Fachanwendungen, die auf Basis des BGZ-Entwicklungsframeworks erstellt wurden und kontinuierlich weiterentwickelt werden. Die Anwendungen unterstützen unterschiedliche Prozesse im Zusammenhang mit der Verwaltung, Dokumentation und Lagerung radioaktiver Abfälle und stehen teilweise über Schnittstellen miteinander in Verbindung.",
+     "deadline": "2027-01-08T15:00:00+00:00"
+    },
+    {
+     "lot_id": "LOT-0002",
+     "title": "Betriebs-Informations-System (BIS) - Los 2 Entwicklung, Anpassung, Fehlerbehebung und Test von Fachanwendungen einschließlich technischer Dokumentation",
+     "description": "Das Betriebs-Informations-System (BIS) ist eine von der BGZ entwickelte Fachanwendung zur Unterstützung betrieblicher Prozesse an den Standorten der BGZ. Die Anwendung besteht aus mehreren fachlichen Modulen. Hierzu gehören insbesondere das Auftragswesen, die Verwaltung wiederkehrender Aufgaben, die Verwaltung von Anlagendaten sowie die Bearbeitung von Änderungen.",
+     "deadline": "2027-01-08T15:00:00+00:00"
+    }
+   ]
+  },
+  {
+   "source": "ted",
+   "notice_id": "3077096b-3595-4922-97ca-da04c29c0b19",
+   "version": 1,
+   "procedure_id": "fff989ed-d303-443c-84d0-74611754431e",
+   "title": "Open-House-Zulassungsverfahren zur Zulassung von Distributoren für das openDesk-Ökosystem",
+   "published": "2026-09-29",
+   "sent": "2026-09-25T13:44:48+00:00",
+   "publication_number": "668378-2026",
+   "description": "Die Zentrum für Digitale Souveränität der Öffentlichen Verwaltung (ZenDiS) GmbH führt ein offenes Zulassungssystem in Form eines Open-House-Verfahrens zur Zulassung von Distributoren für das openDesk-Ökosystem durch. Zugelassene Distributoren fungieren als Bindeglied zwischen dem von ZenDiS zusammengestellten openDesk-Portfolio und dem Endkundenvertriebsnetz. Sie stellen auf Grundlage der von ZenDiS vorgegebenen Paketkonfigurationen Softwarekomponenten zu Bundles und zeitlich begrenzten Subskriptionen zusammen, bauen ein Netz von IT-Partnern auf und vertreiben die Angebote über dieses Partnernetz. Das Verfahren ist kein Vergabeverfahren im Sinne des GWB, der VgV oder der VOB/A. Es erfolgt keine vergleichende Auswahl, Wertung oder Reihung der Antragsteller. Jeder Antragsteller, der sämtliche bekannt gemachten Zulassungsvoraussetzungen erfüllt, wird zu einheitlichen und nicht verhandelbaren Bedingungen zugelassen. Die Anzahl der Zulassungen ist nicht begrenzt.",
+   "buyer": "Zentrum für Digitale Souveränität der Öffentlichen Verwaltung (ZenDiS) GmbH",
+   "buyer_city": "Bochum",
+   "cpv_main": "72268000",
+   "cpv_codes": [
+    "72268000",
+    "72260000"
+   ],
+   "regions": [
+    "anyw"
+   ],
+   "procedure_type": "open",
+   "legal_basis": "32014L0024",
+   "deadline_type": "tender",
+   "first_deadline": "2027-01-31T22:59:00+00:00",
+   "last_deadline": "2027-01-31T22:59:00+00:00",
+   "question_deadline": "2027-01-24T22:59:59+00:00",
+   "value": null,
+   "currency": null,
+   "documents_url": "https://www.dtvp.de/Satellite/notice/CXP4YWLMV2L/documents",
+   "notice_url": "https://ted.europa.eu/de/notice/-/detail/668378-2026",
+   "cancelled": false,
+   "lots": [
+    {
+     "lot_id": "LOT-0001",
+     "title": "Open-House-Zulassungsverfahren zur Zulassung von Distributoren für das openDesk-Ökosystem",
+     "description": "Gegenstand der Bekanntmachung ist die Zulassung von Unternehmen als Distributoren für das openDesk-Ökosystem im Rahmen eines offenen Zulassungssystems. openDesk ist eine quelloffene Office- und Kollaborationssuite. Die Suite bündelt in einer webbasierten Umgebung insbesondere Funktionen zur Dokumentenbearbeitung, zum Datei- und Wissensmanagement, für E-Mail, Kalender, Kontakte, Chat, Videokonferenzen, Projekt- und Aufgabenmanagement sowie Identitäts- und Zugriffsmanagement. Das openDesk-Portfolio setzt sich aus Softwarekomponenten verschiedener Komponentenhersteller und der openDesk-Integrationsschicht zusammen. ZenDiS verantwortet die Zusammensetzung, Weiterentwicklung und Paketierung des Portfolios und gibt Qualitäts-, Sicherheits- und Interoperabilitätsstandards vor. Die zugelassenen Distributoren bilden die Vertriebsstufe zwischen ZenDiS beziehungsweise den Komponenten des openDesk-Portfolios und dem nachgelagerten Netz von IT-Partnern. Sie stellen auf Grundlage der von ZenDiS vorgegebenen Paketkonfigurationen Kombinationen einzelner Softwarekomponenten zu Bundles zusammen, gestalten daraus zeitlich begrenzte Subskriptionsangebote und vertreiben diese über die in ihr Partnernetz eingebundenen IT-Partner. Der Distributor tritt nach dem vorgesehenen Vertriebsmodell nicht unmittelbar gegenüber Endkunden auf. Der Endkundenvertrieb sowie insbesondere Einrichtung, Integration, Betrieb und Support erfolgen durch die eingebundenen IT-Partner. Mit der positiven Zulassungsentscheidung kommt zwischen ZenDiS und dem Antragsteller das Distributor-Agreement zu den vorab veröffentlichten, einheitlichen und nicht verhandelbaren Bedingungen zustande. Das Distributor-Agreement regelt insbesondere die Zulassung zum openDesk-Ökosystem, Nutzungs- und Unterlizenzierungsrechte an den Softwarekomponenten und der openDesk-Integrationsschicht, den Zugang zu den openDesk-Repositories und Lizenzschlüsseln, die Nutzung der Bezeichnung \"Official openDesk Distributor\" sowie die Pflichten des Distributors bei der Ausgestaltung und dem Vertrieb der Bundles und Subskriptionen. Gegenstand der Zulassung ist der jeweilige Antragsteller als Vertriebspartner. Eine technische Prüfung oder Integration eines Softwareprodukts des Antragstellers findet nicht statt. Die Zulassung von Komponentenherstellern zum openDesk-Portfolio ist nicht Gegenstand dieses Verfahrens. Das Verfahren ist als Open-House-Zulassungsverfahren ausgestaltet. Es erfolgt keine vergleichende Auswahlentscheidung zwischen den Antragstellern. Eine Wertung, Reihung oder Priorisierung geeigneter Antragsteller findet nicht statt. Jeder Antragsteller, der sämtliche vorab bekannt gemachten Zulassungsvoraussetzungen erfüllt, wird zu den gleichen Bedingungen zugelassen. Ein Mehr an Leistungsfähigkeit, Erfahrung oder wirtschaftlicher Ausstattung begründet keinen Vorrang. Die Anzahl der Zulassungen ist nicht begrenzt. ZenDiS gewährt keine Exklusivität, keinen Gebietsschutz und keinen Schutz vor Wettbewerb. Das Verfahren ist kein Vergabeverfahren im Sinne des Gesetzes gegen Wettbewerbsbeschränkungen, der Vergabeverordnung, der Vergabe- und Vertragsordnung für Bauleistungen oder sonstiger vergaberechtlicher Vorschriften. Die Bekanntmachung dient der transparenten, gleichbehandelnden und diskriminierungsfreien Öffnung des Zulassungssystems. Mit ihr wird weder ein öffentlicher Auftrag noch eine Konzession vergeben. Die Zulassungsanträge werden für jeden Antragsteller getrennt geprüft. Die Prüfung erfolgt zunächst in formaler Hinsicht und anschließend inhaltlich ausschließlich nach dem Maßstab \"Zulassungsvoraussetzungen erfüllt\" oder \"Zulassungsvoraussetzungen nicht erfüllt\". Das Zulassungsverfahren ist fortlaufend bis zum 31. Januar 2027 geöffnet. Zulassungsanträge können innerhalb dieses Zeitraums jederzeit nach Maßgabe der Verfahrensunterlagen eingereicht werden.",
+     "deadline": "2027-01-31T22:59:00+00:00"
+    }
+   ]
+  },
+  {
+   "source": "ted",
+   "notice_id": "951fe8b5-4e09-4fc3-be76-8dd95b1ceb3a",
+   "version": 1,
+   "procedure_id": "19594c1c-91c3-4255-b91c-67f15ec894bf",
+   "title": "Beschaffung eines zentralen Social-Media Content Management Tools (SMCMT) für die Polizei NRW",
+   "published": "2026-12-03",
+   "sent": "2026-12-02T11:56:04+00:00",
+   "publication_number": "840542-2026",
+   "description": "Gegenstand der Leistung ist die Bereitstellung, der Betrieb und die Pflege eines Social-Media Content-Management-Tools (SMCMT) als Software-as-a-Service (SaaS) sowie ein damit in Zusammenhang stehender technischer Support. Die Leistung umfasst insbesondere - die Bereitstellung einer zentral administrierbaren, browserbasierten Anwendung zur Verwaltung von Social-Media-Kanälen. Für die Nutzung der Kernfunktionen darf keine Installation zusätzlicher Software auf den Arbeitsplatzrechnern des Auftraggebers (AG) erforderlich sein. Die Anwendung muss mit aktuellen, durch den AG freigegebenen Versionen marktüblicher Browser betrieben wer-den können, - die Bereitstellung von Administrationszugängen zur Einrichtung und Verwaltung von Benutzerkonten, Rollen- und Berechtigungskonzepten sowie der Anbindung von Social-Media-Konten, - die Bereitstellung der in den Anforderungen beschriebenen softwarespezifischen Funktionen und Kontingente, - technische Wartung, Pflege und Weiterentwicklung der bereitgestellten Software. Sicherheitsupdates, Fehlerbehebungen und erforderliche Aktualisierungen der SaaS-Lösung sind Bestandteil der vereinbarten Leistung, - Erbringung von Supportleistungen einschließlich Störungsbearbeitung gemäß vereinbarten Service-Level-Agreements (SLA).",
+   "buyer": "Landesamt für Zentrale Polizeiliche Dienste Nordrhein-Westfalen",
+   "buyer_city": "Duisburg",
+   "cpv_main": "72260000",
+   "cpv_codes": [
+    "72260000",
+    "72267000",
+    "72268000"
+   ],
+   "regions": [
+    "DEA12",
+    "DEU"
+   ],
+   "procedure_type": "open",
+   "legal_basis": "32014L0024",
+   "deadline_type": "tender",
+   "first_deadline": "2027-01-18T11:00:00+00:00",
+   "last_deadline": "2027-01-18T11:00:00+00:00",
+   "question_deadline": "2027-01-06T22:59:59+00:00",
+   "value": null,
+   "currency": null,
+   "documents_url": "https://www.evergabe.nrw.de/VMPSatellite/notice/CXS7YY5DY6SGJDWS/documents",
+   "notice_url": "https://ted.europa.eu/de/notice/-/detail/840542-2026",
+   "cancelled": false,
+   "lots": [
+    {
+     "lot_id": "LOT-0001",
+     "title": "Beschaffung eines zentralen Social-Media Content Management Tools (SMCMT) für die Polizei NRW",
+     "description": "Gegenstand der Leistung ist die Bereitstellung, der Betrieb und die Pflege eines Social-Media Content-Management-Tools (SMCMT) als Software-as-a-Service (SaaS) sowie ein damit in Zusammenhang stehender technischer Support.",
+     "deadline": "2027-01-18T11:00:00+00:00"
+    }
+   ]
+  },
+  {
+   "source": "ted",
+   "notice_id": "b2c2d558-f5f1-485d-a948-c5dee00a9fe3",
+   "version": 1,
+   "procedure_id": "5ad0f30d-4624-4c6e-a319-4c474ca77e9b",
+   "title": "Rahmenvereinbarung Unterstützung für die Informationssicherheit",
+   "published": "2026-12-16",
+   "sent": "2026-12-15T12:38:57+00:00",
+   "publication_number": "871005-2026",
+   "description": "Rahmenvereinbarung mit 2 Losen zur Unterstützung für die Informationssicherheit, Nutzung durch die DRV-Bund und alle weiteren Institutionen der DRV (trägerübergreifend).",
+   "buyer": "DRV Bund Einkaufsmanagement",
+   "buyer_city": "Berlin",
+   "cpv_main": "72000000",
+   "cpv_codes": [
+    "72000000"
+   ],
+   "regions": [
+    "DEU"
+   ],
+   "procedure_type": "open",
+   "legal_basis": "32014L0024",
+   "deadline_type": "tender",
+   "first_deadline": "2027-01-28T11:00:00+00:00",
+   "last_deadline": "2027-01-28T11:00:00+00:00",
+   "question_deadline": null,
+   "value": null,
+   "currency": null,
+   "documents_url": "https://www.deutsche-rentenversicherung-bund.de/einkaufskoordination/NetServer/PublicationControllerServlet?function=Detail&TWOID=54321-Tender-1a1c53a20c2-3187eef5e1af1b30&PublicationType=0",
+   "notice_url": "https://ted.europa.eu/de/notice/-/detail/871005-2026",
+   "cancelled": false,
+   "lots": [
+    {
+     "lot_id": "LOT-0001",
+     "title": "Informationssicherheitsmanagement",
+     "description": "Mit diesem Los sollen die Tätigkeiten zum Informationssicherheitsmanagement unterstützt, durchgeführt und sichergestellt werden. Aus dem Los können alle Institutionen der DRV mit ihren unterschiedlichen Fachbereichen abrufen. - Workshops/ Projekte zur Umsetzung von Anforderungen aus der Informationssicherheit - Informations-Sicherheits-Prozess (ISIP) - drv-weit bzw. in der jeweiligen Institution -Unterstützungsleistung für die Durchführung von Audits - Unterstützung bei Zertifizierungen - Schulung und Sensibilisierung -Unterstützungsleistungen für die Erstellung und Pflege von Dokumenten -Kryptografie -weitere Themen zur Umsetzung der Informationssicherheit",
+     "deadline": "2027-01-28T11:00:00+00:00"
+    },
+    {
+     "lot_id": "LOT-0002",
+     "title": "Operative IT-Sicherheit - CERT/ SOCs",
+     "description": "Mit diesem Los sollen für ein Computer Emergency Response Team der DRV (CERT) sowie vier Security Operation Center (SOC) Leistungen ausgeschrieben werden. Das CERT ist hinsichtlich der IT-Sicherheit das zentrale Lage- und Analysezentrum und bildet das Krisenreaktionszentrum der DRV. Im Rahmen von KRITIS ist es die übergreifende Schnittstelle der DRV zum BSI und betreibt einen Warn- und Meldedienst. Es wird unterstützung u.a. in folgenden Bereichen benötigt: - Penetrationstests - Netzwerkpentests - Applikationstests - physische Penetrationstests - Red Team Engagements - IT-Sicherheits-Web-Check - Unterstützung Computer Emergency Response Team der DRV (CERT) - Security Konzepte - Prozessverbesserungen - Dokumentation - Unterstützung Security Operation Center (SOCs) - Prozessoptimierung - Prozessimplementierung - Training & Metriken",
+     "deadline": "2027-01-28T11:00:00+00:00"
+    }
+   ]
+  },
+  {
+   "source": "ted",
+   "notice_id": "d4d46cf3-dcc1-4272-97d3-2c208a3f4991",
+   "version": 1,
+   "procedure_id": "1cfe196a-5ca2-47a2-b698-a608fde443ea",
+   "title": "Zentraler Service zur Erzeugung von Statistiken",
+   "published": "2026-12-10",
+   "sent": "2026-12-08T15:28:51+00:00",
+   "publication_number": "859059-2026",
+   "description": "Die Beschaffung umfasst die Bereitstellung, Einführung und den Betrieb eines zentralen IT-Service als Software as a Service (SaaS) zur Erzeugung von Statistiken sowie auftraggeberspezifisches Customizing durch Konfiguration und Individualentwicklung. Der Zweck des IT-Service ist die eigenständige Erzeugung von Statistiken und Datenanalysen im gesundheitlichen Verbraucherschutz und Veterinärwesen. Auftraggeber ist das Land Niedersachsen vertreten durch Servicezentrum Landentwicklung und Agrarförderung (SLA) (Adresse: Wiesenstraße 1, 30169 Hannover). Die Beschaffung wird aufgrund der Verwaltungsvereinbarung über die Einrichtung und den Betrieb einer zentralen Koordinierungs- und Kommunikationsstelle (KKS) zur Vorbereitung, Umsetzung und Weiterentwicklung der zentralen IT-Architektur für den gesundheitlichen Verbraucherschutz (ZITA gV) vom 01.11.2022 auch im Auftrag der Länder Baden-Württemberg, Bayern, Berlin, Brandenburg, Bremen, Hamburg, Hessen, Mecklenburg-Vorpommern, Nordrhein-Westfalen, Rheinland-Pfalz, Saarland, Sachsen, Sachsen-Anhalt, Schleswig-Holstein, Thüringen und der Bundesrepublik Deutschland, vertreten durch das Bundesministerium für Landwirtschaft, Ernährung und Heimat durchgeführt.",
+   "buyer": "Servicezentrum Landentwicklung und Agrarförderung",
+   "buyer_city": "Hannover",
+   "cpv_main": "72000000",
+   "cpv_codes": [
+    "72000000",
+    "72260000"
+   ],
+   "regions": [
+    "DEU"
+   ],
+   "procedure_type": "neg-w-call",
+   "legal_basis": "32014L0024",
+   "deadline_type": "request",
+   "first_deadline": "2027-01-14T12:00:00+00:00",
+   "last_deadline": "2027-01-14T12:00:00+00:00",
+   "question_deadline": "2027-01-07T22:59:59+00:00",
+   "value": 1770000.0,
+   "currency": "EUR",
+   "documents_url": "https://vergabe.niedersachsen.de/Satellite/notice/CXQ6YHGRZFX/documents",
+   "notice_url": "https://ted.europa.eu/de/notice/-/detail/859059-2026",
+   "cancelled": false,
+   "lots": [
+    {
+     "lot_id": "LOT-0001",
+     "title": "Zentraler Service zur Erzeugung von Statistiken",
+     "description": "Die Beschaffung umfasst die Bereitstellung, Einführung und den Betrieb eines zentralen IT-Service als Software as a Service (SaaS) zur Erzeugung von Statistiken sowie auftraggeberspezifisches Customizing durch Konfiguration und Individualentwicklung. Der Zweck des IT-Service ist die eigenständige Erzeugung von Statistiken und Datenanalysen im gesundheitlichen Verbraucherschutz und Veterinärwesen.",
+     "deadline": "2027-01-14T12:00:00+00:00"
+    }
+   ]
+  },
+  {
+   "source": "portal",
+   "notice_id": "b7fab95f-c12a-466a-9af4-7f0ac5a47946",
+   "version": 1,
+   "procedure_id": "0f001ac1-97bb-4356-87a7-0affde3a2c5c",
+   "title": "Omnissa Horizon Lizenzen",
+   "published": "2026-12-15",
+   "sent": "2026-12-15T09:45:28+00:00",
+   "publication_number": null,
+   "description": "Gegenstand der öffentlichen Ausschreibung ist die Lizenz für Omnissa Horizon Universal with VVF for VDI zur zukunftssicheren Bereitstellung virtueller Desktops und Anwendungen (VDI) für Mitarbeitende. Ziel ist die Erhöhung der Sicherheit und des Datenschutzes.",
+   "buyer": "DUALE HOCHSCHULE SACHSEN",
+   "buyer_city": "Glauchau",
+   "cpv_main": "48218000",
+   "cpv_codes": [
+    "48218000"
+   ],
+   "regions": [
+    "DED2E"
+   ],
+   "procedure_type": "us-open",
+   "legal_basis": "other",
+   "deadline_type": "tender",
+   "first_deadline": "2027-01-15T09:00:00+00:00",
+   "last_deadline": "2027-01-15T09:00:00+00:00",
+   "question_deadline": null,
+   "value": null,
+   "currency": null,
+   "documents_url": "https://www.evergabe.sachsen.de/NetServer/TenderingProcedureDetails?function=_Details&TenderOID=54321-Tender-1a24fd11b63-f96a873a55870de",
+   "notice_url": null,
+   "cancelled": false,
+   "lots": [
+    {
+     "lot_id": "LOT-0000",
+     "title": "Omnissa Horizon Lizenzen",
+     "description": "siehe Leistungsverzeichnis",
+     "deadline": "2027-01-15T09:00:00+00:00"
+    }
+   ]
+  }
+ ]
+}

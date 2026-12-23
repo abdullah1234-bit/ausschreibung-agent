@@ -11,7 +11,7 @@ This is a learning and portfolio project, not legal advice. Always check the ori
 | Milestone | What | Status |
 | --- | --- | --- |
 | 1 | Tender data from two official portals, cleaned and stored | done |
-| 2 | Matching tenders to a company profile | |
+| 2 | Matching tenders to a company profile | built, score waits for hand-made labels |
 | 3 | Reading German tender documents, with page and quote | |
 | 4 | Workflow that pauses for human decisions | |
 | 5 | Go or no-go advice and a bid draft | |
@@ -27,6 +27,7 @@ pip install -r requirements.txt
 python -m tender_agent.load              # load tenders from both portals
 python -m tender_agent.show              # list the open ones, next deadline first
 python -m tender_agent.show --search cloud
+python -m tender_agent.match             # the 10 best matches for the company profile
 ```
 
 Without internet, use the small sample: `python -m tender_agent.load --sample`. Run the tests with `pytest`.
@@ -38,7 +39,7 @@ Without internet, use the small sample: `python -m tender_agent.load --sample`. 
 | [TED](https://ted.europa.eu) | Large tenders from the whole EU | Search API |
 | [oeffentlichevergabe.de](https://oeffentlichevergabe.de) | German tenders, also smaller national ones | One zip file per day, then we filter |
 
-We keep notices with an IT code: CPV 72 (IT services) or 48 (software). The code can be on any lot, so some construction projects with an IT part show up too. Sorting those out is milestone 2.
+We keep notices with an IT code: CPV 72 (IT services) or 48 (software). The code can be on any lot, so some construction projects with an IT part show up too. The matching step removes them.
 
 A test run on 23 December 2026 loaded 453 notices from TED and 14 days from the German portal. After merging, that was 418 tenders, 387 of them still open. Five of the open ones were only on the German portal.
 
@@ -55,7 +56,31 @@ German portal zip ► portal.py ─┘
 | `ted.py`, `portal.py` | Get the data and turn it into a `Tender` |
 | `clean.py` | Fix dates, amounts, links and text |
 | `store.py` | Save to SQLite, without doubles |
-| `load.py`, `show.py` | The two commands you run |
+| `profile.py` | Read the company profile |
+| `match.py` | Filter and rank the tenders |
+| `evaluate.py` | Score the ranking against answers from a person |
+| `load.py`, `show.py` | Fill the database, list what is in it |
+
+## How matching works
+
+No AI here. Plain code is free, fast, gives the same answer every time, and can say why.
+
+The company is described in [`profile.toml`](profile.toml). It is invented: a 25-person IT firm in Köln. Change the file to describe your own.
+
+1. **Filters** remove tenders the company can't bid on: main CPV code, region, less than 14 days left, or too big. Missing data never removes a tender.
+2. **Ranking** gives points for words: 3 for what the company does best, 1 for good signs, minus 3 for things it does not do. A word in the title counts double. The output lists the words it found.
+
+On 23 December 2026, 116 of 387 open tenders passed the filters.
+
+### How we test it
+
+`eval/tenders.json` holds 30 real tenders. They are the ranking's own top 10, plus 8 from the middle, 6 from the end and 6 that the filters removed. A person decides for each one whether it is a good match, without seeing the ranking. The goal: at least 80% of the good matches that fit into the top 10 are there.
+
+```bash
+python -m tender_agent.evaluate
+```
+
+This needs `eval/labels.json`, which is not there yet. No score is claimed until it is. Two things to keep in mind: 30 tenders is a small test, and because the ranking's top 10 is included on purpose, the score says more about wrong tenders in the top 10 than about good ones we missed.
 
 ## What was tricky in the data
 
@@ -65,7 +90,12 @@ German portal zip ► portal.py ─┘
 - **Lots can have different deadlines.** We save each lot. A tender counts as open while one lot is open.
 - **Cancelled tenders** stay in the database but are not shown.
 
+- **Almost every TED notice lists `DEU` next to the exact region.** We ignore it when there is a better code. If `DEU` is all there is, the tender counts as "anywhere in Germany".
+- **German glues words together.** We search inside words, so `portal` finds "Bürgerportal". Words of up to 5 letters must stand alone, or "API" would match "Kapital".
+
 ## Known limits
 
+- Matching only knows the words in the profile. It can't tell "develop software" from "buy finished software" when both use the same words.
+- A tender with several lots gets one score for all of them.
 - A tender published only on the German portal is found only if you load the day it was published. The default is the last 14 days.
 - Some buyers leave out the value or the document link. We show `?` and do not guess.
