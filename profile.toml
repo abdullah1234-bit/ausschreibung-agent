@@ -1,0 +1,48 @@
+# The company profile. Change it to describe your own company.
+# This company is invented ("Beispiel" means "example").
+
+name = "Beispiel IT GmbH"
+city = "Köln"
+employees = 25
+about = "Builds and runs custom web software for public offices: portals, online forms, databases, interfaces, hosting."
+
+# --- Filters: a tender that breaks one of these is not shown at all ---
+[filters]
+cpv = ["72", "48"]             # main code must start with one of these: IT services, software
+regions = ["DEA", "DE7", "DEB"] # NUTS codes: Nordrhein-Westfalen, Hessen, Rheinland-Pfalz
+min_days_left = 14              # we need at least this long to write a bid
+max_value = 5_000_000           # EUR. Bigger contracts are too much for 25 people
+
+# --- Ranking: words we look for in the title and the text ---
+# Upper and lower case do not matter. A space also matches a hyphen or nothing:
+# "web portal" finds "Webportal", "Web-Portal" and "Web Portal".
+# Words of 5 letters or less must stand alone, so "API" does not match "Kapital".
+
+[words.core]                    # what we do best
+points = 3
+list = [
+    "software entwicklung", "individualsoftware", "programmierung",
+    "programmierleistung", "entwicklungsleistung", "anwendungsentwicklung", "web anwendung",
+    "webapplikation", "web portal", "bürgerportal", "online portal", "fachanwendung",
+    "fachverfahren", "internetauftritt", "website", "webseite", "content management", "CMS", "redaktionssystem",
+    "typo3", "drupal", "online formular", "onlinezugangsgesetz", "OZG", "web entwicklung",
+    "software development", "web application",
+]
+
+[words.useful]                  # we do this too, or it is a good sign
+points = 1
+list = [
+    "weiterentwicklung", "webbasiert", "schnittstelle", "API", "REST", "datenbank", "open source",
+    "java", "python", "PHP", "javascript", "react", "angular", "postgresql", "docker", "kubernetes",
+    "devops", "gitlab", "hosting", "softwarepflege", "wartung und pflege", "barrierefrei", "BITV",
+    "agil", "scrum", "prototyp", "UX", "digitalisierung", "portal", "plattform", "app",
+]
+
+[words.not_us]                  # we do not do this
+points = -3
+list = [
+    "lizenzen", "lizenzverlängerung", "subscription", "hardware", "server beschaffung", "notebook",
+    "SAP", "ERP", "verkabelung", "glasfaser", "gigabit", "breitband", "beschallung", "medientechnik",
+    "gebäudeautomation", "storage", "firewall", "penetrationstest", "SOC", "druckleistung",
+    "krankenhaus", "klinikum", "standardsoftware", "service desk", "rollout",
+]

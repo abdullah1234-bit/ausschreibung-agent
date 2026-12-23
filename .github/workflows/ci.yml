@@ -24,3 +24,5 @@ jobs:
       - run: pytest -q
       - name: Load the sample with the real command
         run: python -m tender_agent.load --sample --db /tmp/sample.db
+      - name: Match the sample with the real command
+        run: python -m tender_agent.match --db /tmp/sample.db
