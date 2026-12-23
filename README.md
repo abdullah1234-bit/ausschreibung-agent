@@ -12,7 +12,7 @@ This is a learning and portfolio project, not legal advice. Always check the ori
 | --- | --- | --- |
 | 1 | Tender data from two official portals, cleaned and stored | done |
 | 2 | Matching tenders to a company profile | done (labels by AI, see below) |
-| 3 | Reading German tender documents, with page and quote | built, score with the real AI model still open |
+| 3 | Reading German tender documents, with page and quote | done (test made by AI, see below) |
 | 4 | Workflow that pauses for human decisions | |
 | 5 | Go or no-go advice and a bid draft | |
 | 6 | MCP server and tracing | |
@@ -137,9 +137,21 @@ The goal is to find at least 90% of the 55 facts, each with the right quote on t
 | Method | Found | Extra findings |
 | --- | --- | --- |
 | Word search (`muss`, `Frist`, `Nachweis` ...) | 32 of 55 (58%) | 26 |
-| Gemini Flash-Lite | not measured yet | |
+| Gemini Flash-Lite, first run | 52 of 55 (95%) | 28 |
+| Gemini Flash-Lite, after two fixes | **54 of 55 (98%)** | 2 |
 
-Read this score with care: an AI (Claude) wrote the test documents, the answer key and the reader, so the test is not independent. Real tender documents are messier.
+Measured on 23 December 2026 with `gemini-3.5-flash-lite` and 12 calls. In the last run every quote was on its page, and every date and amount was right. The missed fact: no grounds for exclusion under §§ 123 and 124 GWB.
+
+The two fixes after the first run:
+
+- The code rejected three correct findings, because the AI had written the date or amount a little differently than the document. Now we compare the meaning.
+- The AI listed 26 normal software functions as knock-out criteria, because one real one stood between them. The instructions are now clearer.
+
+Read this score with care:
+
+- **An AI (Claude) wrote the test documents, the answer key and the reader**, so the test is not independent.
+- We fixed the reader after seeing its mistakes on these same documents, so 98% is a bit too kind. The first run, 95%, is the fairer number.
+- The AI does not answer exactly the same way every time. Real tender documents are messier.
 
 ## What was tricky in the data
 
