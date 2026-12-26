@@ -35,13 +35,16 @@ class Company:
         if self.employees:
             made["personal"] = f"Das Unternehmen hat {self.employees} fest angestellte Beschäftigte."
         if self.turnover:
-            years = ", ".join(f"{year}: {german_number(value)} Euro" for year, value in sorted(self.turnover.items()))
+            years = ", ".join(f"{german_number(value)} Euro im Jahr {year}" for year, value in sorted(self.turnover.items()))
             average = german_number(sum(self.turnover.values()) / len(self.turnover))
-            made["umsatz"] = f"Jahresumsatz netto: {years}. Im Durchschnitt sind das {average} Euro pro Jahr."
+            made["umsatz"] = f"Der Jahresumsatz betrug netto {years}. Das sind im Durchschnitt {average} Euro pro Jahr."
         for number, (what, value) in enumerate(self.insurance.items(), 1):
             made[f"versicherung{number}"] = f"Die Haftpflichtversicherung deckt {what} bis {german_number(value)} Euro je Schadensfall."
         if self.certificates is not None:
-            made["zertifikate"] = f"Alle Zertifikate des Unternehmens: {', '.join(self.certificates) or 'keine'}. Weitere hat es nicht."
+            made["zertifikate"] = (
+                f"Das Unternehmen ist zertifiziert nach {' und '.join(self.certificates)}. Weitere Zertifikate hat es nicht."
+                if self.certificates else "Das Unternehmen hat keine Zertifikate."
+            )
         return made | self.texts
 
 

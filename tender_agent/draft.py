@@ -14,7 +14,7 @@ from . import read
 from .advice import Advice
 from .requirements import Finding
 
-SECTIONS = ["Anschreiben", "Unser Verständnis der Aufgabe", "Unser Unternehmen", "Eignung", "Referenzen", "Vorgehen und Betrieb"]
+SECTIONS = ["Unser Verständnis der Aufgabe", "Unser Unternehmen", "Eignung", "Referenzen", "Vorgehen und Betrieb"]
 MAX_TENDER_CHARS = 3000
 
 RULES = f"""You write the text of a German bid (Angebot) for a small IT company that answers a public tender.
@@ -28,8 +28,9 @@ Rules for the content:
   To show that we understood the task, write about the buyer: "Sie suchen ...", "Gefordert ist ...".
 - Copy numbers, dates, names and certificates exactly from the source. Do not add up, round or guess.
 - One claim per sentence. No advertising, no praise, no promises beyond the sources. If you have no source for something, leave it out.
-- No prices, no signature, no placeholders, no list of attachments. These are added by hand.
-- Answer each requirement that has a company fact. Leave out requirements without one.
+- No greeting, no opening sentence, no closing, no prices, no signature, no placeholders, no list of attachments. These are added later.
+- Answer the demands (R sources) that a company fact covers, demand and answer in one sentence: "Sie fordern ... Wir haben ..." with both sources.
+  Leave out demands that no fact covers, and facts that nobody asked for and that do not help this bid.
 
 Use these sections in this order, 2 to 6 sentences each: {", ".join(SECTIONS)}.
 Leave a section out if you have no sources for it.
@@ -81,13 +82,13 @@ class Sentence:
     section: str
     text: str
     sources: list[str]
-    status: str = "new"  # new, proven, promise, no_claim, refused
+    status: str = "new"  # new, proven, promise, refused
     why: str = ""
     evidence: dict[str, str] = field(default_factory=dict)  # the source texts the checker saw
 
     @property
     def passed(self) -> bool:
-        return self.status in ("proven", "promise", "no_claim")
+        return self.status in ("proven", "promise")
 
 
 def sources(facts: dict[str, str], findings: list[Finding], tender: str) -> dict[str, str]:
@@ -130,13 +131,16 @@ def fix(sentences: list[Sentence], known: dict[str, str], model) -> list[Sentenc
 
 def bid_text(title: str, buyer: str | None, company: str, sentences: list[Sentence], findings: list[Finding]) -> str:
     """The draft as a Markdown file. Only sentences that passed. The rest of the frame is written by code."""
-    lines = [f"# Angebot: {title}", "", f"**Bieter:** {company}  ", f"**Auftraggeber:** {buyer or '[bitte ergänzen]'}", "",
-             "> ENTWURF. Vor der Abgabe prüfen und ergänzen: Preise, Unterschrift und Anlagen."]
+    asks_first = any(f.topic == "request_deadline" and f.proven for f in findings)
+    kind, opening = ("Teilnahmeantrag", "unseren Teilnahmeantrag") if asks_first else ("Angebot", "unser Angebot")
+    lines = [f"# {kind}: {title}", "", f"**Bieter:** {company}  ", f"**Auftraggeber:** {buyer or '[bitte ergänzen]'}", "",
+             "> ENTWURF. Vor der Abgabe prüfen und ergänzen: Preise, Unterschrift und Anlagen.",
+             "", "Sehr geehrte Damen und Herren,", "", f"hiermit erhalten Sie {opening}."]
     for section in SECTIONS:
         texts = [s.text for s in sentences if s.section == section and s.passed]
         if texts:
             lines += ["", f"## {section}", "", " ".join(texts)]
-    lines += ["", "## Preise", "", "[bitte ergänzen]", "", "## Anlagen", ""]
+    lines += ["", "Mit freundlichen Grüßen", "", company, "", "## Preise", "", "[bitte ergänzen]", "", "## Anlagen", ""]
     papers = [f for f in findings if f.kind == "document" and f.proven]
     lines += [f"- [ ] {'' if f.must else '(freiwillig) '}{f.quote} ({f.file}, Seite {f.page})" for f in papers] or ["[bitte ergänzen]"]
     return "\n".join(lines) + "\n"
@@ -158,7 +162,7 @@ def check_report(sentences: list[Sentence], findings: list[Finding], advice: Adv
 
     groups = [
         ("YOU PROMISE THIS. Check that you can keep it", "promise"), ("PROVEN", "proven"),
-        ("NO CLAIM, only polite or connecting text", "no_claim"), ("TAKEN OUT, because it was not proven", "refused"),
+        ("TAKEN OUT, because it was not proven", "refused"),
     ]
     blocks = ["CHECK OF THE BID DRAFT"]
     for title, status in groups:

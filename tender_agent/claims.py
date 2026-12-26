@@ -1,6 +1,6 @@
 """Checks every sentence of the bid draft. A sentence stays only if two checks agree.
 
-1. Plain code: do the sources exist? Is every number, date, amount and short name (ISO, TYPO3) in them?
+1. Plain code: does it name sources, and do they exist? Is every number, date, amount and short name (ISO, TYPO3) in them?
    Does a sentence about us name a fact about us?
 2. An AI with its own instructions. It sees only the sentence and its sources, not who wrote it or why.
 
@@ -31,6 +31,8 @@ def _numbers(text: str) -> set[str]:
 
 def doubt(sentence: Sentence, known: dict[str, str], company: str) -> str | None:
     """What plain code can prove wrong. None = no objection, which is not a yes."""
+    if not sentence.sources:
+        return "it names no source"
     unknown = [name for name in sentence.sources if name not in known]
     if unknown:
         return f"there is no source named {', '.join(unknown)}"
@@ -69,7 +71,6 @@ Give one verdict:
 - proven: every part of the sentence follows directly from the sources.
 - promise: the company says that it will do something in the future for this buyer, and the sources name what is to be done.
   A statement about what the company already is, has or did is never a promise.
-- no_claim: greetings, thanks or links between parts, with nothing in it that could be true or false about the company, its work or the buyer.
 - not_proven: everything else.
 
 Be strict. Typical cases of not_proven:
@@ -91,7 +92,7 @@ SHAPE = {
                 "properties": {
                     "number": {"type": "integer"},
                     "why": {"type": "string"},
-                    "verdict": {"type": "string", "enum": ["proven", "promise", "no_claim", "not_proven"]},
+                    "verdict": {"type": "string", "enum": ["proven", "promise", "not_proven"]},
                 },
                 "required": ["number", "why", "verdict"],
             },
@@ -121,8 +122,7 @@ def check(sentences: list[Sentence], known: dict[str, str], company: str, model)
     for start in range(0, len(waiting), PER_CALL):
         part = waiting[start : start + PER_CALL]
         question = "\n\n".join(
-            "\n".join([f"{i}: {result[i].text}", *(f"  {_kind(n)}: {text}" for n, text in result[i].evidence.items())]
-                      + ([] if result[i].evidence else ["  no sources"]))
+            "\n".join([f"{i}: {result[i].text}", *(f"  {_kind(n)}: {text}" for n, text in result[i].evidence.items())])
             for i in part
         )
         answers: dict[int, list[dict]] = {}
@@ -143,10 +143,6 @@ def _final(sentence: Sentence, answer: dict, company: str) -> dict:
     if verdict == "not_proven":
         return {"status": "refused", "why": why}
     has_company_fact = any(_kind(name) == "company" for name in sentence.sources)
-    if verdict == "proven" and not sentence.sources:
-        return {"status": "refused", "why": "it names no source"}
     if verdict == "proven" and about_us(sentence, company) and not has_company_fact:
         return {"status": "refused", "why": "it says something about us, but names only what the buyer wrote"}
-    if verdict == "promise" and not sentence.sources:
-        return {"status": "refused", "why": "a promise without a source"}
     return {"status": verdict, "why": "" if verdict == "proven" else why}

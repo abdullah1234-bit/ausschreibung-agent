@@ -75,7 +75,7 @@ def build(profile: Profile, model, db_path: Path, saver, clock: Callable[[], dat
 
     def sources(state: State) -> dict[str, str]:
         tender = published(state)
-        text = f"{state['tender']['title']}. {(tender and tender.description) or ''} Auftraggeber: {(tender and tender.buyer) or '?'}"
+        text = f"{state['tender']['title']}. {(tender and tender.description) or ''} Sie (der Auftraggeber) sind: {(tender and tender.buyer) or '?'}"
         return draft.sources(profile.company.facts, load_findings(state), text)
 
     def match_tenders(state: State) -> Command[Literal["pick", "__end__"]]:

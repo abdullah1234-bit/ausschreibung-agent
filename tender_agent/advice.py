@@ -103,7 +103,8 @@ def rule(finding: Finding, company: Company) -> tuple[str, str] | None:
 RULES = """You help a small German IT company decide if it can bid on a public tender.
 You get facts about the company and requirements from the tender documents. Compare them. Be strict: a wrong "met" gets the bid excluded.
 
-For each requirement give one status:
+Answer every requirement once. number: the number after the R, so 12 for R12.
+Give one status:
 - met: the company facts prove every part of it (number, period, size, kind of client, all conditions).
 - not_met: the company facts show that it is not fulfilled, for example too few references or a missing certificate.
 - todo: only a rule for how the bid is made or a step that everybody can take, such as language, format, or coming to a presentation.
@@ -128,12 +129,12 @@ SHAPE = {
             "items": {
                 "type": "object",
                 "properties": {
-                    "requirement": {"type": "string"},
+                    "number": {"type": "integer"},
                     "why": {"type": "string"},
                     "facts": {"type": "array", "items": {"type": "string"}},
                     "status": {"type": "string", "enum": ["met", "not_met", "todo", "unclear"]},
                 },
-                "required": ["requirement", "why", "facts", "status"],
+                "required": ["number", "why", "facts", "status"],
             },
         },
         "hints": {
@@ -165,10 +166,10 @@ def compare(findings: dict[int, Finding], facts: dict[str, str], model, now: dat
     reply = model.ask(RULES, question, SHAPE)
     answers = {}
     for answer in reply["answers"]:
-        answers.setdefault(answer["requirement"].strip(), []).append(answer)
+        answers.setdefault(answer["number"], []).append(answer)
     points = []
     for i, finding in findings.items():
-        given = answers.get(f"R{i}", [])
+        given = answers.get(i, [])
         point = Point("unclear", finding.summary or finding.quote, "The AI gave no clear answer.", finding.must, "AI", i)
         points.append(point)
         if len(given) != 1:

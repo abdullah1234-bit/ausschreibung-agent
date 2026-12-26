@@ -26,7 +26,7 @@ class Fake:
 
 
 def answer(status, facts=("personal",), number=1):
-    return {"requirement": f"R{number}", "status": status, "facts": list(facts), "why": "because"}
+    return {"number": number, "status": status, "facts": list(facts), "why": "because"}
 
 
 def advise(*findings, model=None, not_read=(), now=NOW, notice=None):

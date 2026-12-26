@@ -34,9 +34,9 @@ VERDICTS = {
 TENDERS = {  # what the published notice would say
     "stadtportal": "Neuentwicklung und Betrieb des Bürgerportals der Stadt Beispielhausen. Das bestehende Portal stammt aus dem Jahr 2015 "
     "und bietet 34 Online-Dienste an, die in das neue Portal übernommen werden sollen. Die Beschäftigten der Verwaltung sollen Inhalte "
-    "selbst pflegen können. Auftraggeber: Stadt Beispielhausen",
+    "selbst pflegen können. Sie (der Auftraggeber) sind: Stadt Beispielhausen",
     "wasserverband": "Entwicklung eines Kundenportals. Kundinnen und Kunden sollen Zählerstände melden, Rechnungen abrufen und Abschläge "
-    "ändern können. Auftraggeber: Wasserverband Beispieltal",
+    "ändern können. Sie (der Auftraggeber) sind: Wasserverband Beispieltal",
 }
 DEMANDS = {  # sources for the claims test
     "R0": "Der Bieter muss in den letzten drei abgeschlossenen Geschäftsjahren einen durchschnittlichen Jahresumsatz von mindestens 1.500.000 Euro netto erzielt haben (Ausschlusskriterium).",
