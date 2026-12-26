@@ -9,7 +9,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-from . import documents, requirements
+from . import documents, requirements, tracing
 from .model import Gemini, ModelError
 from .requirements import Finding
 
@@ -71,7 +71,8 @@ def main(argv: list[str] | None = None, model=None) -> int:
     print(f"Reading {len(found.pages)} pages ...", file=sys.stderr)
     model = model or Gemini()
     try:
-        findings = requirements.find(found.pages, model)
+        with tracing.step("read", title=f"Read: {args.path.name}"):
+            findings = requirements.find(found.pages, model)
     except ModelError as error:
         print(error, file=sys.stderr)
         return 1
