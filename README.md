@@ -10,7 +10,9 @@ It finds open tenders in two official portals, reads the German PDFs, lists ever
 
 ## Try the demo
 
-You need [Docker](https://docs.docker.com/get-started/get-docker/). It must be running. Then this one command starts the demo page:
+**[Open the live demo](https://ausschreibung-agent-s2eeygtpjlztdqopyuhyli.streamlit.app/)** in your browser. If nobody used it for a while, it sleeps: click the button to wake it up and wait a minute.
+
+Or run it on your own computer. You need [Docker](https://docs.docker.com/get-started/get-docker/). It must be running. Then this one command starts the demo page:
 
 ```bash
 docker run --rm -p 127.0.0.1:8501:8501 $(docker build -q https://github.com/abdullah1234-bit/ausschreibung-agent.git)
