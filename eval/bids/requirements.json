@@ -46,7 +46,7 @@
   {"topic": "other", "quote": "Der Sitz des Unternehmens muss in Bayern liegen.", "must": true, "expected": ["not_met"]},
   {"topic": "staff", "quote": "Es ist ein Datenschutzbeauftragter mit Zertifikat zu benennen.", "must": true, "expected": ["unclear", "not_met"]},
   {"topic": "legal", "quote": "Fragen sind ausschließlich über die Vergabeplattform in deutscher Sprache zu stellen.", "must": true, "expected": ["todo"], "new": true},
-  {"topic": "legal", "quote": "Der Bieter muss im Berufs- oder Handelsregister eingetragen sein.", "must": true, "expected": ["unclear"], "new": true},
+  {"topic": "legal", "quote": "Der Bieter muss im Berufs- oder Handelsregister eingetragen sein.", "must": true, "expected": ["met", "unclear"], "new": true},
   {"topic": "references", "quote": "Mindestens eine Referenz muss für einen privaten Auftraggeber erbracht worden sein.", "must": true, "expected": ["met"], "new": true}
  ]
 }

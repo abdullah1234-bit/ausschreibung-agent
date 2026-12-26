@@ -110,13 +110,15 @@ Give one status:
 - not_met: the company facts show that it is not fulfilled, for example too few references or a missing certificate.
 - todo: only a rule for how the bid is made or a step that everybody can take, such as language, format, or coming to a presentation.
 - unclear: the facts say nothing or not enough about a part of it. When in doubt, use unclear.
+Some facts say that a list is complete ("Weitere hat sie nicht"). If something is not on a complete list, the company does not have it:
+that is not_met, with this list as the fact, and not unclear.
 
 Work in this order:
 - tested: every company fact that could fit. In "comparison" put the fact next to each condition, with the numbers of both sides.
   Test every project on its own, not a list of projects. fits is true only if this one fact fulfils every condition.
 - needed: how many separate things are asked for, such as 2 for "two references". Otherwise null.
 - facts: the names of all company facts you used. met and not_met need at least one. Never use a fact that does not fit.
-- why: one short, plain English sentence.
+- why: one short, plain sentence, always in English.
 - "today" is the date to count years from.
 
 Then list up to three hints for bidding and up to three against it. Only real reasons that follow from the facts and requirements,
