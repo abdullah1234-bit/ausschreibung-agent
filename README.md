@@ -204,14 +204,44 @@ Missing information is never a yes. No fact, no answer from the AI, an unreadabl
 Three parts with separate instructions check each other:
 
 - The **writer** writes sentence by sentence and must name its sources: a company fact, a requirement, or the published notice.
-- The **checker** never sees who wrote a sentence or why. First, plain code checks that the sources exist and that every number, date, amount and name such as "ISO 27001" is in them. Then an AI cuts the sentence into parts and copies the proof for each part. Code checks that this proof really is in the source.
+- The **checker** never sees who wrote a sentence or why. First, plain code checks that the sources exist and that every number, date, amount and name such as "ISO 27001" is in them. Then an AI cuts the sentence into parts and copies the proof for each part, and code checks that this proof really is in the source. At last the AI gets the opposite job: find what is wrong with the approved sentences.
 - Refused sentences go **back to the writer once**, with the reason. What fails again is taken out and listed in the report.
 
 A demand of the buyer is never proof. "Wir haben 1,5 Mio. Euro Umsatz" does not pass just because the tender asks for 1.5 million. Promises such as "we will hand in a concept" are listed on their own, because a bid is binding. Greeting, title and list of papers are written by code.
 
 ### How we test it
 
-@@SCORES@@
+`eval/bids` holds 47 single requirements and 80 sentences with the right answers, for example "Unser Jahresumsatz liegt bei mindestens 1.500.000 Euro" with only the buyer's demand as a source. The advice is also tested on the four invented tenders.
+
+```bash
+python -m tender_agent.evaluate_bids           # with AI, needs the key, about 25 to 30 calls
+python -m tender_agent.evaluate_bids --no-ai   # only what plain code can decide
+```
+
+The goals: every knock-out is found, and no wrong sentence gets past the checker. Final run on 26 December 2026 with `gemini-3.5-flash-lite`:
+
+| Test | Plain code alone | With AI |
+| --- | --- | --- |
+| Right advice for the four tenders | not tested alone | **4 of 4** |
+| Single knock-outs found | 6 of 20 | **20 of 20** |
+| Single requirements right | not tested alone | 45 of 47 |
+| Wrong sentences that got past the checker | 37 of 49 | **0 of 49** |
+| Right sentences that were refused | 0 of 31 | 7 of 31 |
+
+The two wrong requirements were rated "unclear" instead of "to do", so nothing was wrongly called fulfilled.
+
+What the earlier runs taught us:
+
+- In the first run, the answers of the AI could not be matched to the requirements. All became "clarify first", none became a wrong go. We now match by number.
+- The checker let sentences through where only the relation was wrong: "betreiben" (operate) where the source says "entwickelt" (developed), or "since 2012" taken from the year the company was founded. Up to 3 wrong sentences passed in a run, until the second look was added. In the two runs since then it was 0 of 49.
+- The price of that is strictness: about one in five right sentences is refused too. We accept it. A missing sentence is listed in the report and you can add it. A false claim in a bid can get you excluded.
+
+Read these scores with care:
+
+- **An AI (Claude) wrote the company, the test cases, the right answers and the program**, so the test is not independent.
+- We changed the instructions after seeing mistakes on these cases. We added new cases after most changes, but 0 of 49 is still a bit too kind.
+- We changed the right answer of three cases during the work: two polite sentences without a source are now refused on purpose, and for "registered in the Handelsregister" we now accept "fulfilled", because a GmbH always is.
+- The AI does not answer exactly the same way every time. **Read every sentence before you sign.**
 
 ## How the workflow works
 
