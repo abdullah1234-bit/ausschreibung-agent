@@ -67,14 +67,14 @@ After `approve` you find two files in `data/bids/run-1`: the draft, and a report
 
 The bid can only say what stands under `[company]` in [`profile.toml`](profile.toml). Something is missing in the draft? Add it there first, then type `change` and what you want. The company data is sent to Google too.
 
-No real tender at hand? Try everything with an invented one. It uses its own database:
+No real tender at hand? Try everything with invented ones. They have their own database:
 
 ```bash
 python -m synth.demo
 python -m tender_agent.run --db data/demo/tenders.db --runs data/demo/runs.db
 ```
 
-Type `1`, then `eval/documents/stadtportal` as the folder.
+Type `3` (the Bürgerportal), then `eval/documents/stadtportal` as the folder.
 
 Press Enter without an answer to stop. You can close the window, restart the computer and continue days later. Steps 1 and 2 work without an API key.
 
