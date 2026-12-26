@@ -3,8 +3,42 @@
 
 name = "Beispiel IT GmbH"
 city = "Köln"
-employees = 25
-about = "Builds and runs custom web software for public offices: portals, online forms, databases, interfaces, hosting."
+
+# --- Facts for the advice and the bid ---
+# The bid may only say things about the company that stand here. Keep it true and up to date.
+[company]
+employees = 25                  # people with a contract, all of them
+certificates = ["ISO 9001"]     # certificates of the company. ALL of them: what is missing here counts as "we don't have it"
+
+[company.turnover]              # EUR, net. The last three finished years
+2023 = 2_300_000
+2024 = 2_600_000
+2025 = 2_900_000
+
+[company.insurance]             # EUR per case
+"Personen- und Sachschäden" = 3_000_000
+"Vermögensschäden" = 1_000_000
+
+# In German, because the bid is in German. One subject per line. The name on the left is used to point to the fact.
+[company.facts]
+firma = "Die Beispiel IT GmbH hat ihren Sitz in Köln und wurde 2012 gegründet."
+leistung = "Die Beispiel IT GmbH entwickelt und betreibt individuelle Websoftware für öffentliche Auftraggeber: Portale, Online-Formulare, Datenbanken und Schnittstellen."
+softwareumsatz = "Der Umsatz mit Softwareentwicklung lag in den Jahren 2023, 2024 und 2025 jeweils über 1.900.000 Euro."
+entwicklung = "14 Personen sind fest angestellte Softwareentwicklerinnen und Softwareentwickler."
+typo3 = "Drei fest angestellte Personen sind als TYPO3 CMS Certified Developer zertifiziert."
+projektleitung = "Die Projektleiterin Erika Beispiel leitet seit 2017 IT-Projekte."
+referenzen = "Die Beispiel IT GmbH hat vier Referenzen: Stadt Musterfurt, Landkreis Nordkreis, Sportverband Musterland und Hochschule Beispielstadt. Weitere hat sie nicht."
+ref_musterfurt = "Für die Stadt Musterfurt, einen öffentlichen Auftraggeber, hat die Beispiel IT GmbH ein Bürgerportal entwickelt und betreibt es. Es ist seit Mai 2025 in Betrieb und hat rund 60.000 Nutzende."
+ref_nordkreis = "Für den Landkreis Nordkreis, einen öffentlichen Auftraggeber, hat die Beispiel IT GmbH ein Serviceportal mit 45 Online-Diensten entwickelt. Es ist seit September 2024 in Betrieb und hat rund 25.000 Nutzende."
+ref_verein = "Für den Sportverband Musterland, einen privaten Auftraggeber, hat die Beispiel IT GmbH ein Mitgliederportal entwickelt und betreibt es. Es ist seit März 2025 in Betrieb und hat rund 18.000 Nutzende."
+ref_hochschule = "Für die Hochschule Beispielstadt, einen öffentlichen Auftraggeber, hat die Beispiel IT GmbH eine Website mit TYPO3 entwickelt. Sie ist seit Oktober 2023 in Betrieb."
+hosting = "Der Betrieb erfolgt in einem Rechenzentrum in Frankfurt am Main. Alle Daten bleiben in der Europäischen Union (EU). Das Rechenzentrum gehört einem Dienstleister und ist nach ISO 27001 zertifiziert."
+barrierefrei = "Alle seit 2023 ausgelieferten Portale erfüllen die BITV 2.0 vollständig. Eine externe Prüfstelle hat das zuletzt im Juni 2025 bestätigt."
+schnittstellen = "Alle Portale der Beispiel IT GmbH haben eine dokumentierte REST-Schnittstelle."
+browser = "Die Software der Beispiel IT GmbH läuft vollständig im Webbrowser, ohne Installation auf dem Arbeitsplatz."
+arbeitsweise = "Die Beispiel IT GmbH arbeitet in Abschnitten von zwei Wochen. Am Ende jedes Abschnitts sieht der Auftraggeber eine lauffähige Version."
+ausschluss = "Es liegen keine Ausschlussgründe nach den §§ 123 und 124 GWB vor."
+sanktionen = "Die Beispiel IT GmbH gehört nicht zum Personenkreis mit Bezug zu Russland nach Art. 5k der Verordnung (EU) Nr. 833/2014."
 
 # --- Filters: a tender that breaks one of these is not shown at all ---
 [filters]

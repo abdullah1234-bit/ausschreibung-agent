@@ -14,7 +14,7 @@ This is a learning and portfolio project, not legal advice. Always check the ori
 | 2 | Matching tenders to a company profile | done (labels by AI, see below) |
 | 3 | Reading German tender documents, with page and quote | done (test made by AI, see below) |
 | 4 | Workflow that pauses for human decisions | done |
-| 5 | Go or no-go advice and a bid draft | |
+| 5 | Go or no-go advice and a German bid draft, every sentence checked | done (test made by AI, see below) |
 | 6 | MCP server and tracing | |
 | 7 | Evals, Docker, demo | |
 
@@ -60,7 +60,21 @@ python -m tender_agent.run --new    # work on another tender
 
 1. It shows the best matches. **You pick one** by its number.
 2. It shows the link to the documents. You download them and type the folder.
-3. It reads them and lists dates, requirements and papers. **You decide:** `go`, `no-go` or `again` (read the documents again). You can add a reason, for example `no-go turnover too low`.
+3. It reads them, lists dates, requirements and papers, and compares them with your company. Then it gives advice: go, clarify first, or no-go, with reasons. **You decide:** `go`, `no-go` or `again` (read the documents again). You can add a reason, for example `no-go turnover too low`.
+4. After `go` it writes a bid draft in German and checks every sentence. **You decide:** `approve`, `change` and what to change, or `drop`.
+
+After `approve` you find two files in `data/bids/run-1`: the draft, and a report that shows the proof for each sentence. Prices, signature and attachments are yours to add. Nothing is sent to anyone.
+
+The bid can only say what stands under `[company]` in [`profile.toml`](profile.toml). Something is missing in the draft? Add it there first, then type `change` and what you want. The company data is sent to Google too.
+
+No real tender at hand? Try everything with an invented one. It uses its own database:
+
+```bash
+python -m synth.demo
+python -m tender_agent.run --db data/demo/tenders.db --runs data/demo/runs.db
+```
+
+Type `1`, then `eval/documents/stadtportal` as the folder.
 
 Press Enter without an answer to stop. You can close the window, restart the computer and continue days later. Steps 1 and 2 work without an API key.
 
@@ -99,7 +113,11 @@ German portal zip ► portal.py ─┘
 | `read.py` | The command that shows the result |
 | `workflow.py` | The steps and pauses of one run (LangGraph) |
 | `run.py` | The command that asks you and shows the answers |
+| `advice.py` | Go, clarify first or no-go, with reasons |
+| `draft.py` | Write the bid in German, and correct refused sentences |
+| `claims.py` | Check every sentence of the bid |
 | `evaluate_documents.py` | Score the reading against the answer key |
+| `evaluate_bids.py` | Score the advice and the claim checker |
 | `synth/` | Make the invented test PDFs |
 
 ## How matching works
@@ -171,12 +189,68 @@ Read this score with care:
 - We fixed the reader after seeing its mistakes on these same documents, so 98% is a bit too kind. The first run, 95%, is the fairer number.
 - The AI does not answer exactly the same way every time. Real tender documents are messier.
 
+## How the advice works
+
+**Hard rules first, AI second, and code makes the final call.**
+
+1. **Plain code checks the knock-outs**: deadline over, turnover too low, ISO certificate missing, too few people. If one fails, the advice is no-go and the AI is not asked.
+2. **The AI compares the rest** with the company facts, for example "three similar projects in the last three years". It must name the facts it used, and code checks that they exist and counts the references again.
+3. **Code makes the advice** from the list: one failed must = no-go. One open question = clarify first. Otherwise go.
+
+Missing information is never a yes. No fact, no answer from the AI, an unreadable file or two different deadlines all lead to "clarify first".
+
+## How the bid draft works
+
+Three parts with separate instructions check each other:
+
+- The **writer** writes sentence by sentence and must name its sources: a company fact, a requirement, or the published notice.
+- The **checker** never sees who wrote a sentence or why. First, plain code checks that the sources exist and that every number, date, amount and name such as "ISO 27001" is in them. Then an AI cuts the sentence into parts and copies the proof for each part, and code checks that this proof really is in the source. At last the AI gets the opposite job: find what is wrong with the approved sentences.
+- Refused sentences go **back to the writer once**, with the reason. What fails again is taken out and listed in the report.
+
+A demand of the buyer is never proof. "Wir haben 1,5 Mio. Euro Umsatz" does not pass just because the tender asks for 1.5 million. Promises such as "we will hand in a concept" are listed on their own, because a bid is binding. Greeting, title and list of papers are written by code.
+
+### How we test it
+
+`eval/bids` holds 47 single requirements and 80 sentences with the right answers, for example "Unser Jahresumsatz liegt bei mindestens 1.500.000 Euro" with only the buyer's demand as a source. The advice is also tested on the four invented tenders.
+
+```bash
+python -m tender_agent.evaluate_bids           # with AI, needs the key, about 25 to 30 calls
+python -m tender_agent.evaluate_bids --no-ai   # only what plain code can decide
+```
+
+The goals: every knock-out is found, and no wrong sentence gets past the checker. Final run on 26 December 2026 with `gemini-3.5-flash-lite`:
+
+| Test | Plain code alone | With AI |
+| --- | --- | --- |
+| Right advice for the four tenders | not tested alone | **4 of 4** |
+| Single knock-outs found | 6 of 20 | **20 of 20** |
+| Single requirements right | not tested alone | 45 of 47 |
+| Wrong sentences that got past the checker | 37 of 49 | **0 of 49** |
+| Right sentences that were refused | 0 of 31 | 7 of 31 |
+
+The two wrong requirements were rated "unclear" instead of "to do", so nothing was wrongly called fulfilled.
+
+What the earlier runs taught us:
+
+- In the first run, the answers of the AI could not be matched to the requirements. All became "clarify first", none became a wrong go. We now match by number.
+- The checker let sentences through where only the relation was wrong: "betreiben" (operate) where the source says "entwickelt" (developed), or "since 2012" taken from the year the company was founded. Up to 3 wrong sentences passed in a run, until the second look was added. In the two runs since then it was 0 of 49.
+- The price of that is strictness: about one in five right sentences is refused too. We accept it. A missing sentence is listed in the report and you can add it. A false claim in a bid can get you excluded.
+
+Read these scores with care:
+
+- **An AI (Claude) wrote the company, the test cases, the right answers and the program**, so the test is not independent.
+- We changed the instructions after seeing mistakes on these cases. We added new cases after most changes, but 0 of 49 is still a bit too kind.
+- We changed the right answer of three cases during the work: two polite sentences without a source are now refused on purpose, and for "registered in the Handelsregister" we now accept "fulfilled", because a GmbH always is.
+- Outside the test set, things still slip through. In the last whole run, the draft answered "three references from the last three years" with all four references, but one of them is a little older. The checker did not object.
+- The AI does not answer exactly the same way every time. **Read every sentence before you sign.**
+
 ## How the workflow works
 
 ```
-match ─► pick ─► documents ─► read ─► decide ─► end
-         waits   waits         ▲       waits
-                   ▲───────────┴─ nothing to read, or "again"
+match ─► pick ─► documents ─► read ─► advise ─► decide ─► write ─► check ─► approve ─► save
+         waits   waits                          waits      ▲       ▲ │       waits
+                   ▲──────────────────"again"───┘          │       └ fix      │
+                                                           └────"change"──────┘
 ```
 
 It is built with [LangGraph](https://docs.langchain.com/oss/python/langgraph/interrupts). Each step is a function. After every step, LangGraph saves the state of the run in `data/runs.db`. That is called a checkpoint, and it is why a run can wait for days.
@@ -184,7 +258,8 @@ It is built with [LangGraph](https://docs.langchain.com/oss/python/langgraph/int
 What we took care of:
 
 - **A step that waits does nothing else.** When you answer, LangGraph starts that step again from its first line. If the AI calls were in the same step, every answer would pay for them again. A test checks this.
-- **A wrong answer is never a decision.** Only a clear `go` or `no-go` counts. Anything else is asked again.
+- **A wrong answer is never a decision.** Only a clear `go`, `no-go` or `approve` counts. "Approve, but ..." is asked again.
+- **Old proof does not count.** If you change `profile.toml` while a draft waits, `approve` checks the sentences with changed facts again first.
 - **A crash loses nothing.** If the internet or the AI fails while reading, your answers are kept and only that step runs again.
 - **The world moves on while a run waits.** Before each question the program looks at the tender in the database again. It warns you if the buyer cancelled it, corrected it or moved the deadline, or if the deadline is over. Run `python -m tender_agent.load` first to get the newest notices.
 
@@ -209,6 +284,8 @@ The tests stop and continue a run at every pause, once also in a completely new 
 - Scanned pages and Word or Excel files are not read. The output names them, so you can look yourself.
 - A finished run can't be reopened. Start a new one with `--new`.
 - The list of matches is made when a run starts. For a fresh list, start a new run.
-- The workflow lists the facts but gives no advice yet, and `go` does not write a bid yet. Both come with milestone 5.
-- The reader handles one tender folder at a time and does not know the company profile yet. That comes with milestone 5.
+- The advice is only as good as the list of requirements. If the reader missed one, the advice misses it too.
+- The claim checker compares with `profile.toml`. If something wrong stands there, the bid will say it.
+- The draft is a plain start: it answers the requirements but does not write concepts, and it does not know prices.
+- A tender with lots is handled as one. Partners (Bietergemeinschaft) and subcontractors are not considered.
 - Some buyers leave out the value or the document link. We show `?` and do not guess.

@@ -27,18 +27,19 @@ class Gemini:
         self.calls = 0  # real calls, not answers from the cache
         self._client = None
 
-    def ask(self, rules: str, question: str, shape: dict) -> dict:
-        key = hashlib.sha256(json.dumps([self.name, rules, question, shape], sort_keys=True).encode()).hexdigest()
+    def ask(self, rules: str, question: str, shape: dict, think: bool = False) -> dict:
+        """think = the model may reason before it answers. Slower, but better at comparing. The price is one call either way."""
+        key = hashlib.sha256(json.dumps([self.name, rules, question, shape] + ["think"] * think, sort_keys=True).encode()).hexdigest()
         saved = self.cache / f"{key}.json" if self.cache else None
         if saved and saved.exists():
             return json.loads(saved.read_text(encoding="utf-8"))
-        answer = self._call(rules, question, shape)
+        answer = self._call(rules, question, shape, think)
         if saved:
             saved.parent.mkdir(parents=True, exist_ok=True)
             saved.write_text(json.dumps(answer, ensure_ascii=False), encoding="utf-8")
         return answer
 
-    def _call(self, rules: str, question: str, shape: dict) -> dict:
+    def _call(self, rules: str, question: str, shape: dict, think: bool) -> dict:
         from google import genai
         from google.genai import errors, types
 
@@ -61,6 +62,7 @@ class Gemini:
                     temperature=0,
                     response_mime_type="application/json",
                     response_json_schema=shape,
+                    thinking_config=types.ThinkingConfig(thinking_level=types.ThinkingLevel.HIGH) if think else None,
                 ),
             )
         except errors.APIError as error:

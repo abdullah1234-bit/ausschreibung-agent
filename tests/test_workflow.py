@@ -1,3 +1,4 @@
+import re
 import subprocess
 import sys
 from dataclasses import replace
@@ -5,8 +6,9 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
+from synth import demo
 from tender_agent import run, store
-from tender_agent.config import DOCUMENTS_EVAL_DIR, ROOT
+from tender_agent.config import DOCUMENTS_EVAL_DIR, PROFILE_PATH, ROOT
 from tender_agent.model import ModelError
 from tender_agent.models import Tender
 
@@ -24,11 +26,36 @@ class FakeModel:
         self.calls = 0
         self.error = error
 
-    def ask(self, rules, question, shape):
+    def ask(self, rules, question, shape, think=False):
         self.calls += 1
         if self.error:
             raise self.error
-        return {"findings": []}
+        return {"findings": [], "answers": [], "hints": [], "checks": [], "sentences": []}
+
+
+class Writer(FakeModel):
+    """Writes one true and one invented sentence. The checker finds nothing wrong, so only code can stop the second one."""
+
+    def __init__(self):
+        super().__init__()
+        self.questions = []
+
+    def ask(self, rules, question, shape, think=False):
+        reply = super().ask(rules, question, shape)
+        kind = next(iter(shape["properties"]))
+        if kind == "looks":
+            return {"looks": [{"number": n, "holds": True, "difference": ""} for n in range(9)]}
+        self.questions.append((kind, question))
+        if kind == "sentences" and "REFUSED SENTENCES" not in question:
+            reply["sentences"] = [
+                {"section": "Unser Unternehmen", "text": "Wir haben 14 Entwickler.", "sources": ["entwicklung"]},
+                {"section": "Unser Unternehmen", "text": "Wir haben 99 Büros.", "sources": ["firma"]},
+            ]
+        if kind == "checks":
+            for number, proof in re.findall(r"^(\d+): .*\n.*\n  company: (.*)", question, re.M):
+                parts = [{"statement": "", "proof": proof, "covered": True}]
+                reply["checks"].append({"number": int(number), "parts": parts, "why": "", "verdict": "proven"})
+        return reply
 
 
 @pytest.fixture
@@ -61,16 +88,74 @@ def test_stop_and_continue_at_every_pause(app):
     code, out = app()
     assert code == 0 and "1. [" in out and "waits for you to pick" in out
     _, out = app("1")
+    assert f'--db "{app.db}"' in out  # the hint to continue names the same files
     assert "https://example.org/docs" in out and "waits for the documents" in out
     model = FakeModel()
     _, out = app(FOLDER, model=model)
     assert "DATES" in out and "waits for your go or no-go" in out and model.calls > 0
     model = FakeModel()
+    model = Writer()
     _, out = app("go, good fit", model=model)
-    assert "Your decision: GO - Neues Bürgerportal" in out
-    assert model.calls == 0  # the documents are not read twice
+    assert "waits for you to check the bid draft" in out
+    assert [kind for kind, _ in model.questions] == ["sentences", "checks", "sentences"]  # the documents are not read twice
+    model = FakeModel()
+    _, out = app("approve", model=model)
+    assert "Your decision: GO - Neues Bürgerportal" in out and model.calls == 0
     _, out = app(args=["--list"])
-    assert "Run 1: finished: GO (good fit) - Neues Bürgerportal" in out
+    assert "Run 1: finished: GO (good fit), bid draft saved - Neues Bürgerportal" in out
+
+
+def test_only_checked_sentences_reach_the_files(app):
+    app("1", FOLDER, "go", "approve", model=Writer())
+    folder = app.db.parent / "bids" / "run-1"
+    bid = (folder / "angebot-entwurf.md").read_text(encoding="utf-8")
+    assert "14 Entwickler" in bid and "99 Büros" not in bid and "ENTWURF" in bid
+    report = (folder / "check-report.txt").read_text(encoding="utf-8")
+    assert "TAKEN OUT" in report and "99 Büros" in report and "the number 99 is not in the sources" in report
+
+
+@pytest.mark.parametrize("answer", ["yes", "approve but change the prices", "change", "not approve", "go"])
+def test_an_unclear_answer_never_approves(app, answer):
+    _, out = app("1", FOLDER, "go", answer, model=Writer())
+    assert "Please type approve, change" in out and "waits for you to check" in out
+    assert not (app.db.parent / "bids").exists()
+
+
+def test_change_writes_and_checks_again(app):
+    model = Writer()
+    _, out = app("1", FOLDER, "go", "change shorter please", model=model)
+    assert "waits for you to check" in out
+    kinds = [kind for kind, _ in model.questions if kind != "findings"]
+    assert kinds == ["sentences", "checks", "sentences"] * 2
+    assert "shorter please" in next(q for _, q in model.questions if "THE LAST VERSION" in q)
+
+
+def test_the_demo_works_from_start_to_end(tmp_path, monkeypatch, capsys):
+    demo.main(tmp_path / "demo.db")
+    typed = iter(["1", FOLDER, "go", "approve"])
+    monkeypatch.setattr("builtins.input", lambda question: next(typed, ""))
+    assert run.main(["--db", str(tmp_path / "demo.db"), "--runs", str(tmp_path / "runs.db")], Writer()) == 0
+    assert "Nothing was sent to anyone" in capsys.readouterr().out
+
+
+def test_drop_saves_no_file(app):
+    app("1", FOLDER, "go", "drop", model=Writer())
+    assert "GO, bid draft dropped" in app(args=["--list"])[1]
+    assert not (app.db.parent / "bids").exists()
+
+
+def test_an_empty_draft_cannot_be_approved(app):
+    _, out = app("1", FOLDER, "go", "approve")
+    assert "nothing to approve" in out
+
+
+def test_facts_that_changed_during_the_pause_are_checked_again(app, tmp_path):
+    app("1", FOLDER, "go", model=Writer())
+    changed = tmp_path / "profile.toml"
+    changed.write_text(PROFILE_PATH.read_text(encoding="utf-8").replace("14 Personen sind", "9 Personen sind"), encoding="utf-8")
+    _, out = app("approve", args=["--profile", str(changed)], model=Writer())
+    assert "were checked again" in out and "the number 14 is not in the sources" in out
+    assert not (tmp_path / "bids").exists()
 
 
 def test_continues_in_a_really_new_process(app):
@@ -98,7 +183,7 @@ def test_wrong_folder_is_asked_again(app, tmp_path):
 
 
 @pytest.mark.parametrize("answer, outcome", [
-    ("GO", "GO -"), ("no-go", "NO-GO -"), ("no go: turnover too low", "NO-GO (turnover too low)"), ("nogo", "NO-GO -"),
+    ("no-go", "NO-GO -"), ("no go: turnover too low", "NO-GO (turnover too low)"), ("nogo", "NO-GO -"),
 ])
 def test_decisions(app, answer, outcome):
     app("1", FOLDER, answer)
@@ -115,7 +200,7 @@ def test_again_reads_the_documents_again(app):
     model = FakeModel()
     app("1", FOLDER, model=model)
     before = model.calls
-    app("again", FOLDER, "go", model=model)
+    app("again", FOLDER, "no-go", model=model)
     assert model.calls == 2 * before
 
 
@@ -150,6 +235,11 @@ def test_a_correction_during_the_pause_is_shown(app):
     save(app.db, replace(PORTAL, notice_id="n3", version=2, sent="2026-12-20T10:00:00+00:00", last_deadline=later))
     _, out = app()
     assert "published a correction" in out and "deadline changed" in out
+
+
+def test_the_advice_is_shown_before_the_decision(app):
+    _, out = app("1", FOLDER)
+    assert "ADVICE: CLARIFY FIRST" in out  # nothing was found in the documents, and that is never a go
 
 
 def test_a_deadline_that_passed_is_shown():
