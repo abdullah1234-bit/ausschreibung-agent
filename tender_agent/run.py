@@ -19,6 +19,7 @@ from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
 from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.types import Command
 
+from . import advice, draft
 from . import profile as profiles
 from . import read, show, store, workflow
 from .config import DB_PATH, PROFILE_PATH, RUNS_PATH
@@ -26,17 +27,23 @@ from .match import Match
 from .match import describe as describe_match
 from .model import Gemini, ModelError
 from .models import Tender
-from .requirements import Finding
+from .profile import Profile
 
 QUESTIONS = {
     "pick": "Which tender do you want to look at? Type its number, or none",
     "documents": "Where are the documents? Type the folder",
     "decide": "Your decision? Type go, no-go or again (= read the documents again). You can add a reason",
+    "approve": "Your decision? Type approve (= save it as files), change and what to change, or drop",
 }
 WAITING = {
     "pick": "waits for you to pick a tender",
     "documents": "waits for the documents",
     "decide": "waits for your go or no-go",
+    "approve": "waits for you to check the bid draft",
+}
+SLOW = {  # what to say before a step that takes a while
+    "read": "Reading the documents ...", "advise": "Comparing with the company profile ...",
+    "write": "Writing the bid draft ...", "check": "Checking every sentence ...", "fix": "Correcting refused sentences ...",
 }
 
 
@@ -63,7 +70,8 @@ def status(snapshot) -> str:
         note = f" ({state['note']})" if state.get("note") else ""
         if state["outcome"] == "none":
             return "finished: no tender picked"
-        return f"finished: {state['outcome'].upper()}{note} - {title}"
+        files = {True: ", bid draft saved", False: ", bid draft dropped"}.get(state.get("approved"), "")
+        return f"finished: {state['outcome'].upper()}{note}{files} - {title}"
     if snapshot.interrupts:
         return f"{WAITING[snapshot.interrupts[0].value['ask']]} - {title}"
     return f"stopped in the middle of the step '{snapshot.next[0]}' - {title}"
@@ -86,7 +94,7 @@ def news(picked: dict, tender: Tender | None, now: datetime) -> list[str]:
     return found
 
 
-def explain(ask: str, state: dict, db: sqlite3.Connection, now: datetime) -> str:
+def explain(ask: str, state: dict, db: sqlite3.Connection, now: datetime, profile: Profile) -> str:
     """Everything you need to see before you answer."""
     if ask == "pick":
         blocks = []
@@ -108,8 +116,17 @@ def explain(ask: str, state: dict, db: sqlite3.Connection, now: datetime) -> str
             "Open the Documents link above, download the files and put them in one folder.\n"
             "That can take a while. You can stop now and continue when you have them."
         )
+        return "\n\n".join(blocks)
+    findings = workflow.load_findings(state)
+    given = advice.load(state["advice"]) if state.get("advice") else None  # runs from before this step existed have none
+    if ask == "decide":
+        blocks.append(read.report(findings, state["not_read"]))
+        if given:
+            blocks.append(advice.report(given, findings, profile.company.facts))
     else:
-        blocks.append(read.report([Finding(**f) for f in state["findings"]], state["not_read"]))
+        sentences = workflow.load_sentences(state)
+        blocks.append(draft.bid_text(state["tender"]["title"], tender and tender.buyer, profile.name, sentences, findings))
+        blocks.append(draft.check_report(sentences, findings, given))
     return "\n\n".join(blocks)
 
 
@@ -119,22 +136,23 @@ def ending(state: dict) -> str:
             return "No open tender fits the profile. Load newer ones: python -m tender_agent.load"
         return "Finished. You picked no tender."
     text = f"Finished. Your decision: {state['outcome'].upper()} - {state['tender']['title']}"
-    if state["outcome"] == "go":
-        text += "\nThe bid draft comes with milestone 5. Nothing was sent to anyone."
+    if state.get("files"):
+        text += "\nThe draft and the check report are saved here:\n" + "\n".join(f"- {name}" for name in state["files"])
+        text += "\nAdd prices, signature and attachments yourself. Nothing was sent to anyone."
+    elif state["outcome"] == "go":
+        text += "\nNo bid draft was saved."
     return text
 
 
 def advance(graph, step, here: dict) -> None:
     """Run the next steps until the run ends or waits for the person."""
-    if step is None and graph.get_state(here).next == ("read",):
-        print("Reading the documents ...", file=sys.stderr)
     # "sync" = save before the next step starts, so a crash loses nothing.
-    for update in graph.stream(step, here, stream_mode="updates", durability="sync"):
-        if "folder" in (update.get("documents") or {}):
-            print("Reading the documents ...", file=sys.stderr)
+    for event in graph.stream(step, here, stream_mode="tasks", durability="sync"):
+        if "input" in event and event["name"] in SLOW:  # a step starts (the end of a step has no input)
+            print(SLOW[event["name"]], file=sys.stderr)
 
 
-def work(graph, number: int, limit: int, db_path: Path) -> int:
+def work(graph, number: int, limit: int, db_path: Path, profile: Profile) -> int:
     """Run until the end, or until the person stops answering."""
     here = config(number)
     snapshot = graph.get_state(here)
@@ -148,9 +166,9 @@ def work(graph, number: int, limit: int, db_path: Path) -> int:
         question = snapshot.interrupts[0].value
         if first or not question["problem"]:
             with closing(store.connect(db_path)) as db:
-                print(explain(question["ask"], snapshot.values, db, datetime.now(timezone.utc)), end="\n\n")
-        if question["problem"]:
-            print(question["problem"])
+                print(explain(question["ask"], snapshot.values, db, datetime.now(timezone.utc), profile), end="\n\n")
+        if message := question["problem"] or question.get("changed"):
+            print(message)
         first = False
         try:
             answer = input(f"{QUESTIONS[question['ask']]} (Enter = stop for now): ").strip()
@@ -185,7 +203,8 @@ def main(argv: list[str] | None = None, model=None) -> int:
 
     saver = open_saver(args.runs)
     with closing(saver.conn):
-        graph = workflow.build(profiles.load(args.profile), model or Gemini(), args.db, saver)
+        profile = profiles.load(args.profile)
+        graph = workflow.build(profile, model or Gemini(), args.db, saver, bids=args.runs.parent / "bids")
         known = numbers(saver)
         if args.list:
             for number in known:
@@ -203,7 +222,7 @@ def main(argv: list[str] | None = None, model=None) -> int:
             number = max(known, default=0) + 1
         print(f"Run {number}\n")
         try:
-            return work(graph, number, args.limit, args.db)
+            return work(graph, number, args.limit, args.db, profile)
         except ModelError as error:
             print(f"{error}\n\nYour answers are saved. Try this step again: "
                   f"python -m tender_agent.run --number {number}", file=sys.stderr)

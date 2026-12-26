@@ -28,3 +28,5 @@ jobs:
         run: python -m tender_agent.match --db /tmp/sample.db
       - name: Word search on the invented tender documents (no AI)
         run: python -m tender_agent.evaluate_documents --baseline
+      - name: Advice and claim checker with plain code only (no AI)
+        run: python -m tender_agent.evaluate_bids --no-ai

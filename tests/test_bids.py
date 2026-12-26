@@ -1,0 +1,140 @@
+from dataclasses import replace
+from datetime import datetime, timezone
+
+import pytest
+
+from tender_agent import advice, claims, draft, evaluate_bids, profile
+from tender_agent.config import PROFILE_PATH
+from tender_agent.draft import Sentence
+from tender_agent.requirements import Finding
+
+PROFILE = profile.load(PROFILE_PATH)
+FACTS = PROFILE.company.facts
+NOW = datetime(2026, 12, 28, tzinfo=timezone.utc)
+BID = Finding("deadline", "bid_deadline", "Bid", "a.pdf", 1, "bis 29.01.2027", date="2027-01-29")
+ISO = Finding("requirement", "certificate", "ISO", "a.pdf", 1, "Ein Zertifikat nach ISO/IEC 27001 ist Pflicht.")
+STAFF = Finding("requirement", "staff", "Staff", "a.pdf", 1, "mind. 15 Beschäftigte im Jahresdurchschnitt")
+
+
+class Fake:
+    def __init__(self, **reply):
+        self.reply, self.calls = {"answers": [], "hints": [], "checks": [], "sentences": []} | reply, 0
+
+    def ask(self, rules, question, shape):
+        self.calls += 1
+        return self.reply
+
+
+def answer(status, facts=("personal",), number=1):
+    return {"requirement": f"R{number}", "status": status, "facts": list(facts), "why": "because"}
+
+
+def advise(*findings, model=None, not_read=(), now=NOW, notice=None):
+    return advice.advise(list(findings), list(not_read), PROFILE, model or Fake(), now, notice)
+
+
+def test_a_knock_out_needs_no_ai():
+    model = Fake()
+    result = advise(BID, ISO, STAFF, model=model)
+    assert result.verdict == "no-go" and model.calls == 0 and result.not_checked == [2]
+
+
+def test_all_proven_is_a_go_and_optional_points_do_not_matter():
+    model = Fake(answers=[answer("met")])
+    assert advise(BID, STAFF, replace(ISO, must=False), model=model).verdict == "go"
+
+
+@pytest.mark.parametrize("answers", [
+    [], [answer("met", [])], [answer("met", ["invented"])], [answer("not_met", [])], [answer("todo")], [answer("unclear")],
+    [answer("met"), answer("not_met")], [answer("met", number=7)],
+])
+def test_an_answer_without_proof_is_never_a_yes(answers):
+    assert advise(BID, STAFF, model=Fake(answers=answers)).verdict == "clarify"
+
+
+@pytest.mark.parametrize("more", [
+    {"not_read": ["scan.pdf"]},
+    {"notice": "2027-02-01T11:00:00+00:00"},  # not the date in the documents
+])
+def test_open_questions_are_never_a_go(more):
+    assert advise(BID, STAFF, model=Fake(answers=[answer("met")]), **more).verdict == "clarify"
+
+
+def test_unproven_findings_and_missing_requirements_are_never_a_go():
+    assert advise(BID).verdict == "clarify"
+    assert advise(STAFF, model=Fake(answers=[answer("met", number=0)])).verdict == "clarify"  # no deadline
+    assert advise(BID, replace(STAFF, problem="no quote")).verdict == "clarify"
+
+
+@pytest.mark.parametrize("now, notice, status", [
+    (datetime(2027, 1, 29, 22, 0, tzinfo=timezone.utc), None, "met"),  # 23:00 in Berlin, still the last day
+    (datetime(2027, 1, 29, 23, 30, tzinfo=timezone.utc), None, "not_met"),
+    (datetime(2027, 1, 30, 12, tzinfo=timezone.utc), "2027-02-10T11:00:00+00:00", "unclear"),  # a correction gave more time
+])
+def test_deadline(now, notice, status):
+    assert advise(BID, now=now, notice=notice).points[0].status == status
+
+
+def test_hints_with_invented_sources_are_dropped():
+    hints = [{"side": "for", "text": "a", "sources": ["personal"]}, {"side": "for", "text": "b", "sources": ["x"]},
+             {"side": "against", "text": "c", "sources": []}]
+    assert [h["text"] for h in advise(BID, STAFF, model=Fake(answers=[answer("met")], hints=hints)).hints] == ["a"]
+
+
+def check(text, sources, verdict="proven", known=FACTS | evaluate_bids.DEMANDS):
+    model = Fake(checks=[{"number": 0, "why": "", "verdict": verdict}])
+    return claims.check([Sentence("", text, sources)], known, PROFILE.name, model)[0]
+
+
+def test_code_overrules_an_ai_that_says_yes_to_everything():
+    assert check("Wir haben 14 Entwickler.", ["entwicklung"]).passed
+    assert not check("Wir haben 15 Entwickler.", ["entwicklung"]).passed
+    assert not check("Unser Umsatz liegt bei mindestens 1.500.000 Euro.", ["R0"]).passed  # only the buyer's demand
+    assert not check("Das Portal ist beliebt.", []).passed
+    assert not check("Wir melden uns.", [], "promise").passed
+
+
+@pytest.mark.parametrize("text, source, fine", [
+    ("Der Umsatz beträgt 2,6 Mio. Euro.", "umsatz", True),
+    ("Der Umsatz beträgt 2,7 Mio. Euro.", "umsatz", False),
+    ("Wir haben vierzehn Entwickler und drei Hunde.", "entwicklung", False),
+    ("In Betrieb seit Mai 2025.", "ref_musterfurt", True),
+    ("In Betrieb seit Mai 2024.", "ref_musterfurt", False),
+    ("In Betrieb seit 31.02.2025.", "ref_musterfurt", False),
+    ("Rund 60000 Nutzende.", "ref_musterfurt", True),
+    ("Wir nutzen AWS.", "hosting", False),
+])
+def test_numbers_dates_and_names_must_be_in_the_source(text, source, fine):
+    assert (claims.doubt(Sentence("", text, [source]), FACTS, PROFILE.name) is None) == fine
+
+
+def test_a_checker_that_forgets_a_sentence_lets_nothing_through():
+    assert not claims.check([Sentence("", "Wir sitzen in Köln.", ["firma"])], FACTS, PROFILE.name, Fake())[0].passed
+
+
+def test_a_corrected_sentence_is_new_and_must_be_checked_again():
+    old = [Sentence("Eignung", "a", ["firma"], "proven"), Sentence("Eignung", "b", ["firma"], "refused", "wrong")]
+    new = draft.fix(old, FACTS, Fake(sentences=[{"number": 0, "text": "x", "sources": []}, {"number": 1, "text": "c", "sources": ["firma"]}]))
+    assert new[0] == old[0] and (new[1].text, new[1].status) == ("c", "new")
+
+
+def test_findings_without_proof_are_no_source():
+    assert "R0" not in draft.sources(FACTS, [replace(STAFF, problem="x")], "")
+
+
+def test_a_fact_cannot_have_the_name_of_a_requirement(tmp_path):
+    path = tmp_path / "p.toml"
+    path.write_text(PROFILE_PATH.read_text(encoding="utf-8").replace("firma =", "R1 ="), encoding="utf-8")
+    with pytest.raises(ValueError, match="rename"):
+        profile.load(path)
+
+
+def test_the_test_set_uses_only_sources_that_exist_except_the_invented_one():
+    known = FACTS | evaluate_bids.DEMANDS
+    unknown = {s for row in evaluate_bids.cases("claims") for s in row["sources"] if s not in known}
+    assert unknown == {"standort_berlin"}
+
+
+def test_plain_code_refuses_no_right_sentence(capsys):
+    assert evaluate_bids.main(["--no-ai"]) == 0
+    assert "Right sentences that plain code refuses: 0 of" in capsys.readouterr().out

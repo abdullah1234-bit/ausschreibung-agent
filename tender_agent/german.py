@@ -19,6 +19,20 @@ _AMOUNT = re.compile(
     r"(\d{1,3}(?:[. ]\d{3})+|\d+)(?:,(\d+|-+))?\s*(Millionen|Million|Mio\.?|Tausend|Tsd\.?|T)?\s*(?:€|EUR\b|Euro\b|TEUR\b)", re.I
 )
 
+NUMBER_WORDS = {
+    word: number
+    for number, word in enumerate(
+        "zwei drei vier fünf sechs sieben acht neun zehn elf zwölf dreizehn vierzehn fünfzehn "
+        "sechzehn siebzehn achtzehn neunzehn zwanzig".split(), 2
+    )
+} | {"dreißig": 30, "vierzig": 40, "fünfzig": 50, "hundert": 100}
+
+
+def count(text: str) -> int | None:
+    """'acht' -> 8, '1.200' -> 1200"""
+    text = text.casefold().replace(".", "")
+    return int(text) if text.isdecimal() else NUMBER_WORDS.get(text)
+
 
 def moments(text: str) -> list[str]:
     """Every date in a text: '15. Januar 2027, 12:00 Uhr' -> ['2027-01-15T12:00:00+01:00'].
@@ -59,3 +73,14 @@ def _euros(match: re.Match) -> float:
     elif unit or "teur" in match[0].lower():
         number *= 1_000
     return round(number, 2)
+
+
+def without_amounts_and_dates(text: str) -> str:
+    """Only the other numbers are left. Impossible dates such as 31.02.2027 stay in."""
+    return _DATE.sub(lambda m: " " if _moment(m, "") else m[0], _AMOUNT.sub(" ", text))
+
+
+def months(text: str) -> set[int]:
+    """Every month a text names: 'im Mai 2025' -> {5}"""
+    words = {_MONTHS[word] for word in re.findall(r"[a-zä]+", text.casefold()) if len(word) > 2 and word in _MONTHS}
+    return words | {int(moment[5:7]) for moment in moments(text)}

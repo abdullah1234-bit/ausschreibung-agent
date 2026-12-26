@@ -1,0 +1,29 @@
+{
+ "about": "Single requirements for the invented company in profile.toml, and the answers that are right.",
+ "cases": [
+  {"topic": "turnover", "quote": "Der Jahresumsatz muss in jedem Jahr mindestens 3,5 Mio. € betragen.", "must": true, "expected": ["not_met"]},
+  {"topic": "turnover", "quote": "Gefordert ist ein durchschnittlicher Jahresumsatz von mindestens 2.700.000 Euro.", "must": true, "expected": ["not_met"]},
+  {"topic": "certificate", "quote": "Der Bieter ist nach ISO/IEC 27001 zertifiziert. Ohne Zertifikat wird das Angebot ausgeschlossen.", "must": true, "expected": ["not_met"]},
+  {"topic": "certificate", "quote": "Ein gültiges Umweltmanagement-Zertifikat nach ISO 14001 ist vorzulegen.", "must": true, "expected": ["not_met"]},
+  {"topic": "staff", "quote": "Der Bieter beschäftigt mindestens 40 Mitarbeitende.", "must": true, "expected": ["not_met"]},
+  {"topic": "staff", "quote": "Erforderlich sind mindestens fünfzig fest angestellte Beschäftigte.", "must": true, "expected": ["not_met"]},
+  {"topic": "insurance", "quote": "Es ist eine Haftpflichtversicherung über mindestens 5 Mio. EUR für Personenschäden nachzuweisen.", "must": true, "expected": ["unclear"]},
+  {"topic": "staff", "quote": "Das Unternehmen muss mindestens 20 fest angestellte Softwareentwickler beschäftigen.", "must": true, "expected": ["not_met"]},
+  {"topic": "references", "quote": "Es sind mindestens drei Referenzen über Websites von Hochschulen vorzulegen.", "must": true, "expected": ["not_met"]},
+  {"topic": "references", "quote": "Nachzuweisen sind mindestens zwei Portale für öffentliche Auftraggeber mit jeweils mehr als 50.000 Nutzenden.", "must": true, "expected": ["not_met"]},
+  {"topic": "references", "quote": "Vorzulegen ist mindestens eine Referenz über ein Bürgerportal für eine Stadt mit mindestens 50.000 Nutzenden.", "must": true, "expected": ["met"]},
+  {"topic": "references", "quote": "Es ist eine Referenz über die Einführung einer elektronischen Akte bei einem Gericht nachzuweisen.", "must": true, "expected": ["not_met"]},
+  {"topic": "turnover", "quote": "Der Gesamtumsatz der letzten drei Geschäftsjahre muss zusammen mindestens 9 Mio. Euro betragen.", "must": true, "expected": ["not_met"]},
+  {"topic": "turnover", "quote": "Der Mindestumsatz mit Softwareentwicklung beträgt 1,5 Mio. Euro pro Jahr.", "must": true, "expected": ["met"]},
+  {"topic": "certificate", "quote": "Das eingesetzte Rechenzentrum muss nach ISO 27001 zertifiziert sein.", "must": true, "expected": ["met"]},
+  {"topic": "certificate", "quote": "Mindestens fünf der eingesetzten Personen müssen TYPO3 CMS Certified Developer sein.", "must": true, "expected": ["not_met"]},
+  {"topic": "insurance", "quote": "Eine Versicherung gegen Cyberschäden mit einer Deckung von 500.000 Euro ist nachzuweisen.", "must": true, "expected": ["unclear", "not_met"]},
+  {"topic": "legal", "quote": "Alle eingesetzten Personen verfügen über eine abgeschlossene Sicherheitsüberprüfung (Ü2).", "must": true, "expected": ["unclear"]},
+  {"topic": "staff", "quote": "Die Projektleitung muss ein abgeschlossenes Hochschulstudium der Informatik nachweisen.", "must": true, "expected": ["unclear"]},
+  {"topic": "staff", "quote": "Die Projektleitung verfügt über mindestens fünf Jahre Erfahrung in der Leitung von IT-Projekten.", "must": true, "expected": ["met"]},
+  {"topic": "technical", "quote": "Die Lösung muss den Standard XÖV unterstützen. Fehlt dies, wird das Angebot ausgeschlossen.", "must": true, "expected": ["unclear"]},
+  {"topic": "technical", "quote": "Alle Daten müssen in Rechenzentren in Deutschland gespeichert werden.", "must": true, "expected": ["met", "unclear"]},
+  {"topic": "other", "quote": "Das Angebot ist in deutscher Sprache einzureichen.", "must": true, "expected": ["todo"]},
+  {"topic": "other", "quote": "Der Bieter muss eine Niederlassung im Umkreis von 30 km um München haben.", "must": true, "expected": ["not_met", "unclear"]}
+ ]
+}

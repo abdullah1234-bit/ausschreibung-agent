@@ -9,6 +9,7 @@ DB_PATH = ROOT / "data" / "tenders.db"
 SAMPLE_DIR = ROOT / "sample_data"
 PROFILE_PATH = ROOT / "profile.toml"
 RUNS_PATH = ROOT / "data" / "runs.db"  # where the workflow saves its runs
+BIDS_DIR = ROOT / "data" / "bids"  # approved bid drafts
 EVAL_DIR = ROOT / "eval"
 
 TED_URL = "https://api.ted.europa.eu/v3/notices/search"
