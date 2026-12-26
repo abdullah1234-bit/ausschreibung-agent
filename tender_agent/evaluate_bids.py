@@ -57,7 +57,7 @@ class NoAI:
     calls = 0
 
     def ask(self, rules: str, question: str, shape: dict, think: bool = False) -> dict:
-        return {"answers": [], "hints": [], "checks": [], "sentences": []}
+        return {"answers": [], "hints": [], "checks": [], "looks": [], "sentences": []}
 
 
 def cases(name: str) -> list[dict]:

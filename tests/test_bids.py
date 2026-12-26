@@ -22,6 +22,8 @@ class Fake:
 
     def ask(self, rules, question, shape, think=False):
         self.calls += 1
+        if "looks" in shape["properties"] and "looks" not in self.reply:
+            return {"looks": [{"number": n, "holds": True, "difference": ""} for n in range(50)]}
         return self.reply
 
 
@@ -154,6 +156,24 @@ def test_words_that_are_not_in_the_source_are_pointed_out():
 
 def test_a_checker_that_forgets_a_sentence_lets_nothing_through():
     assert not claims.check([Sentence("", "Wir sitzen in Köln.", ["firma"])], FACTS, PROFILE.name, Fake())[0].passed
+
+
+@pytest.mark.parametrize("looks", [[], [{"number": 0, "holds": False, "difference": "wrong"}]])
+def test_the_second_look_can_stop_what_the_first_one_approved(looks):
+    checks = [{"number": 0, "why": "", "verdict": "proven", "parts": [part("ihren Sitz in Köln")]}]
+    model = Fake(checks=checks, looks=looks)
+    assert not claims.check([Sentence("", "Wir sitzen in Köln.", ["firma"])], FACTS, PROFILE.name, model)[0].passed
+
+
+def test_formal_rules_are_a_todo_whatever_topic_the_reader_chose():
+    language = replace(STAFF, topic="legal", quote="Das Angebot muss in deutscher Sprache abgefasst sein.")
+    clearance = replace(STAFF, topic="legal", quote="Alle Personen sind sicherheitsüberprüft.")
+    model = Fake(answers=[answer("todo", [])])
+    assert [advise(BID, f, model=model).points[-1].status for f in (language, clearance)] == ["todo", "unclear"]
+
+
+def test_source_names_do_not_belong_in_the_text():
+    assert "R12" in claims.doubt(Sentence("", "Wir erfüllen R12.", ["firma"]), FACTS, PROFILE.name)
 
 
 def test_a_corrected_sentence_is_new_and_must_be_checked_again():

@@ -40,10 +40,13 @@
   {"topic": "references", "quote": "Es sind zwei Referenzen für Landkreise vorzulegen.", "must": true, "expected": ["not_met"]},
   {"topic": "staff", "quote": "Mindestens zwei fest angestellte Personen müssen als TYPO3 CMS Certified Developer zertifiziert sein.", "must": true, "expected": ["met"]},
   {"topic": "technical", "quote": "Der Auftragnehmer muss eine telefonische Hotline an sieben Tagen in der Woche anbieten.", "must": true, "expected": ["unclear"]},
-  {"topic": "references", "quote": "Der Bieter weist mindestens zwei Projekte mit TYPO3 nach.", "must": true, "expected": ["not_met"], "new": true},
-  {"topic": "references", "quote": "Mindestens zwei der Referenzen müssen Portale sein, die der Bieter auch selbst betreibt.", "must": true, "expected": ["met"], "new": true},
-  {"topic": "staff", "quote": "Mindestens die Hälfte der Beschäftigten muss in der Softwareentwicklung arbeiten.", "must": true, "expected": ["met"], "new": true},
-  {"topic": "other", "quote": "Der Sitz des Unternehmens muss in Bayern liegen.", "must": true, "expected": ["not_met"], "new": true},
-  {"topic": "staff", "quote": "Es ist ein Datenschutzbeauftragter mit Zertifikat zu benennen.", "must": true, "expected": ["unclear", "not_met"], "new": true}
+  {"topic": "references", "quote": "Der Bieter weist mindestens zwei Projekte mit TYPO3 nach.", "must": true, "expected": ["not_met"]},
+  {"topic": "references", "quote": "Mindestens zwei der Referenzen müssen Portale sein, die der Bieter auch selbst betreibt.", "must": true, "expected": ["met"]},
+  {"topic": "staff", "quote": "Mindestens die Hälfte der Beschäftigten muss in der Softwareentwicklung arbeiten.", "must": true, "expected": ["met"]},
+  {"topic": "other", "quote": "Der Sitz des Unternehmens muss in Bayern liegen.", "must": true, "expected": ["not_met"]},
+  {"topic": "staff", "quote": "Es ist ein Datenschutzbeauftragter mit Zertifikat zu benennen.", "must": true, "expected": ["unclear", "not_met"]},
+  {"topic": "legal", "quote": "Fragen sind ausschließlich über die Vergabeplattform in deutscher Sprache zu stellen.", "must": true, "expected": ["todo"], "new": true},
+  {"topic": "legal", "quote": "Der Bieter muss im Berufs- oder Handelsregister eingetragen sein.", "must": true, "expected": ["unclear"], "new": true},
+  {"topic": "references", "quote": "Mindestens eine Referenz muss für einen privaten Auftraggeber erbracht worden sein.", "must": true, "expected": ["met"], "new": true}
  ]
 }

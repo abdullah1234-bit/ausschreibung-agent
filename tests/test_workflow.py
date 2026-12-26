@@ -43,6 +43,8 @@ class Writer(FakeModel):
     def ask(self, rules, question, shape, think=False):
         reply = super().ask(rules, question, shape)
         kind = next(iter(shape["properties"]))
+        if kind == "looks":
+            return {"looks": [{"number": n, "holds": True, "difference": ""} for n in range(9)]}
         self.questions.append((kind, question))
         if kind == "sentences" and "REFUSED SENTENCES" not in question:
             reply["sentences"] = [
@@ -86,6 +88,7 @@ def test_stop_and_continue_at_every_pause(app):
     code, out = app()
     assert code == 0 and "1. [" in out and "waits for you to pick" in out
     _, out = app("1")
+    assert f'--db "{app.db}"' in out  # the hint to continue names the same files
     assert "https://example.org/docs" in out and "waits for the documents" in out
     model = FakeModel()
     _, out = app(FOLDER, model=model)

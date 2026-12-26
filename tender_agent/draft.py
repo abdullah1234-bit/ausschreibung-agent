@@ -27,6 +27,7 @@ Rules for the content:
 - A sentence with "wir" or "unser" needs a company fact, or it says what we will do for the buyer.
   To show that we understood the task, write about the buyer: "Sie suchen ...", "Gefordert ist ...".
 - Copy numbers, dates, names and certificates exactly from the source. Do not add up, round or guess.
+- The names of sources (R12, T, umsatz) belong only in "sources", never in the text.
 - One claim per sentence. No advertising, no praise, no promises beyond the sources. If you have no source for something, leave it out.
 - No greeting, no opening sentence, no closing, no prices, no signature, no placeholders, no list of attachments. These are added later.
 - Answer the demands (R sources) that a company fact covers, demand and answer in one sentence: "Sie fordern ... Wir haben ..." with both sources.
@@ -188,7 +189,8 @@ def check_report(sentences: list[Sentence], findings: list[Finding], advice: Adv
         still = [p for p in advice.points if p.must and p.status in ("not_met", "unclear")]
         lines = [f"- {p.text}: {p.why}" for p in still] + [f"- {findings[i].summary}: not compared yet" for i in advice.not_checked]
         used = {name for s in sentences if s.passed for name in s.sources}
-        silent = [f"- {findings[int(name[1:])].quote}" for name in answered(advice) if name not in used]
+        silent = [f"- {findings[int(name[1:])].quote}" for name, facts in answered(advice).items()
+                  if name not in used and not used & set(facts)]
         if silent:
             blocks.append("\n".join([f"FULFILLED, but the draft does not mention it ({len(silent)})", *silent]))
         if lines:

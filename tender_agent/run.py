@@ -152,7 +152,14 @@ def advance(graph, step, here: dict) -> None:
             print(SLOW[event["name"]], file=sys.stderr)
 
 
-def work(graph, number: int, limit: int, db_path: Path, profile: Profile) -> int:
+def command(args: argparse.Namespace, number: int) -> str:
+    """What to type to continue, with the same files as now."""
+    usual = {"profile": PROFILE_PATH, "db": DB_PATH, "runs": RUNS_PATH}
+    files = "".join(f' --{name} "{getattr(args, name)}"' for name, path in usual.items() if getattr(args, name) != path)
+    return f"python -m tender_agent.run --number {number}{files}"
+
+
+def work(graph, number: int, limit: int, db_path: Path, profile: Profile, again: str) -> int:
     """Run until the end, or until the person stops answering."""
     here = config(number)
     snapshot = graph.get_state(here)
@@ -176,7 +183,7 @@ def work(graph, number: int, limit: int, db_path: Path, profile: Profile) -> int
             answer = ""
         if not answer:
             print(f"\nSaved. Run {number} {WAITING[question['ask']]}.")
-            print(f"Continue any time: python -m tender_agent.run --number {number}")
+            print(f"Continue any time: {again}")
             return 0
         print()
         advance(graph, Command(resume=answer), here)
@@ -222,13 +229,12 @@ def main(argv: list[str] | None = None, model=None) -> int:
             number = max(known, default=0) + 1
         print(f"Run {number}\n")
         try:
-            return work(graph, number, args.limit, args.db, profile)
+            return work(graph, number, args.limit, args.db, profile, command(args, number))
         except ModelError as error:
-            print(f"{error}\n\nYour answers are saved. Try this step again: "
-                  f"python -m tender_agent.run --number {number}", file=sys.stderr)
+            print(f"{error}\n\nYour answers are saved. Try this step again: {command(args, number)}", file=sys.stderr)
             return 1
         except KeyboardInterrupt:
-            print(f"\nStopped. Continue any time: python -m tender_agent.run --number {number}")
+            print(f"\nStopped. Continue any time: {command(args, number)}")
             return 0
 
 
