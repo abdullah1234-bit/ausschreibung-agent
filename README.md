@@ -13,7 +13,7 @@ This is a learning and portfolio project, not legal advice. Always check the ori
 | 1 | Tender data from two official portals, cleaned and stored | done |
 | 2 | Matching tenders to a company profile | done (labels by AI, see below) |
 | 3 | Reading German tender documents, with page and quote | done (test made by AI, see below) |
-| 4 | Workflow that pauses for human decisions | |
+| 4 | Workflow that pauses for human decisions | done |
 | 5 | Go or no-go advice and a bid draft | |
 | 6 | MCP server and tracing | |
 | 7 | Evals, Docker, demo | |
@@ -48,6 +48,22 @@ python -m tender_agent.read eval/documents/stadtportal
 
 For a real tender, open the "Documents" link that `show` prints, download the files by hand and put them in a folder such as `data/documents/my-tender`. Git ignores `data` too. Then run the same command with that folder. The text of the PDFs is sent to Google, so use only public documents.
 
+### Work on a tender, step by step
+
+This command puts the parts together. It stops and waits whenever a decision is yours.
+
+```bash
+python -m tender_agent.run          # start, or continue where you stopped
+python -m tender_agent.run --list   # all your runs and what they wait for
+python -m tender_agent.run --new    # work on another tender
+```
+
+1. It shows the best matches. **You pick one** by its number.
+2. It shows the link to the documents. You download them and type the folder.
+3. It reads them and lists dates, requirements and papers. **You decide:** `go`, `no-go` or `again` (read the documents again). You can add a reason, for example `no-go turnover too low`.
+
+Press Enter without an answer to stop. You can close the window, restart the computer and continue days later. Steps 1 and 2 work without an API key.
+
 ## Where the data comes from
 
 | Source | What it has | How we get it |
@@ -81,6 +97,8 @@ German portal zip ► portal.py ─┘
 | `requirements.py` | Find requirements, dates and papers, and check every quote |
 | `german.py` | Read German dates and amounts |
 | `read.py` | The command that shows the result |
+| `workflow.py` | The steps and pauses of one run (LangGraph) |
+| `run.py` | The command that asks you and shows the answers |
 | `evaluate_documents.py` | Score the reading against the answer key |
 | `synth/` | Make the invented test PDFs |
 
@@ -153,6 +171,25 @@ Read this score with care:
 - We fixed the reader after seeing its mistakes on these same documents, so 98% is a bit too kind. The first run, 95%, is the fairer number.
 - The AI does not answer exactly the same way every time. Real tender documents are messier.
 
+## How the workflow works
+
+```
+match ─► pick ─► documents ─► read ─► decide ─► end
+         waits   waits         ▲       waits
+                   ▲───────────┴─ nothing to read, or "again"
+```
+
+It is built with [LangGraph](https://docs.langchain.com/oss/python/langgraph/interrupts). Each step is a function. After every step, LangGraph saves the state of the run in `data/runs.db`. That is called a checkpoint, and it is why a run can wait for days.
+
+What we took care of:
+
+- **A step that waits does nothing else.** When you answer, LangGraph starts that step again from its first line. If the AI calls were in the same step, every answer would pay for them again. A test checks this.
+- **A wrong answer is never a decision.** Only a clear `go` or `no-go` counts. Anything else is asked again.
+- **A crash loses nothing.** If the internet or the AI fails while reading, your answers are kept and only that step runs again.
+- **The world moves on while a run waits.** Before each question the program looks at the tender in the database again. It warns you if the buyer cancelled it, corrected it or moved the deadline, or if the deadline is over. Run `python -m tender_agent.load` first to get the newest notices.
+
+The tests stop and continue a run at every pause, once also in a completely new process.
+
 ## What was tricky in the data
 
 - **TED's `deadline` field is not the bid deadline.** It is the last day for bidder questions. Using it hid about two thirds of the open notices (104 found instead of 311 with CPV 72). We use the bid deadline fields.
@@ -170,5 +207,8 @@ Read this score with care:
 - A tender with several lots gets one score for all of them.
 - A tender published only on the German portal is found only if you load the day it was published. The default is the last 14 days.
 - Scanned pages and Word or Excel files are not read. The output names them, so you can look yourself.
+- A finished run can't be reopened. Start a new one with `--new`.
+- The list of matches is made when a run starts. For a fresh list, start a new run.
+- The workflow lists the facts but gives no advice yet, and `go` does not write a bid yet. Both come with milestone 5.
 - The reader handles one tender folder at a time and does not know the company profile yet. That comes with milestone 5.
 - Some buyers leave out the value or the document link. We show `?` and do not guess.
