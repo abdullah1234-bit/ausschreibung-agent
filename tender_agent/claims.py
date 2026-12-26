@@ -56,6 +56,12 @@ def doubt(sentence: Sentence, known: dict[str, str], company: str) -> str | None
     return None
 
 
+def new_words(sentence: Sentence) -> list[str]:
+    """Longer words whose beginning is nowhere in the sources. A hint for the AI, not a verdict."""
+    proof = plain(" ".join(sentence.evidence.values()))
+    return [word for word in dict.fromkeys(re.findall(r"[A-Za-zÄÖÜäöüß]{5,}", sentence.text)) if word.casefold()[:5] not in proof]
+
+
 def about_us(sentence: Sentence, company: str) -> bool:
     return bool(_US.search(sentence.text)) or plain(company) in plain(sentence.text)
 
@@ -75,10 +81,15 @@ Give one verdict:
 - not_proven: everything else.
 A sentence that only repeats what the buyer demands ("Sie fordern ...") is proven by the demand. It says nothing about the company.
 
+"words that are not in the sources" is a hint made by a program. Many of these words are harmless, such as other forms of the same word.
+But look at each one: does it add something the sources do not say, such as "betreiben" where the source only says "entwickelt"?
+Read the grammar too: who does what to whom, and since when. The right words in the wrong relation are not proven.
+
 Be strict. Typical cases of not_proven:
 - more than the source says: "alle" instead of some, "immer", "langjährig", "umfassend", a larger or newer number, a different client or year
 - two facts mixed up, such as the number of users of one project given to another
 - a certificate, skill or experience of somebody else, such as a service provider or one employee, given to the whole company
+- a date of one thing used for another, such as the year the company was founded for the start of an activity
 - praise such as "führend", "erfahren", "zuverlässig", "höchste Qualität"
 - "we fulfil the requirement" when the company facts do not cover every part of the demand
 Work in this order:
@@ -139,11 +150,12 @@ def check(sentences: list[Sentence], known: dict[str, str], company: str, model)
     for start in range(0, len(waiting), PER_CALL):
         part = waiting[start : start + PER_CALL]
         question = "\n\n".join(
-            "\n".join([f"{i}: {result[i].text}", *(f"  {_kind(n)}: {text}" for n, text in result[i].evidence.items())])
+            "\n".join([f"{i}: {result[i].text}",
+                       f"  words that are not in the sources: {', '.join(new_words(result[i])) or 'none'}", *(f"  {_kind(n)}: {text}" for n, text in result[i].evidence.items())])
             for i in part
         )
         answers: dict[int, list[dict]] = {}
-        for answer in model.ask(RULES, question, SHAPE)["checks"]:
+        for answer in model.ask(RULES, question, SHAPE, think=True)["checks"]:
             answers.setdefault(answer["number"], []).append(answer)
         for i in part:
             given = answers.get(i, [])
@@ -156,7 +168,7 @@ def check(sentences: list[Sentence], known: dict[str, str], company: str, model)
 
 def _copied(proof: str, source: str) -> bool:
     """Every piece must be there word for word. "..." and commas may join pieces."""
-    pieces = [plain(piece).strip(".:;\"'") for piece in re.split(r"\.\.\.|…|, ", proof)]
+    pieces = [plain(piece).strip(".:;\"'") for piece in re.split(r"\.\.\.|…|, |\. ", proof)]
     return any(pieces) and all(piece in plain(source) for piece in pieces)
 
 

@@ -177,7 +177,7 @@ def compare(findings: dict[int, Finding], facts: dict[str, str], model, now: dat
         "", "REQUIREMENTS",
         *(f"R{i} ({f.topic}, {'must' if f.must else 'optional'}): {f.quote}" for i, f in findings.items()),
     ])
-    reply = model.ask(RULES, question, SHAPE)
+    reply = model.ask(RULES, question, SHAPE, think=True)
     answers = {}
     for answer in reply["answers"]:
         answers.setdefault(answer["number"], []).append(answer)

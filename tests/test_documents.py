@@ -31,7 +31,7 @@ class FakeModel:
     def __init__(self, answer):
         self.answer = answer
 
-    def ask(self, rules, question, shape):
+    def ask(self, rules, question, shape, think=False):
         self.calls += 1
         return {"findings": self.answer(question)}
 

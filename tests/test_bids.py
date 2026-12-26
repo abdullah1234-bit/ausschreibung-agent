@@ -20,7 +20,7 @@ class Fake:
     def __init__(self, **reply):
         self.reply, self.calls = {"answers": [], "hints": [], "checks": [], "sentences": []} | reply, 0
 
-    def ask(self, rules, question, shape):
+    def ask(self, rules, question, shape, think=False):
         self.calls += 1
         return self.reply
 
@@ -145,6 +145,11 @@ def test_code_overrules_an_ai_that_says_yes_to_everything():
 ])
 def test_numbers_dates_and_names_must_be_in_the_source(text, source, fine):
     assert (claims.doubt(Sentence("", text, [source]), FACTS, PROFILE.name) is None) == fine
+
+
+def test_words_that_are_not_in_the_source_are_pointed_out():
+    text = "Das Portal für den Landkreis Nordkreis betreiben wir seit September 2024."
+    assert claims.new_words(Sentence("", text, [], evidence={"a": FACTS["ref_nordkreis"]})) == ["betreiben"]
 
 
 def test_a_checker_that_forgets_a_sentence_lets_nothing_through():

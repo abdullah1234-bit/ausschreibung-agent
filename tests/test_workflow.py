@@ -25,7 +25,7 @@ class FakeModel:
         self.calls = 0
         self.error = error
 
-    def ask(self, rules, question, shape):
+    def ask(self, rules, question, shape, think=False):
         self.calls += 1
         if self.error:
             raise self.error
@@ -39,7 +39,7 @@ class Writer(FakeModel):
         super().__init__()
         self.questions = []
 
-    def ask(self, rules, question, shape):
+    def ask(self, rules, question, shape, think=False):
         reply = super().ask(rules, question, shape)
         kind = next(iter(shape["properties"]))
         self.questions.append((kind, question))
@@ -49,7 +49,7 @@ class Writer(FakeModel):
                 {"section": "Unser Unternehmen", "text": "Wir haben 99 Büros.", "sources": ["firma"]},
             ]
         if kind == "checks":
-            for number, proof in re.findall(r"^(\d+): .*\n  company: (.*)", question, re.M):
+            for number, proof in re.findall(r"^(\d+): .*\n.*\n  company: (.*)", question, re.M):
                 parts = [{"statement": "", "proof": proof, "covered": True}]
                 reply["checks"].append({"number": int(number), "parts": parts, "why": "", "verdict": "proven"})
         return reply
