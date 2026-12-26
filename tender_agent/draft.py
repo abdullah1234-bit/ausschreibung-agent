@@ -101,8 +101,23 @@ def _listed(texts: dict[str, str]) -> str:
     return "\n".join(f"{name}: {text}" for name, text in texts.items())
 
 
-def write(known: dict[str, str], model, note: str = "", before: list[Sentence] | None = None) -> list[Sentence]:
+def about(title: str, description: str | None, buyer: str | None) -> str:
+    """The source T."""
+    return f"{buyer or 'Der Auftraggeber'} (im Angebot: Sie) sucht: {title}. {description or ''}".strip()
+
+
+def answered(advice: Advice | None) -> dict[str, list[str]]:
+    """What the adviser found fulfilled: requirement -> company facts. The writer should mention these."""
+    return {f"R{p.finding}": p.facts for p in advice.points if p.status == "met" and p.finding is not None} if advice else {}
+
+
+def write(
+    known: dict[str, str], model, advice: Advice | None = None, note: str = "", before: list[Sentence] | None = None
+) -> list[Sentence]:
     question = f"SOURCES\n{_listed(known)}"
+    if fulfilled := answered(advice):
+        question += "\n\nANSWER ALL OF THESE DEMANDS, each with the facts named here\n"
+        question += "\n".join(f"{name} with {', '.join(facts)}" for name, facts in fulfilled.items())
     if note:
         kept = "\n".join(f"[{s.section}] {s.text}" for s in before or [])
         question += (
@@ -172,6 +187,10 @@ def check_report(sentences: list[Sentence], findings: list[Finding], advice: Adv
     if advice:
         still = [p for p in advice.points if p.must and p.status in ("not_met", "unclear")]
         lines = [f"- {p.text}: {p.why}" for p in still] + [f"- {findings[i].summary}: not compared yet" for i in advice.not_checked]
+        used = {name for s in sentences if s.passed for name in s.sources}
+        silent = [f"- {findings[int(name[1:])].quote}" for name in answered(advice) if name not in used]
+        if silent:
+            blocks.append("\n".join([f"FULFILLED, but the draft does not mention it ({len(silent)})", *silent]))
         if lines:
             blocks.append("\n".join([f"STILL OPEN, the draft does not solve this ({len(lines)})", *lines]))
     clock = [f"- {f.summary} {read.german_date(f.date)}" for f in findings if f.kind == "deadline" and f.proven and f.date]

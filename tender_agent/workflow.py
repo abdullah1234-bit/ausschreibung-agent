@@ -75,7 +75,7 @@ def build(profile: Profile, model, db_path: Path, saver, clock: Callable[[], dat
 
     def sources(state: State) -> dict[str, str]:
         tender = published(state)
-        text = f"{state['tender']['title']}. {(tender and tender.description) or ''} Sie (der Auftraggeber) sind: {(tender and tender.buyer) or '?'}"
+        text = draft.about(state["tender"]["title"], tender and tender.description, tender and tender.buyer)
         return draft.sources(profile.company.facts, load_findings(state), text)
 
     def match_tenders(state: State) -> Command[Literal["pick", "__end__"]]:
@@ -148,7 +148,8 @@ def build(profile: Profile, model, db_path: Path, saver, clock: Callable[[], dat
 
     def write(state: State) -> dict:
         before = load_sentences(state) if state.get("wish") else None
-        sentences = draft.write(sources(state), model, state.get("wish", ""), before)
+        given = advice.load(state["advice"]) if state.get("advice") else None
+        sentences = draft.write(sources(state), model, given, state.get("wish", ""), before)
         return {"sentences": [asdict(s) for s in sentences], "fixed": False}
 
     def check(state: State) -> Command[Literal["fix", "approve"]]:

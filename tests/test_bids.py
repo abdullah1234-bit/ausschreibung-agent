@@ -60,6 +60,28 @@ def test_open_questions_are_never_a_go(more):
     assert advise(BID, STAFF, model=Fake(answers=[answer("met")]), **more).verdict == "clarify"
 
 
+@pytest.mark.parametrize("fits, status", [([True, True], "met"), ([True, False], "unclear")])
+def test_references_are_counted_by_code(fits, status):
+    names = ["ref_musterfurt", "ref_nordkreis"]
+    tested = [{"fact": name, "comparison": "", "fits": fit} for name, fit in zip(names, fits)]
+    asked = replace(STAFF, topic="references", quote="Mindestens zwei Portale mit mehr als 50.000 Nutzenden.")
+    model = Fake(answers=[answer("met", names) | {"tested": tested, "needed": 2}])
+    assert advise(BID, asked, model=model).points[-1].status == status
+
+
+def test_too_little_insurance_is_no_knock_out():
+    asked = replace(STAFF, topic="insurance", quote="Cyberschäden 500.000 Euro")
+    assert advise(BID, asked, model=Fake(answers=[answer("not_met", ["versicherung1"])])).verdict == "clarify"
+
+
+def test_the_report_names_what_the_draft_forgot():
+    given = advise(BID, STAFF, model=Fake(answers=[answer("met")]))
+    silent = [Sentence("Eignung", "Wir sitzen in Köln.", ["firma"], "proven")]
+    assert "does not mention it (1)" in draft.check_report(silent, [BID, STAFF], given)
+    said = [Sentence("Eignung", "Wir sind 25.", ["personal", "R1"], "proven")]
+    assert "does not mention it" not in draft.check_report(said, [BID, STAFF], given)
+
+
 def test_unproven_findings_and_missing_requirements_are_never_a_go():
     assert advise(BID).verdict == "clarify"
     assert advise(STAFF, model=Fake(answers=[answer("met", number=0)])).verdict == "clarify"  # no deadline

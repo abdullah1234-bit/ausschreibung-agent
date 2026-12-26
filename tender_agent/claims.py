@@ -72,6 +72,7 @@ Give one verdict:
 - promise: the company says that it will do something in the future for this buyer, and the sources name what is to be done.
   A statement about what the company already is, has or did is never a promise.
 - not_proven: everything else.
+A sentence that only repeats what the buyer demands ("Sie fordern ...") is proven by the demand. It says nothing about the company.
 
 Be strict. Typical cases of not_proven:
 - more than the source says: "alle" instead of some, "immer", "langjährig", "umfassend", a larger or newer number, a different client or year

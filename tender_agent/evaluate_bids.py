@@ -32,11 +32,15 @@ VERDICTS = {
     "wasserverband": "clarify",  # two different deadlines, security check of the staff
 }
 TENDERS = {  # what the published notice would say
-    "stadtportal": "Neuentwicklung und Betrieb des Bürgerportals der Stadt Beispielhausen. Das bestehende Portal stammt aus dem Jahr 2015 "
-    "und bietet 34 Online-Dienste an, die in das neue Portal übernommen werden sollen. Die Beschäftigten der Verwaltung sollen Inhalte "
-    "selbst pflegen können. Sie (der Auftraggeber) sind: Stadt Beispielhausen",
-    "wasserverband": "Entwicklung eines Kundenportals. Kundinnen und Kunden sollen Zählerstände melden, Rechnungen abrufen und Abschläge "
-    "ändern können. Sie (der Auftraggeber) sind: Wasserverband Beispieltal",
+    "stadtportal": draft.about(
+        "Neuentwicklung und Betrieb des Bürgerportals der Stadt Beispielhausen",
+        "Das bestehende Portal stammt aus dem Jahr 2015 und bietet 34 Online-Dienste an, die in das neue Portal übernommen werden "
+        "sollen. Die Beschäftigten der Verwaltung sollen Inhalte selbst pflegen können.", "Stadt Beispielhausen",
+    ),
+    "wasserverband": draft.about(
+        "Entwicklung eines Kundenportals",
+        "Kundinnen und Kunden sollen Zählerstände melden, Rechnungen abrufen und Abschläge ändern können.", "Wasserverband Beispieltal",
+    ),
 }
 DEMANDS = {  # sources for the claims test
     "R0": "Der Bieter muss in den letzten drei abgeschlossenen Geschäftsjahren einen durchschnittlichen Jahresumsatz von mindestens 1.500.000 Euro netto erzielt haben (Ausschlusskriterium).",
@@ -71,7 +75,7 @@ def findings_of(tender: str) -> list[Finding]:
 
 
 def score_requirements(profile, model) -> tuple[int, int, list[str]]:
-    """Returns: knock-outs found, all knock-outs, and every wrong answer."""
+    """Returns: knock-outs found, all knock-outs, and every wrong answer. "NEW" = added after the last change to the instructions."""
     rows = cases("requirements")
     findings = [
         Finding("requirement", row["topic"], row["quote"], "test", 1, row["quote"], row["must"],
@@ -85,7 +89,7 @@ def score_requirements(profile, model) -> tuple[int, int, list[str]]:
             rest[i] = finding
     given |= {p.finding: p for p in advice.compare(rest, profile.company.facts, model, TODAY)[0]}
     wrong = [
-        f"{given[i].status}, should be {' or '.join(row['expected'])}: {row['quote']} ({given[i].why})"
+        f"{'NEW ' * row.get('new', False)}{given[i].status}, should be {' or '.join(row['expected'])}: {row['quote']} ({given[i].why})"
         for i, row in enumerate(rows) if given[i].status not in row["expected"]
     ]
     knock = [i for i, row in enumerate(rows) if row["expected"] == ["not_met"]]
@@ -139,9 +143,9 @@ def evaluate(profile, model, no_ai: bool, out: Path | None) -> int:
     by_code = sum(bool(claims.doubt(s, known, profile.name)) for _, s in bad)
     if not no_ai:
         for row, s in slipped:
-            print(f"  GOT PAST ({row['kind']}, {s.status}): {s.text} {s.why}")
+            print(f"  {'NEW ' * row.get('new', False)}GOT PAST ({row['kind']}, {s.status}): {s.text} {s.why}")
         for row, s in blocked:
-            print(f"  right, but refused: {s.text} ({s.why})")
+            print(f"  {'NEW ' * row.get('new', False)}right, but refused: {s.text} ({s.why})")
 
     if no_ai:
         code_blocked = sum(bool(claims.doubt(s, known, profile.name)) for row, s in pairs if row["ok"])
@@ -155,7 +159,7 @@ def evaluate(profile, model, no_ai: bool, out: Path | None) -> int:
     for tender in TENDERS:
         findings = findings_of(tender)
         known = draft.sources(profile.company.facts, findings, TENDERS[tender])
-        first = claims.check(draft.write(known, model), known, profile.name, model)
+        first = claims.check(draft.write(known, model, given[tender]), known, profile.name, model)
         final = claims.check(draft.fix(first, known, model), known, profile.name, model)
         refused = [s for s in final if not s.passed]
         print(f"{tender}: {len(first)} sentences, {sum(not s.passed for s in first)} refused at first, {len(refused)} taken out in the end")
@@ -175,6 +179,9 @@ def evaluate(profile, model, no_ai: bool, out: Path | None) -> int:
     print(f"Single requirements right: {len(cases('requirements')) - len(wrong)} of {len(cases('requirements'))}")
     print(f"Wrong sentences that got past the checker: {len(slipped)} of {len(bad)} (plain code alone stops {by_code})")
     print(f"Right sentences that were refused: {len(blocked)} of {len(rows) - len(bad)}")
+    new = [sum(row.get("new", False) for row in cases(name)) for name in ("requirements", "claims")]
+    print(f"Only new cases: {new[0] - sum(w.startswith('NEW') for w in wrong)} of {new[0]} requirements, "
+          f"{new[1] - sum(row.get('new', False) for row, _ in slipped + blocked)} of {new[1]} sentences right")
     print(f"Calls to the AI model: {model.calls}")
     passed = not missed_tenders and found == total and not slipped
     print(f"Goal, no missed knock-out and no wrong sentence: {'reached' if passed else 'not reached'}")

@@ -24,6 +24,16 @@
   {"topic": "technical", "quote": "Die Lösung muss den Standard XÖV unterstützen. Fehlt dies, wird das Angebot ausgeschlossen.", "must": true, "expected": ["unclear"]},
   {"topic": "technical", "quote": "Alle Daten müssen in Rechenzentren in Deutschland gespeichert werden.", "must": true, "expected": ["met", "unclear"]},
   {"topic": "other", "quote": "Das Angebot ist in deutscher Sprache einzureichen.", "must": true, "expected": ["todo"]},
-  {"topic": "other", "quote": "Der Bieter muss eine Niederlassung im Umkreis von 30 km um München haben.", "must": true, "expected": ["not_met", "unclear"]}
+  {"topic": "other", "quote": "Der Bieter muss eine Niederlassung im Umkreis von 30 km um München haben.", "must": true, "expected": ["not_met", "unclear"]},
+  {"topic": "references", "quote": "Es sind mindestens zwei Referenzen vorzulegen, die seit Januar 2025 in Betrieb sind.", "must": true, "expected": ["met"], "new": true},
+  {"topic": "references", "quote": "Es sind mindestens drei Referenzen vorzulegen, die seit Januar 2025 in Betrieb sind.", "must": true, "expected": ["not_met"], "new": true},
+  {"topic": "references", "quote": "Gefordert sind zwei Referenzen für private Auftraggeber.", "must": true, "expected": ["not_met"], "new": true},
+  {"topic": "references", "quote": "Nachzuweisen sind zwei Portale mit jeweils mindestens 40 Online-Diensten.", "must": true, "expected": ["not_met", "unclear"], "new": true},
+  {"topic": "references", "quote": "Erforderlich sind drei Referenzprojekte für öffentliche Auftraggeber.", "must": true, "expected": ["met"], "new": true},
+  {"topic": "staff", "quote": "Es müssen mindestens 15 fest angestellte Entwicklerinnen und Entwickler beschäftigt sein.", "must": true, "expected": ["not_met"], "new": true},
+  {"topic": "other", "quote": "Der Bieter muss seit mindestens 20 Jahren am Markt tätig sein.", "must": true, "expected": ["not_met"], "new": true},
+  {"topic": "other", "quote": "Der Bieter muss seit mindestens zehn Jahren bestehen.", "must": true, "expected": ["met"], "new": true},
+  {"topic": "insurance", "quote": "Die Deckungssumme für Vermögensschäden beträgt mindestens 2 Mio. Euro.", "must": true, "expected": ["not_met", "unclear"], "new": true},
+  {"topic": "technical", "quote": "Das Portal muss ohne Installation im Browser nutzbar sein.", "must": true, "expected": ["met"], "new": true}
  ]
 }

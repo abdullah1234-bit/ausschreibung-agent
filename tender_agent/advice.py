@@ -110,9 +110,12 @@ Give one status:
 - todo: only a rule for how the bid is made or a step that everybody can take, such as language, format, or coming to a presentation.
 - unclear: the facts say nothing or not enough about a part of it. When in doubt, use unclear.
 
+Work in this order:
+- tested: every company fact that could fit. In "comparison" put the fact next to each condition, with the numbers of both sides.
+  fits is true only if this one fact fulfils every condition.
+- needed: how many separate things are asked for, such as 2 for "two references". Otherwise null.
 - facts: the names of all company facts you used. met and not_met need at least one. Never use a fact that does not fit.
 - why: one short, plain English sentence.
-- If a requirement asks for a number of something (such as two references), count only the facts that fulfil every condition.
 - "today" is the date to count years from.
 
 Then list up to three hints for bidding and up to three against it. Only real reasons that follow from the facts and requirements,
@@ -130,11 +133,22 @@ SHAPE = {
                 "type": "object",
                 "properties": {
                     "number": {"type": "integer"},
+                    "tested": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "fact": {"type": "string"}, "comparison": {"type": "string"}, "fits": {"type": "boolean"},
+                            },
+                            "required": ["fact", "comparison", "fits"],
+                        },
+                    },
+                    "needed": {"type": ["integer", "null"]},
                     "why": {"type": "string"},
                     "facts": {"type": "array", "items": {"type": "string"}},
                     "status": {"type": "string", "enum": ["met", "not_met", "todo", "unclear"]},
                 },
-                "required": ["number", "why", "facts", "status"],
+                "required": ["number", "tested", "needed", "why", "facts", "status"],
             },
         },
         "hints": {
@@ -178,6 +192,12 @@ def compare(findings: dict[int, Finding], facts: dict[str, str], model, now: dat
         point.facts = [name for name in given[0]["facts"] if name in facts]
         if point.status in ("met", "not_met") and not point.facts:
             point.status, point.why = "unclear", f"No company fact proves this. The AI said: {point.why}"
+        if point.status == "met" and finding.topic == "references":  # count again, models are bad at counting
+            fitting = {t["fact"] for t in given[0]["tested"] if t["fits"] and t["fact"] in facts}
+            if len(fitting) < (given[0]["needed"] or 1):
+                point.status, point.why = "unclear", f"Only {len(fitting)} of {given[0]['needed'] or 1} fit. The AI said: {point.why}"
+        if point.status == "not_met" and finding.topic == "insurance":  # an insurer can raise it before you bid
+            point.status, point.why = "unclear", f"{point.why} Ask your insurer for more cover."
         if point.status == "todo" and finding.topic != "other":  # "we will do it" is no proof for turnover, staff ...
             point.status = "unclear"
     known = set(facts) | {f"R{i}" for i in findings}
