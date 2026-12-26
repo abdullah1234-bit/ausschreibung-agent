@@ -241,6 +241,7 @@ Read these scores with care:
 - **An AI (Claude) wrote the company, the test cases, the right answers and the program**, so the test is not independent.
 - We changed the instructions after seeing mistakes on these cases. We added new cases after most changes, but 0 of 49 is still a bit too kind.
 - We changed the right answer of three cases during the work: two polite sentences without a source are now refused on purpose, and for "registered in the Handelsregister" we now accept "fulfilled", because a GmbH always is.
+- Outside the test set, things still slip through. In the last whole run, the draft answered "three references from the last three years" with all four references, but one of them is a little older. The checker did not object.
 - The AI does not answer exactly the same way every time. **Read every sentence before you sign.**
 
 ## How the workflow works
