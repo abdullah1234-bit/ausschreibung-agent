@@ -1,7 +1,7 @@
 # Tests the parts that use the real AI model (Gemini). It runs only when someone asks for it:
 #   - label "model-eval" on a pull request, or Actions > Model eval > Run workflow: everything, about 40 calls
 #   - label "bid-eval" on a pull request: only advice, draft and claim checker, about 25 calls
-#   - label "record-demo" on a pull request: no test. Saves new AI answers for the demo page and prints them, about 35 calls
+#   - label "record-demo" on a pull request: no test. Saves new AI answers for the demo page and prints them, about 40 calls
 # It needs the repository secret GEMINI_API_KEY (Settings > Secrets and variables > Actions).
 name: Model eval
 

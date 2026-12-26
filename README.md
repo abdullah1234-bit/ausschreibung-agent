@@ -1,10 +1,37 @@
 # Ausschreibung-Agent: a German public tender agent
 
-> Work in progress. Built in public, one milestone at a time.
-
 An agent that helps a small German IT company decide which public tenders (Ausschreibungen) to bid on, and prepares the bid. A person approves every important step. It never submits anything.
 
 This is a learning and portfolio project, not legal advice. Always check the original notice before you bid.
+
+![The demo page: the agent advises to bid and shows why](docs/demo.png)
+
+It finds open tenders in two official portals, reads the German PDFs, lists every requirement with page and quote, advises go or no-go, and drafts the bid in German. It pauses four times for your decision, and it checks every sentence of the draft against its sources.
+
+## Try the demo
+
+You need [Docker](https://docs.docker.com/get-started/get-docker/). It must be running. Then this one command starts the demo page:
+
+```bash
+docker run --rm -p 127.0.0.1:8501:8501 $(docker build -q https://github.com/abdullah1234-bit/ausschreibung-agent.git)
+```
+
+The first start takes a few minutes. When you see "You can now view your Streamlit app", open <http://localhost:8501>. Press Ctrl+C to stop. On Windows, use PowerShell. If you have downloaded the project, `docker compose up` in its folder does the same.
+
+**The demo is a replay.** The real program runs, but the answers of the AI were saved once with the real Gemini. So you need no key, and nothing is sent. All four tenders, the buyers and the company are invented. To work with real tenders, see [Use the real agent](#use-the-real-agent).
+
+## Scores
+
+| What was tested | Result |
+| --- | --- |
+| Good matches that are in the top 10 | 6 of 7 |
+| Facts found in the tender documents, with the right quote and page | 54 of 55 (first run: 52) |
+| Tenders with the right advice | 4 of 4 |
+| Single knock-outs found | 20 of 20 |
+| Wrong sentences that got past the checker | 0 of 49 |
+| Right sentences that were refused too | 7 of 31 |
+
+**Read these numbers with care.** An AI (Claude) wrote the test cases, the right answers and the program. The agent was improved on these same cases, so the numbers are a bit too kind, and real tenders are messier. The matching test uses 30 real tenders, the other tests use invented ones. Each number is explained below: [matching](#how-matching-works), [reading](#how-reading-documents-works), [advice](#how-the-advice-works) and [bid draft](#how-the-bid-draft-works).
 
 ## Status
 
@@ -16,11 +43,11 @@ This is a learning and portfolio project, not legal advice. Always check the ori
 | 4 | Workflow that pauses for human decisions | done |
 | 5 | Go or no-go advice and a German bid draft, every sentence checked | done (test made by AI, see below) |
 | 6 | Use it from Claude Desktop (MCP server), see every AI call (tracing) | done |
-| 7 | Evals, Docker, demo | |
+| 7 | Demo page, Docker | done |
 
-## Try it
+## Use the real agent
 
-You need Python 3.11 or newer. Only reading documents needs an API key.
+You need Python 3.11 or newer. Reading documents, the advice and the bid draft need an API key. With Docker instead of Python, see [below](#with-docker).
 
 ```bash
 pip install -r requirements.txt
@@ -77,6 +104,17 @@ python -m tender_agent.run --db data/demo/tenders.db --runs data/demo/runs.db
 Type `3` (the Bürgerportal), then `eval/documents/stadtportal` as the folder.
 
 Press Enter without an answer to stop. You can close the window, restart the computer and continue days later. Steps 1 and 2 work without an API key.
+
+### With Docker
+
+Download the project and open a terminal in its folder. Put `docker compose run --rm agent` in front of every command from above:
+
+```bash
+docker compose run --rm agent python -m tender_agent.load
+docker compose run --rm agent python -m tender_agent.run
+```
+
+Your `.env`, `profile.toml` and the `data` folder stay on your computer, outside of the image. The container sees only the `data` folder, so put the PDFs in a folder such as `data/documents/my-tender`, and type it with `/`. On Linux, add `--user "$(id -u)"` after `--rm` if you get "unable to open database file".
 
 ### Use it from Claude Desktop
 
@@ -179,7 +217,8 @@ German portal zip ► portal.py ─┘
 | `tracing.py` | Records every AI call in Langfuse |
 | `evaluate_documents.py` | Score the reading against the answer key |
 | `evaluate_bids.py` | Score the advice and the claim checker |
-| `synth/` | Make the invented test PDFs |
+| `synth/` | Make the invented test PDFs, and the tenders and saved answers of the demo |
+| `app.py` | The demo page (Streamlit) |
 
 ## How matching works
 
@@ -342,6 +381,17 @@ We tested the tools with Claude Code, another MCP app: on 26 December 2026 it fo
 ## How the tracing works
 
 A run can wait for days and continue in a new process. So each run gets its own id when it starts, and every later step uses it. That keeps the whole run on one page in Langfuse. Answers from our own cache are marked as "saved answer", because they cost nothing. If Langfuse can't be reached, you see a message and the agent goes on.
+
+## How the demo works
+
+The page `app.py` runs the same workflow as the command line. Only two things are different: the AI answers come from the folder `demo_answers`, and the date is always 26 December 2026, the day they were saved. Reading the PDFs, checking the quotes, the hard rules and the pauses happen live.
+
+- **Why a replay?** Google's terms ask for the paid service if you offer an app to users in Europe. A replay also costs nothing and always works.
+- **What you can't do:** ask for a change of the draft, or use your own documents. Both need new AI answers.
+- **Nothing is polished.** You see the drafts as the AI wrote them. One says "Sie suchen den Wasserverband Beispieltal" (you are looking for the water company), which is nonsense. The checker compares facts with sources, so it lets such a sentence through.
+- **It can't get out of date without a warning.** A saved answer fits only to exactly the same question. If someone changes an instruction, the company or a document, a test fails. `python -m synth.record` then saves new answers. On a pull request, the label `record-demo` does it with the real Gemini (37 calls) and prints the answers in the log.
+
+Without Docker: `pip install -r requirements.txt`, then `streamlit run app.py`.
 
 ## What was tricky in the data
 

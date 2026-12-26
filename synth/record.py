@@ -1,4 +1,4 @@
-"""Saves the AI answers for the demo page. Needs the Gemini key, about 30 to 35 calls.
+"""Saves the AI answers for the demo page. Needs the Gemini key, about 40 calls.
 
 python -m synth.record              # work through all four tenders with the real AI and save its answers
 python -m synth.record --continue   # keep the saved answers and ask only for the missing ones

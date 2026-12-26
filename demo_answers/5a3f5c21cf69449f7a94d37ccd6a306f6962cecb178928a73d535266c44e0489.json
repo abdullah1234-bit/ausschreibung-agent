@@ -1,0 +1,1 @@
+{"checks": [{"number": 24, "parts": [{"statement": "Am Ende jedes Abschnitts sieht der Auftraggeber eine lauffähige Version.", "proof": "Am Ende jedes Abschnitts sieht der Auftraggeber eine lauffähige Version.", "covered": true}], "why": "All parts of the sentence are directly covered by the company source.", "verdict": "proven"}]}

@@ -1,0 +1,20 @@
+services:
+  # docker compose up
+  demo:
+    build: .
+    image: ausschreibung-agent
+    ports: ["127.0.0.1:8501:8501"] # only this computer can open it
+
+  # docker compose run --rm agent python -m tender_agent.run
+  agent:
+    build: .
+    image: ausschreibung-agent
+    profiles: [agent] # does not start with "up"
+    volumes:
+      - ./data:/app/data
+      - ./profile.toml:/app/profile.toml:ro
+    env_file:
+      - path: .env # your Gemini key
+        required: false
+    healthcheck:
+      disable: true
