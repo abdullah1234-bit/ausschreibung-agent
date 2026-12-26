@@ -166,10 +166,10 @@ def check(sentences: list[Sentence], known: dict[str, str], company: str, model)
     return result
 
 
-def _copied(proof: str, source: str) -> bool:
+def _copied(proof: str, evidence: dict[str, str]) -> bool:
     """Every piece must be there word for word. "..." and commas may join pieces."""
-    pieces = [plain(piece).strip(".:;\"'") for piece in re.split(r"\.\.\.|…|, |\. ", proof)]
-    return any(pieces) and all(piece in plain(source) for piece in pieces)
+    pieces = [plain(piece).strip(".:;\"'[]()") for piece in re.split(r"\.\.\.|…|, |\. ", proof)]
+    return any(pieces) and all(any(piece in plain(text) for text in evidence.values()) for piece in pieces)
 
 
 def _final(sentence: Sentence, answer: dict, company: str) -> dict:
@@ -186,6 +186,6 @@ def _final(sentence: Sentence, answer: dict, company: str) -> dict:
         for part in answer["parts"]:
             if not part["covered"]:
                 return {"status": "refused", "why": f"not covered: {part['statement']}"}
-            if not any(_copied(part["proof"], text) for text in sentence.evidence.values()):
+            if not _copied(part["proof"], sentence.evidence):
                 return {"status": "refused", "why": f"the checker's proof is not in the source: {part['proof']}"}
     return {"status": verdict, "why": "" if verdict == "proven" else why}

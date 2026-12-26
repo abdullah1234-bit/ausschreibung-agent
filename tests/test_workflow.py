@@ -6,6 +6,7 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
+from synth import demo
 from tender_agent import run, store
 from tender_agent.config import DOCUMENTS_EVAL_DIR, PROFILE_PATH, ROOT
 from tender_agent.model import ModelError
@@ -124,6 +125,14 @@ def test_change_writes_and_checks_again(app):
     kinds = [kind for kind, _ in model.questions if kind != "findings"]
     assert kinds == ["sentences", "checks", "sentences"] * 2
     assert "shorter please" in next(q for _, q in model.questions if "THE LAST VERSION" in q)
+
+
+def test_the_demo_works_from_start_to_end(tmp_path, monkeypatch, capsys):
+    demo.main(tmp_path / "demo.db")
+    typed = iter(["1", FOLDER, "go", "approve"])
+    monkeypatch.setattr("builtins.input", lambda question: next(typed, ""))
+    assert run.main(["--db", str(tmp_path / "demo.db"), "--runs", str(tmp_path / "runs.db")], Writer()) == 0
+    assert "Nothing was sent to anyone" in capsys.readouterr().out
 
 
 def test_drop_saves_no_file(app):

@@ -103,7 +103,7 @@ def _listed(texts: dict[str, str]) -> str:
 
 def about(title: str, description: str | None, buyer: str | None) -> str:
     """The source T."""
-    return f"{buyer or 'Der Auftraggeber'} (im Angebot: Sie) sucht: {title}. {description or ''}".strip()
+    return f"Auftraggeber (im Angebot mit Sie angesprochen): {buyer or 'nicht genannt'}. Gesucht wird: {title}. {description or ''}".strip()
 
 
 def answered(advice: Advice | None) -> dict[str, list[str]]:

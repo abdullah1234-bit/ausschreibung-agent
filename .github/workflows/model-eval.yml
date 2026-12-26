@@ -1,6 +1,6 @@
 # Tests the parts that use the real AI model (Gemini). It runs only when someone asks for it:
-#   - label "model-eval" on a pull request, or Actions > Model eval > Run workflow: everything, about 27 calls
-#   - label "bid-eval" on a pull request: only advice, draft and claim checker, about 15 calls
+#   - label "model-eval" on a pull request, or Actions > Model eval > Run workflow: everything, about 40 calls
+#   - label "bid-eval" on a pull request: only advice, draft and claim checker, about 25 calls
 # It needs the repository secret GEMINI_API_KEY (Settings > Secrets and variables > Actions).
 name: Model eval
 
@@ -41,3 +41,9 @@ jobs:
       - name: Advice, bid drafts and claim checker
         if: success() || failure()
         run: python -m tender_agent.evaluate_bids
+      - name: One whole run with an invented tender, from picking it to the saved draft
+        if: success() || failure()
+        run: |
+          python -m synth.demo
+          printf '1\neval/documents/stadtportal\ngo\napprove\n' | python -m tender_agent.run --db data/demo/tenders.db --runs data/demo/runs.db
+          test -s data/demo/bids/run-1/angebot-entwurf.md
