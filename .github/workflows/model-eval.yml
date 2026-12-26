@@ -47,3 +47,19 @@ jobs:
           python -m synth.demo
           printf '1\neval/documents/stadtportal\ngo\napprove\n' | python -m tender_agent.run --db data/demo/tenders.db --runs data/demo/runs.db
           test -s data/demo/bids/run-1/angebot-entwurf.md
+      - name: Read an invented tender through the MCP server, like Claude Desktop does (saved answers, no new calls)
+        if: success() || failure()
+        run: |
+          python - <<'EOF'
+          import asyncio
+          from mcp import Client, StdioServerParameters
+          from tender_agent import connect
+
+          async def main():
+              async with Client(StdioServerParameters(**connect.entry())) as client:
+                  result = await client.call_tool("list_requirements", {"folder": "stadtportal"})
+              print(result.content[0].text)
+              assert not result.is_error
+
+          asyncio.run(main())
+          EOF

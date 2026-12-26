@@ -8,6 +8,7 @@ import json
 import os
 from pathlib import Path
 
+from . import tracing
 from .config import CACHE_DIR, MODEL
 
 
@@ -31,15 +32,21 @@ class Gemini:
         """think = the model may reason before it answers. Slower, but better at comparing. The price is one call either way."""
         key = hashlib.sha256(json.dumps([self.name, rules, question, shape] + ["think"] * think, sort_keys=True).encode()).hexdigest()
         saved = self.cache / f"{key}.json" if self.cache else None
+        name = next(iter(shape.get("properties", {})), "answer")  # what we ask for: findings, answers, sentences ...
         if saved and saved.exists():
-            return json.loads(saved.read_text(encoding="utf-8"))
-        answer = self._call(rules, question, shape, think)
+            answer = json.loads(saved.read_text(encoding="utf-8"))
+            with tracing.call(name, self.name, rules, question, cached=True) as record:
+                record(output=answer)
+            return answer
+        with tracing.call(name, self.name, rules, question, cached=False) as record:
+            answer = self._call(rules, question, shape, think, record)
+            record(output=answer)
         if saved:
             saved.parent.mkdir(parents=True, exist_ok=True)
             saved.write_text(json.dumps(answer, ensure_ascii=False), encoding="utf-8")
         return answer
 
-    def _call(self, rules: str, question: str, shape: dict, think: bool) -> dict:
+    def _call(self, rules: str, question: str, shape: dict, think: bool, record) -> dict:
         from google import genai
         from google.genai import errors, types
 
@@ -67,6 +74,9 @@ class Gemini:
             )
         except errors.APIError as error:
             raise ModelError(f"Gemini said no: {error}") from error
+        if used := reply.usage_metadata:
+            answered = (used.candidates_token_count or 0) + (used.thoughts_token_count or 0)
+            record(output=reply.text, usage_details={"input": used.prompt_token_count or 0, "output": answered})
         reason = reply.candidates[0].finish_reason if reply.candidates else None
         if reason != types.FinishReason.STOP:  # a cut-off list looks complete, so never accept it
             raise ModelError(f"Gemini did not finish its answer ({reason}).")

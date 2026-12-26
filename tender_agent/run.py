@@ -14,6 +14,7 @@ import sys
 from contextlib import closing
 from datetime import datetime, timezone
 from pathlib import Path
+from uuid import uuid4
 
 from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
 from langgraph.checkpoint.sqlite import SqliteSaver
@@ -164,7 +165,7 @@ def work(graph, number: int, limit: int, db_path: Path, profile: Profile, again:
     here = config(number)
     snapshot = graph.get_state(here)
     if not snapshot.values:  # a new run
-        advance(graph, {"limit": limit}, here)
+        advance(graph, {"limit": limit, "trace": uuid4().hex}, here)
     elif snapshot.next and not snapshot.interrupts:  # it stopped in the middle of a step
         advance(graph, None, here)
 

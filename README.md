@@ -15,7 +15,7 @@ This is a learning and portfolio project, not legal advice. Always check the ori
 | 3 | Reading German tender documents, with page and quote | done (test made by AI, see below) |
 | 4 | Workflow that pauses for human decisions | done |
 | 5 | Go or no-go advice and a German bid draft, every sentence checked | done (test made by AI, see below) |
-| 6 | MCP server and tracing | |
+| 6 | Use it from Claude Desktop (MCP server), see every AI call (tracing) | done |
 | 7 | Evals, Docker, demo | |
 
 ## Try it
@@ -78,6 +78,64 @@ Type `1`, then `eval/documents/stadtportal` as the folder.
 
 Press Enter without an answer to stop. You can close the window, restart the computer and continue days later. Steps 1 and 2 work without an API key.
 
+### Use it from Claude Desktop
+
+You can ask Claude things like "Which open tenders fit my company?" and Claude looks them up in your own database. These steps are for Windows and take about 10 minutes.
+
+1. **Get the project.** On the GitHub page click the green **Code** button, then **Download ZIP**. Right-click the ZIP file and choose **Extract All**. If you already have the project, get the newest version.
+2. **Open PowerShell in the project folder.** Open the folder that contains `README.md` in the Explorer. Click into the address bar at the top, type `powershell` and press Enter.
+3. **Install and load tenders.** Type these lines one after the other, and wait until each is finished:
+
+   ```powershell
+   python -m venv .venv
+   .venv\Scripts\python -m pip install -r requirements.txt
+   .venv\Scripts\python -m tender_agent.load
+   ```
+
+4. **Quit Claude Desktop completely.** Closing the window is not enough: right-click the Claude icon next to the clock (maybe behind the small arrow) and choose **Quit**.
+5. **Connect it.**
+
+   ```powershell
+   .venv\Scripts\python -m tender_agent.connect
+   ```
+
+6. **Start Claude Desktop** and ask: *Which open tenders fit my company best? Use tender-agent.* Claude asks if it may use the tool. Allow it.
+
+Claude gets three tools. All of them only look things up:
+
+| Tool | What it does |
+| --- | --- |
+| `search_tenders` | Finds open tenders, best fit first, or by words such as "Cloud Köln" |
+| `get_tender` | Shows everything about one tender: deadline, value, lots, links |
+| `list_requirements` | Reads the PDFs of one tender and lists requirements with quote and page. Needs the Gemini key, see above |
+
+For `list_requirements`, put the PDFs of a tender in a new folder inside `data\documents` and tell Claude the name of the folder. To try it without a real tender, say `stadtportal`, which is an invented one.
+
+Does it not work?
+
+- In Claude Desktop, open **Settings**, then **Developer**. `tender-agent` must be in the list, and an error is shown there.
+- You moved or renamed the project folder? Do steps 4 to 6 again.
+- To disconnect, quit Claude and run `.venv\Scripts\python -m tender_agent.connect --remove`.
+
+What Claude looks up becomes part of your chat, so it is sent to Anthropic. Other MCP apps work too. `connect.py` shows the command they need.
+
+### See every AI call
+
+Why did the agent say that? [Langfuse](https://langfuse.com) can show you, on one page for each run: every question to Gemini, every answer, the time and the tokens. It is optional and off by default.
+
+1. Create a free account at [cloud.langfuse.com](https://cloud.langfuse.com) (this is the EU server) and make a project.
+2. In the project settings, open **API Keys** and create a new key. You get a public and a secret one.
+3. Add them to your `.env` file, next to the Gemini key:
+
+   ```
+   LANGFUSE_PUBLIC_KEY=pk-lf-...
+   LANGFUSE_SECRET_KEY=sk-lf-...
+   ```
+
+4. Use the agent as before, for example `python -m tender_agent.run`. Then open **Tracing** in Langfuse and click on the run.
+
+With these keys, the texts of the tender documents and your company data are also sent to Langfuse. If Claude Desktop is running, restart it after you change `.env`.
+
 ## Where the data comes from
 
 | Source | What it has | How we get it |
@@ -116,6 +174,9 @@ German portal zip ► portal.py ─┘
 | `advice.py` | Go, clarify first or no-go, with reasons |
 | `draft.py` | Write the bid in German, and correct refused sentences |
 | `claims.py` | Check every sentence of the bid |
+| `server.py` | The three tools for Claude Desktop (MCP) |
+| `connect.py` | Adds the project to the settings of Claude Desktop |
+| `tracing.py` | Records every AI call in Langfuse |
 | `evaluate_documents.py` | Score the reading against the answer key |
 | `evaluate_bids.py` | Score the advice and the claim checker |
 | `synth/` | Make the invented test PDFs |
@@ -265,6 +326,23 @@ What we took care of:
 
 The tests stop and continue a run at every pause, once also in a completely new process.
 
+## How the connection to Claude works
+
+[MCP](https://modelcontextprotocol.io) is a standard way to give AI apps tools. Claude Desktop starts `server.py` in the background, asks which tools it has, and calls them when they help to answer you. There are now two AIs with different jobs: Claude talks to you, and Gemini reads the PDFs, with the same checks as before.
+
+What we took care of:
+
+- **The tools can't change anything.** There is no tool to decide go or no-go, write a bid or send something. Those decisions stay in `python -m tender_agent.run`, where a person types them.
+- **Only two folders can be read**: `data/documents` and the invented examples. Otherwise a sentence hidden in a tender could talk Claude into sending your private PDFs to Google.
+- **Mistakes come back as clear messages**, so Claude can tell you what to do, for example that the Gemini key is missing.
+- **Your Claude settings are safe.** `connect.py` adds one entry, keeps a copy of the old file, and stops if it does not understand the file.
+
+We tested the tools with Claude Code, another MCP app: on 26 December 2026 it found a fitting tender among 411 open ones and explained it. The tests also start the real program and talk to it.
+
+## How the tracing works
+
+A run can wait for days and continue in a new process. So each run gets its own id when it starts, and every later step uses it. That keeps the whole run on one page in Langfuse. Answers from our own cache are marked as "saved answer", because they cost nothing. If Langfuse can't be reached, you see a message and the agent goes on.
+
 ## What was tricky in the data
 
 - **TED's `deadline` field is not the bid deadline.** It is the last day for bidder questions. Using it hid about two thirds of the open notices (104 found instead of 311 with CPV 72). We use the bid deadline fields.
@@ -288,4 +366,6 @@ The tests stop and continue a run at every pause, once also in a completely new 
 - The claim checker compares with `profile.toml`. If something wrong stands there, the bid will say it.
 - The draft is a plain start: it answers the requirements but does not write concepts, and it does not know prices.
 - A tender with lots is handled as one. Partners (Bietergemeinschaft) and subcontractors are not considered.
+- Claude Desktop sees only what is in your database. Run `python -m tender_agent.load` from time to time to get new tenders.
+- Claude writes its own summary of what the tools return. Check important things in the documents.
 - Some buyers leave out the value or the document link. We show `?` and do not guess.

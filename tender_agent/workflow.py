@@ -34,6 +34,7 @@ from .draft import Sentence
 from .models import Tender
 from .profile import Profile
 from .requirements import Finding
+from .tracing import traced
 
 DECISION = re.compile(r"(no[- ]?go|go|again)(?:[\s,:]+(.*))?", re.IGNORECASE | re.DOTALL)
 APPROVAL = re.compile(r"(approve|drop|change)(?:[\s,:]+(.*))?", re.IGNORECASE | re.DOTALL)
@@ -41,6 +42,7 @@ APPROVAL = re.compile(r"(approve|drop|change)(?:[\s,:]+(.*))?", re.IGNORECASE | 
 
 class State(TypedDict, total=False):
     limit: int  # how many matches to show
+    trace: str  # the id under which Langfuse collects the AI calls of this run
     matches: list[dict]  # id, title, score, words
     tender: dict  # the picked one: id, title, and which version of the notice you saw
     folder: str
@@ -114,6 +116,7 @@ def build(profile: Profile, model, db_path: Path, saver, clock: Callable[[], dat
         # The full path, so it still works if you continue from another folder.
         return Command(update={"folder": str(Path(answer).expanduser().resolve()), "problem": None}, goto="read")
 
+    @traced
     def read(state: State) -> Command[Literal["documents", "advise"]]:
         """If the AI fails here, the run stays at this step. Next time it tries again,
         and parts that were already read come from the cache."""
@@ -127,6 +130,7 @@ def build(profile: Profile, model, db_path: Path, saver, clock: Callable[[], dat
         findings = [asdict(f) for f in requirements.find(found.pages, model)]
         return Command(update={"findings": findings, "not_read": found.not_read, "problem": None}, goto="advise")
 
+    @traced
     def advise(state: State) -> dict:
         tender = published(state)
         # Lots can have different deadlines. Then we can't say which one counts.
@@ -146,17 +150,20 @@ def build(profile: Profile, model, db_path: Path, saver, clock: Callable[[], dat
             update={"outcome": outcome, "note": note, "problem": None}, goto="write" if outcome == "go" else END
         )
 
+    @traced
     def write(state: State) -> dict:
         before = load_sentences(state) if state.get("wish") else None
         given = advice.load(state["advice"]) if state.get("advice") else None
         sentences = draft.write(sources(state), model, given, state.get("wish", ""), before)
         return {"sentences": [asdict(s) for s in sentences], "fixed": False}
 
+    @traced
     def check(state: State) -> Command[Literal["fix", "approve"]]:
         sentences = claims.check(load_sentences(state), sources(state), profile.name, model)
         again = not state["fixed"] and any(s.status == "refused" for s in sentences)
         return Command(update={"sentences": [asdict(s) for s in sentences]}, goto="fix" if again else "approve")
 
+    @traced
     def fix(state: State) -> dict:
         sentences = draft.fix(load_sentences(state), sources(state), model)
         return {"sentences": [asdict(s) for s in sentences], "fixed": True}
