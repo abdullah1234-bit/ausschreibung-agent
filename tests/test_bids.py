@@ -103,8 +103,25 @@ def test_hints_with_invented_sources_are_dropped():
     assert [h["text"] for h in advise(BID, STAFF, model=Fake(answers=[answer("met")], hints=hints)).hints] == ["a"]
 
 
-def check(text, sources, verdict="proven", known=FACTS | evaluate_bids.DEMANDS):
-    model = Fake(checks=[{"number": 0, "why": "", "verdict": verdict}])
+def part(proof, covered=True):
+    return {"statement": "x", "proof": proof, "covered": covered}
+
+
+@pytest.mark.parametrize("parts, fine", [
+    ([part("ihren Sitz in Köln")], True),
+    ([part("Sitz in Köln ... wurde 2012 gegründet.")], True),
+    ([part("ihren Sitz in Köln"), part("", covered=False)], False),
+    ([part("ihren Sitz in Bonn")], False),
+    ([part("")], False),
+    ([], False),
+])
+def test_the_checker_must_copy_its_proof_from_the_source(parts, fine):
+    assert check("Wir sitzen in Köln.", ["firma"], parts=parts).passed == fine
+
+
+def check(text, sources, verdict="proven", known=FACTS | evaluate_bids.DEMANDS, parts=None):
+    parts = [part(known[sources[0]])] if parts is None and sources else parts
+    model = Fake(checks=[{"number": 0, "why": "", "verdict": verdict, "parts": parts or []}])
     return claims.check([Sentence("", text, sources)], known, PROFILE.name, model)[0]
 
 

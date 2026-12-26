@@ -49,8 +49,9 @@ class Writer(FakeModel):
                 {"section": "Unser Unternehmen", "text": "Wir haben 99 Büros.", "sources": ["firma"]},
             ]
         if kind == "checks":
-            numbers = re.findall(r"^(\d+): ", question, re.M)
-            reply["checks"] = [{"number": int(n), "why": "", "verdict": "proven"} for n in numbers]
+            for number, proof in re.findall(r"^(\d+): .*\n  company: (.*)", question, re.M):
+                parts = [{"statement": "", "proof": proof, "covered": True}]
+                reply["checks"].append({"number": int(number), "parts": parts, "why": "", "verdict": "proven"})
         return reply
 
 

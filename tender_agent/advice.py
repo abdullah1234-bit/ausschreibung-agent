@@ -112,7 +112,7 @@ Give one status:
 
 Work in this order:
 - tested: every company fact that could fit. In "comparison" put the fact next to each condition, with the numbers of both sides.
-  fits is true only if this one fact fulfils every condition.
+  Test every project on its own, not a list of projects. fits is true only if this one fact fulfils every condition.
 - needed: how many separate things are asked for, such as 2 for "two references". Otherwise null.
 - facts: the names of all company facts you used. met and not_met need at least one. Never use a fact that does not fit.
 - why: one short, plain English sentence.
