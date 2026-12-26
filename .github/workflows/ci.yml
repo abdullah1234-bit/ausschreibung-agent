@@ -30,3 +30,19 @@ jobs:
         run: python -m tender_agent.evaluate_documents --baseline
       - name: Advice and claim checker with plain code only (no AI)
         run: python -m tender_agent.evaluate_bids --no-ai
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start the demo page like in the README, and wait until it is healthy
+        run: docker compose up --build --detach --wait --wait-timeout 120
+      - run: curl --fail --silent http://localhost:8501 | grep -qi streamlit
+      - name: The real agent in the container (sample data, no key)
+        run: |
+          docker compose run --rm --user "$(id -u)" agent python -m tender_agent.load --sample
+          docker compose run --rm --user "$(id -u)" agent python -m tender_agent.show
+          test -s data/tenders.db
+      - if: failure()
+        run: docker compose logs

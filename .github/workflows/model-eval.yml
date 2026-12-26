@@ -1,6 +1,7 @@
 # Tests the parts that use the real AI model (Gemini). It runs only when someone asks for it:
 #   - label "model-eval" on a pull request, or Actions > Model eval > Run workflow: everything, about 40 calls
 #   - label "bid-eval" on a pull request: only advice, draft and claim checker, about 25 calls
+#   - label "record-demo" on a pull request: no test. Saves new AI answers for the demo page and prints them, about 40 calls
 # It needs the repository secret GEMINI_API_KEY (Settings > Secrets and variables > Actions).
 name: Model eval
 
@@ -45,7 +46,7 @@ jobs:
         if: success() || failure()
         run: |
           python -m synth.demo
-          printf '1\neval/documents/stadtportal\ngo\napprove\n' | python -m tender_agent.run --db data/demo/tenders.db --runs data/demo/runs.db
+          printf '3\neval/documents/stadtportal\ngo\napprove\n' | python -m tender_agent.run --db data/demo/tenders.db --runs data/demo/runs.db
           test -s data/demo/bids/run-1/angebot-entwurf.md
       - name: Read an invented tender through the MCP server, like Claude Desktop does (saved answers, no new calls)
         if: success() || failure()
@@ -63,3 +64,18 @@ jobs:
 
           asyncio.run(main())
           EOF
+
+  record-demo:
+    if: github.event.label.name == 'record-demo'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m synth.record --print

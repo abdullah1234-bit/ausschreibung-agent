@@ -132,7 +132,7 @@ def test_change_writes_and_checks_again(app):
 
 def test_the_demo_works_from_start_to_end(tmp_path, monkeypatch, capsys):
     demo.main(tmp_path / "demo.db")
-    typed = iter(["1", FOLDER, "go", "approve"])
+    typed = iter(["3", FOLDER, "go", "approve"])
     monkeypatch.setattr("builtins.input", lambda question: next(typed, ""))
     assert run.main(["--db", str(tmp_path / "demo.db"), "--runs", str(tmp_path / "runs.db")], Writer()) == 0
     assert "Nothing was sent to anyone" in capsys.readouterr().out
